@@ -130,7 +130,7 @@ public class ApothicAttributes {
     @SubscribeEvent
     public void setup(FMLCommonSetupEvent e) {
         AttributeSupplier playerAttribs = DefaultAttributes.getSupplier(EntityType.PLAYER);
-        BuiltInRegistries.ATTRIBUTE.holders().forEach(attr -> {
+        BuiltInRegistries.ATTRIBUTE.listElements().forEach(attr -> {
             if (playerAttribs.hasAttribute(attr)) {
                 attr.value().setSyncable(true);
             }
