@@ -1,105 +1,189 @@
-import javax.net.ssl.HttpsURLConnection
-import java.nio.charset.StandardCharsets
-
 plugins {
-    // Required for NeoGradle
-    id "org.jetbrains.gradle.plugin.idea-ext" version "1.1.7"
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.141'
 }
 
-def publishDiscord() {
-    try {
-        def cfLinks = new StringJoiner('\\n')
-
-        if (project(':neoforge').hasProperty('curse_link')) {
-            cfLinks.add("[NeoForge](${project(':neoforge').findProperty('curse_link')})")
-        }
-        def modrinthLinks = new StringJoiner('\\n')
-
-        if (project(':neoforge').hasProperty('curse_link')) {
-            modrinthLinks.add("[NeoForge](${project(':neoforge').findProperty('modrinth_link')})")
-        }
-        println(cfLinks)
-        println(modrinthLinks)
-        def changelog = file("CHANGELOG_LATEST.md").getText()
-        changelog = changelog.substring(changelog.indexOf("##"))
-        changelog = changelog.replaceAll("\n","\\\\n")
-
-        if (changelog.length() >= 1024) {
-            changelog = changelog.substring(0, 900)
-            changelog = changelog + "...[(See more)](${changelog_link})"
-        }
-        println(changelog)
-        int color = 65392
-
-        if (release_type == "beta") {
-            color = 16763904
-        } else if (release_type == "alpha") {
-            color = 16724273
-        }
-        final String message = """
-            {
-              "embeds": [
-                {
-                  "title": "${mod_name} ${version}",
-                  "color": ${color},
-                  "fields": [
-                    {
-                      "name": "Minecraft Versions",
-                      "value": "${release_versions.replaceAll(",", ", ")}"
-                    },
-                    {
-                      "name": "CurseForge",
-                      "value": "${cfLinks}",
-                      "inline": true
-                    },
-                    {
-                      "name": "Modrinth",
-                      "value": "${modrinthLinks}",
-                      "inline": true
-                    },
-                    {
-                      "name": "Changelog",
-                      "value": "${changelog}"
-                    }
-                  ],
-                  "thumbnail": {
-                    "url": "${discord_thumbnail}"
-                  }
-                }
-              ]
-            }
-            """
-        println(message)
-        final URL url = URI.create(System.getenv('DISCORD_WEBHOOK')).toURL()
-        final HttpsURLConnection connection = (HttpsURLConnection) url.openConnection()
-        connection.addRequestProperty("Content-Type", "application/json; charset=UTF-8")
-        connection.addRequestProperty("User-Agent", "${mod_name} Gradle Upload")
-        connection.setDoOutput(true)
-        connection.setRequestMethod("POST")
-        connection.connect()
-
-        try (OutputStream out = connection.getOutputStream()) {
-            out.write(message.getBytes(StandardCharsets.UTF_8))
-        }
-        connection.getInputStream().close()
-        connection.disconnect()
-    } catch (IOException e) {
-        e.printStackTrace()
-    }
+base {
+    archivesName = "${mod_id}-neoforge"
 }
 
-def ordered(String... dependencyPaths) {
-    def dependencies = dependencyPaths.collect { tasks.getByPath(it) }
-    for (int i = 0; i < dependencies.size() - 1; i++) {
-        dependencies[i + 1].mustRunAfter(dependencies[i])
-    }
-    return dependencies
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
 }
 
-tasks.register('publishNeoForge') {
-    dependsOn ordered(':neoforge:modrinth', ':neoforge:publishCurseForge')
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url = 'https://maven.blamejared.com/' }
+    maven { url = 'https://maven.terraformersmc.com/' }
+    maven { url = 'https://maven.shedaniel.me/' }
+}
+
+def curiosUpstreamCommit = 'e1f772795443dcaf6c40600f7fdd7af25d05005e'
+def curiosArchive = layout.buildDirectory.file('upstream/curios-' + curiosUpstreamCommit + '.zip')
+def curiosSourceDir = layout.buildDirectory.dir('upstream/curios-source')
+
+tasks.register('prepareCuriosSource') {
+    outputs.dir(curiosSourceDir)
+    outputs.file(curiosArchive)
 
     doLast {
-        publishDiscord()
+        File archive = curiosArchive.get().asFile
+        archive.parentFile.mkdirs()
+        if (!archive.exists()) {
+            def url = new URL("https://codeload.github.com/TheIllusiveC4/Curios/zip/${curiosUpstreamCommit}")
+            url.openConnection().with {
+                connectTimeout = 30000
+                readTimeout = 120000
+                getInputStream().withCloseable { input ->
+                    archive.withOutputStream { output -> output << input }
+                }
+            }
+        }
+
+        File destination = curiosSourceDir.get().asFile
+        delete(destination)
+        copy {
+            from(zipTree(archive)) {
+                include "Curios-${curiosUpstreamCommit}/src/main/**"
+                eachFile { details ->
+                    details.path = details.path.substring("Curios-${curiosUpstreamCommit}/src/main/".length())
+                }
+                includeEmptyDirs = false
+            }
+            into(destination)
+        }
     }
+}
+
+sourceSets.main.java.srcDir(curiosSourceDir.map { it.dir('java') })
+sourceSets.main.resources.srcDir(curiosSourceDir.map { it.dir('resources') })
+
+tasks.named('compileJava').configure {
+    dependsOn tasks.named('prepareCuriosSource')
+}
+
+tasks.named('processResources').configure {
+    dependsOn tasks.named('prepareCuriosSource')
+}
+
+neoForge {
+    version = project.neoforge_version
+    addModdingDependenciesTo sourceSets.test
+    accessTransformers.from 'src/main/resources/META-INF/accesstransformer.cfg'
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def replaceProperties = [
+        minecraft_version: minecraft_version,
+        minecraft_version_range: minecraft_version_range,
+        neoforge_version: neoforge_version,
+        neoforge_version_range: neoforge_version_range,
+        loader_version_range: loader_version_range,
+        mod_id: mod_id,
+        mod_name: mod_name,
+        license: license,
+        issues_url: issues_url,
+        version: version,
+        mod_author: mod_author,
+        mod_description: mod_description,
+        sources_url: sources_url
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'build/upstream/curios-source/resources'
+    from 'src/main/templates'
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
+}
+
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.register('apiJar', Jar) {
+    dependsOn tasks.named('classes')
+    archiveClassifier = 'api'
+    include 'top/theillusivec4/curios/api/**/*'
+    from sourceSets.main.allSource
+    from sourceSets.main.output
+}
+
+jar {
+    dependsOn tasks.named('prepareCuriosSource')
+    from(zipTree(curiosArchive)) {
+        include "Curios-${curiosUpstreamCommit}/LICENSE"
+        include "Curios-${curiosUpstreamCommit}/COPYING"
+        include "Curios-${curiosUpstreamCommit}/COPYING.LESSER"
+        include "Curios-${curiosUpstreamCommit}/README.md"
+        include "Curios-${curiosUpstreamCommit}/CHANGELOG.md"
+        eachFile { details ->
+            details.path = details.path.substring("Curios-${curiosUpstreamCommit}/".length())
+        }
+        includeEmptyDirs = false
+    }
+}
+
+sourcesJar {
+    dependsOn tasks.named('prepareCuriosSource')
+    from sourceSets.main.allSource
+}
+
+dependencies {
+    compileOnly "mezz.jei:jei-1.21.5-neoforge-api:${jei_version}"
+    compileOnly "dev.emi:emi-neoforge:${emi_version}"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:${rei_version}"
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId base.archivesName.get()
+            artifact jar
+            artifact tasks.named('apiJar')
+        }
+    }
+    repositories {
+        mavenLocal()
+        if (System.getenv('MAVEN_URL')) {
+            maven {
+                url = uri(System.getenv('MAVEN_URL'))
+                credentials {
+                    username = System.getenv('MAVEN_USER')
+                    password = System.getenv('MAVEN_PASSWORD')
+                }
+            }
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
 }
