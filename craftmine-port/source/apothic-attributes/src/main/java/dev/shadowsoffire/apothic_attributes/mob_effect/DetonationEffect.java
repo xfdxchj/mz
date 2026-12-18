@@ -22,7 +22,7 @@ public class DetonationEffect extends MobEffect {
         int ticks = entity.getRemainingFireTicks();
         if (ticks > 0) {
             entity.setRemainingFireTicks(0);
-            entity.hurtServer(level, entity.damageSources().source(ALObjects.DamageTypes.BLEEDING), (1 + amp) * ticks / 14F);
+            entity.hurtServer(level, level.damageSources().source(ALObjects.DamageTypes.BLEEDING), (1 + amp) * ticks / 14F);
             ServerLevel level = (ServerLevel) entity.level();
             AABB bb = entity.getBoundingBox();
             level.sendParticles(ParticleTypes.FLAME, entity.getX(), entity.getY(), entity.getZ(), 100, bb.getXsize(), bb.getYsize(), bb.getZsize(), 0.25);
