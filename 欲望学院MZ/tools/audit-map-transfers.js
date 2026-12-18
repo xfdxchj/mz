@@ -11,7 +11,9 @@ const files = fs.readdirSync(dataDir)
   .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
 const maps = new Map();
 const errors = [];
+const warnings = [];
 let transferPages = 0;
+const tilesets = JSON.parse(fs.readFileSync(path.join(dataDir, "Tilesets.json"), "utf8"));
 
 for (const file of files) {
   const id = Number(file.match(/\d+/)[0]);
@@ -22,9 +24,28 @@ for (const file of files) {
         !Array.isArray(map.data) || map.data.length !== map.width * map.height * 6) {
       errors.push(`${file}: invalid dimensions or six-layer data length`);
     }
+    if (!tilesets[map.tilesetId]) errors.push(`${file}: missing tileset ${map.tilesetId}`);
   } catch (error) {
     errors.push(`${file}: JSON parse failed: ${error.message}`);
   }
+}
+
+function destinationTileStack(map, x, y) {
+  const n = map.width * map.height;
+  const index = y * map.width + x;
+  return [3, 2, 1, 0].map((layer) => map.data[layer * n + index]).filter((tileId) => tileId > 0);
+}
+
+// RPG Maker MZ passage flags: bit 0x10 means star/through; low four bits
+// equal to 0x0f means blocked in all four directions.
+function isClearlyBlocked(map, x, y) {
+  const flags = tilesets[map.tilesetId].flags;
+  for (const tileId of destinationTileStack(map, x, y)) {
+    const flag = flags[tileId] ?? 0;
+    if (flag & 0x10) continue;
+    return (flag & 0x0f) === 0x0f;
+  }
+  return false;
 }
 
 for (const [sourceId, entry] of maps) {
@@ -48,6 +69,10 @@ for (const [sourceId, entry] of maps) {
         if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 ||
             x >= target.map.width || y >= target.map.height) {
           errors.push(`${file}: event ${event.id}: destination (${x},${y}) is outside Map${String(targetId).padStart(3, "0")}`);
+          continue;
+        }
+        if (isClearlyBlocked(target.map, x, y)) {
+          warnings.push(`${file}: event ${event.id}: destination Map${String(targetId).padStart(3, "0")} (${x},${y}) has a fully blocked top passage tile; check spawn position`);
         }
       }
     }
@@ -55,8 +80,12 @@ for (const [sourceId, entry] of maps) {
 }
 console.log(`Maps checked: ${maps.size}`);
 console.log(`Transfer pages checked: ${transferPages}`);
+if (warnings.length) {
+  console.warn(`WARN: ${warnings.length} destination passage warning(s)`);
+  for (const warning of warnings) console.warn(`- ${warning}`);
+}
 if (errors.length) {
-  console.error(`FAIL: ${errors.length} issue(s)`);
+  console.error(`FAIL: ${errors.length} error(s)`);
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
