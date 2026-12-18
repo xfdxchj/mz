@@ -274,7 +274,7 @@ public class AttributeEvents {
         if (e.getEntity() instanceof AbstractArrow arrow) {
             if (arrow.level().isClientSide || arrow.getPersistentData().getBoolean("apothic_attributes.arrow.done").orElse(false)) return;
             if (arrow.getOwner() instanceof LivingEntity le) {
-                arrow.setBaseDamage(arrow.getBaseDamage() * le.getAttributeValue(ALObjects.Attributes.ARROW_DAMAGE));
+                arrow.setBaseDamage(((dev.shadowsoffire.apothic_attributes.mixin.AbstractArrowAccessor) arrow).apothic$getBaseDamage() * le.getAttributeValue(ALObjects.Attributes.ARROW_DAMAGE));
                 arrow.setDeltaMovement(arrow.getDeltaMovement().scale(le.getAttributeValue(ALObjects.Attributes.ARROW_VELOCITY)));
             }
             arrow.getPersistentData().putBoolean("apothic_attributes.arrow.done", true);
