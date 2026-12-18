@@ -10,7 +10,6 @@ import java.util.Objects;
 
 import javax.annotation.Nullable;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import dev.shadowsoffire.apothic_attributes.ALConfig;
@@ -30,7 +29,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -123,9 +122,7 @@ public class AttributesGui implements Renderable, GuiEventListener {
 
     public void toggleVisibility() {
         this.open = !this.open;
-        if (this.open && this.parent.getRecipeBookComponent().isVisible()) {
-            this.parent.getRecipeBookComponent().toggleVisibility();
-        }
+        // The 1.21.5 inventory screen no longer exposes its recipe-book component.
         this.hideUnchangedBtn.visible = this.open;
 
         int newLeftPos;
@@ -172,7 +169,7 @@ public class AttributesGui implements Renderable, GuiEventListener {
     @Override
     public void render(GuiGraphics gfx, int mouseX, int mouseY, float partialTicks) {
         ButtonPlacement.positionGuiButton(this.toggleBtn, ALConfig.attributesGuiButtonOffset, this.parent.getGuiLeft(), this.parent.getGuiTop());
-        if (this.parent.getRecipeBookComponent().isVisible()) this.open = false;
+        // Recipe-book visibility is managed by the inventory screen in 1.21.5.
         wasOpen = this.open;
         if (!this.open) return;
 
@@ -181,14 +178,11 @@ public class AttributesGui implements Renderable, GuiEventListener {
             this.refreshData();
         }
 
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.setShaderTexture(0, TEXTURES);
         int left = this.leftPos;
         int top = this.topPos;
-        gfx.blit(TEXTURES, left, top, 0, 0, WIDTH, HEIGHT);
+        gfx.blit(RenderType::guiTextured, TEXTURES, left, top, 0, 0, WIDTH, HEIGHT, 256, 256);
         int scrollbarPos = (int) (117 * scrollOffset);
-        gfx.blit(TEXTURES, left + 111, top + 16 + scrollbarPos, 244, this.isScrollBarActive() ? 0 : 15, 12, 15);
+        gfx.blit(RenderType::guiTextured, TEXTURES, left + 111, top + 16 + scrollbarPos, 244, this.isScrollBarActive() ? 0 : 15, 12, 15, 256, 256);
         int idx = this.startIndex;
         while (idx < this.startIndex + MAX_ENTRIES && idx < this.data.size()) {
             this.renderEntry(gfx, this.data.get(idx), this.leftPos + 8, this.topPos + 16 + ENTRY_HEIGHT * (idx - this.startIndex), mouseX, mouseY);
@@ -309,7 +303,7 @@ public class AttributesGui implements Renderable, GuiEventListener {
                 this.addComp(Component.translatable("apothic_attributes.gui.no_modifiers").withStyle(ChatFormatting.GOLD), finalTooltip);
             }
 
-            gfx.renderTooltipInternal(font, finalTooltip, this.leftPos - 16 - finalTooltip.stream().map(c -> c.getWidth(this.font)).max(Integer::compare).get(), mouseY, DefaultTooltipPositioner.INSTANCE);
+            gfx.renderTooltipInternal(font, finalTooltip, this.leftPos - 16 - finalTooltip.stream().map(c -> c.getWidth(this.font)).max(Integer::compare).get(), mouseY, DefaultTooltipPositioner.INSTANCE, null);
         }
     }
 
@@ -326,7 +320,7 @@ public class AttributesGui implements Renderable, GuiEventListener {
 
     private void renderEntry(GuiGraphics gfx, AttributeInstance inst, int x, int y, int mouseX, int mouseY) {
         boolean hover = this.getHoveredSlot(mouseX, mouseY) == inst;
-        gfx.blit(TEXTURES, x, y, 142, hover ? ENTRY_HEIGHT : 0, 100, ENTRY_HEIGHT);
+        gfx.blit(RenderType::guiTextured, TEXTURES, x, y, 142, hover ? ENTRY_HEIGHT : 0, 100, ENTRY_HEIGHT, 256, 256);
 
         Component txt = Component.translatable(inst.getAttribute().value().getDescriptionId());
         int splitWidth = 60;
@@ -573,11 +567,10 @@ public class AttributesGui implements Renderable, GuiEventListener {
                 vOffset += 20;
             }
 
-            RenderSystem.enableDepthTest();
             PoseStack pose = gfx.pose();
             pose.pushPose();
             pose.translate(0, 0, 100);
-            gfx.blit(TEXTURES, this.getX(), this.getY(), u, v + vOffset, 10, 10, 256, 256);
+            gfx.blit(RenderType::guiTextured, TEXTURES, this.getX(), this.getY(), u, v + vOffset, 10, 10, 256, 256);
             pose.popPose();
         }
 
