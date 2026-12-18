@@ -15,7 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityElytraMixin {
 
-    @Inject(method = "canGlide", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "canGlide", at = @At("RETURN"), cancellable = true, remap = false)
     private void apothic_allowAttributeFlight(CallbackInfoReturnable<Boolean> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
         if (entity.getAttributeValue(Attributes.ELYTRA_FLIGHT) > 0) {
