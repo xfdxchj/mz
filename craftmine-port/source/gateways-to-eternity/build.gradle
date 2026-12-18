@@ -285,6 +285,7 @@ java {
 
 publishing {
     repositories {
+        mavenLocal()
         maven {
             name = "shadowsMaven"
             url = "https://maven.shadowsoffire.dev/releases"
