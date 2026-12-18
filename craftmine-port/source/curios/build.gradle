@@ -123,7 +123,7 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     ]
     inputs.properties replaceProperties
     expand replaceProperties
-    from 'src/main/templates'
+    from curiosSourceDir.map { it.dir('templates') }
     into layout.buildDirectory.dir('generated/sources/modMetadata')
 }
 
