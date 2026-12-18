@@ -21,6 +21,8 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -43,9 +45,9 @@ public class BonusModifierCommand {
                 .then(Commands.argument("op", StringArgumentType.word()).suggests(SUGGEST_OP).then(Commands.argument("value", FloatArgumentType.floatArg())
                     .then(Commands.argument("slot", ResourceLocationArgument.id()).suggests(SUGGEST_SLOT).executes(c -> {
                         Player p = c.getSource().getPlayerOrException();
-                        Holder<Attribute> attrib = BuiltInRegistries.ATTRIBUTE.getHolder(c.getArgument("attribute", ResourceLocation.class)).orElseThrow();
+                        Holder<Attribute> attrib = BuiltInRegistries.ATTRIBUTE.getHolder(ResourceKey.create(Registries.ATTRIBUTE, c.getArgument("attribute", ResourceLocation.class))).orElseThrow();
                         Operation op = Operation.valueOf(c.getArgument("op", String.class).toUpperCase(Locale.ROOT));
-                        EntitySlotGroup slot = BuiltInRegs.ENTITY_SLOT_GROUP.get(c.getArgument("slot", ResourceLocation.class));
+                        EntitySlotGroup slot = BuiltInRegs.ENTITY_SLOT_GROUP.get(c.getArgument("slot", ResourceLocation.class)).map(Holder::value).orElse(null);
                         Preconditions.checkNotNull(slot, "Unknown slot: " + c.getArgument("slot", ResourceLocation.class));
                         float value = c.getArgument("value", Float.class);
                         ItemStack stack = p.getMainHandItem();
