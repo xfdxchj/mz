@@ -18,7 +18,7 @@ public abstract class ThrownTridentMixin extends AbstractArrow {
 
     @ModifyConstant(method = "onHitEntity(Lnet/minecraft/world/phys/EntityHitResult;)V", constant = @Constant(floatValue = 8.0F))
     public float apoth_getTridentDamage(float defaultDmg) {
-        return (float) (this.getBaseDamage() * 4.0F);
+        return (float) (((AbstractArrowAccessor) (Object) this).apothic$getBaseDamage() * 4.0F);
     }
 
 }
