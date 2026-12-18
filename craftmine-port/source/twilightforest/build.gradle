@@ -2,6 +2,7 @@ import net.neoforged.moddevgradle.internal.RunGameTask
 
 buildscript {
 	repositories {
+		mavenLocal()
 		maven {
 			name 'Beanification'
 			url 'https://maven.tamaized.com/releases/'
