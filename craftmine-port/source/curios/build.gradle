@@ -119,7 +119,6 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     ]
     inputs.properties replaceProperties
     expand replaceProperties
-    from 'build/upstream/curios-source/resources'
     from 'src/main/templates'
     into layout.buildDirectory.dir('generated/sources/modMetadata')
 }
