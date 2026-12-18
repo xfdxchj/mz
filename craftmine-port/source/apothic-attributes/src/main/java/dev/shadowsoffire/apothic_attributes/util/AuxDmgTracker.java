@@ -80,7 +80,7 @@ public class AuxDmgTracker {
             this.setup(target, type);
             float dmg = modifyDamage(attacker, target, atkStrength * damage);
             float health = target.getHealth();
-            if (target.hurt(src(type, attacker), dmg)) {
+            if (target.hurtServer((net.minecraft.server.level.ServerLevel) target.level(), src(type, attacker), dmg)) {
                 float delta = health - target.getHealth();
                 debugLog("Attack successful: {} -> {}: type = {}, damage = {}, atkStrength = {}", attacker, target, type.location(), dmg, atkStrength);
                 if (callback != null) {
@@ -155,7 +155,7 @@ public class AuxDmgTracker {
      * PlayerMixin is responsible for raising apoth.hit_by_sweep_attack.
      */
     private static float modifyDamage(LivingEntity attacker, LivingEntity target, float damage) {
-        if (target.getPersistentData().getBoolean("apoth.hit_by_sweep_attack") && attacker.getAttributes().hasAttribute(Attributes.SWEEPING_DAMAGE_RATIO)) {
+        if (target.getPersistentData().getBoolean("apoth.hit_by_sweep_attack").orElse(false) && attacker.getAttributes().hasAttribute(Attributes.SWEEPING_DAMAGE_RATIO)) {
             float realDmg = Math.min(damage, 1 + (float) attacker.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO) * damage);
             debugLog("Sweep attack detected. Modifying damage for {} from {} to {}.", attacker, damage, realDmg);
             return realDmg;
