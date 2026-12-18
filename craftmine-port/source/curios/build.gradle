@@ -55,6 +55,40 @@ tasks.register('prepareCuriosSource') {
             }
             into(destination)
         }
+
+        // Apply a small, deterministic compatibility layer for the Craftmine
+        // API. Keep the upstream snapshot pinned and fail loudly if its source
+        // shape changes, rather than silently producing a partially patched jar.
+        def patchSource = { String relativePath, Map<String, String> replacements ->
+            File sourceFile = new File(destination, relativePath)
+            if (!sourceFile.isFile()) {
+                throw new GradleException("Curios compatibility source is missing: ${relativePath}")
+            }
+            String sourceText = sourceFile.getText('UTF-8')
+            replacements.each { String before, String after ->
+                int occurrences = sourceText.split(java.util.regex.Pattern.quote(before), -1).length - 1
+                if (occurrences != 1) {
+                    throw new GradleException("Expected exactly one occurrence of compatibility anchor in ${relativePath}, found ${occurrences}: ${before}")
+                }
+                sourceText = sourceText.replace(before, after)
+            }
+            sourceFile.setText(sourceText, 'UTF-8')
+        }
+
+        patchSource('java/top/theillusivec4/curios/server/command/CuriosCommand.java', [
+            'serverPlayer.drop(stack1, true, false);': 'serverPlayer.drop(stack1, true);',
+            'serverPlayer.drop(stack2, true, false);': 'serverPlayer.drop(stack2, true);'
+        ])
+        patchSource('java/top/theillusivec4/curios/api/client/ICurioRenderer.java', [
+            'RenderType.entityGlint()': 'RenderType.entityGlint(net.minecraft.client.renderer.item.ItemStackRenderState.FoilType.STANDARD)'
+        ])
+        patchSource('java/top/theillusivec4/curios/common/inventory/container/CuriosMenu.java', [
+            'this.player = playerInventory.player;': 'this.player = playerInventory.player();',
+            'this.addCraftingGridSlots(98, 18);': 'this.addCraftingGridSlots(this.player, 98, 18);',
+            'serverlevel.getServer()\\n          .getRecipeManager()': 'serverlevel.recipeAccess()',
+            '  @Override\\n  public int getGridWidth()': '  public int getGridWidth()',
+            '  @Override\\n  public int getGridHeight()': '  public int getGridHeight()'
+        ])
     }
 }
 
