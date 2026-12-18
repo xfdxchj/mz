@@ -5,6 +5,7 @@
     "refmap": "apothic_attributes.refmap.json",
     "maxShiftBy": 5,
     "mixins": [
+        "AbstractArrowAccessor",
         "CombatRulesMixin",
         "EntityMixin",
         "LivingEntityMixin",
