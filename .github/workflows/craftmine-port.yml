@@ -1,0 +1,57 @@
+name: Craftmine Mod Port Smoke Build
+
+on:
+  push:
+    branches:
+      - craftmine-port
+    paths:
+      - "craftmine-port/source/placebo/**"
+      - "craftmine-port/source/apothic-attributes/**"
+      - "craftmine-port/source/apothic-enchanting/**"
+      - "craftmine-port/source/apothic-spawners/**"
+      - ".github/workflows/craftmine-port.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apothic-dependency-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build and publish Placebo
+        working-directory: craftmine-port/source/placebo
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal
+
+      - name: Build and publish Apothic Attributes
+        working-directory: craftmine-port/source/apothic-attributes
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal
+
+      - name: Build and publish Apothic Enchanting
+        working-directory: craftmine-port/source/apothic-enchanting
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal
+
+      - name: Build and publish Apothic Spawners
+        working-directory: craftmine-port/source/apothic-spawners
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal
