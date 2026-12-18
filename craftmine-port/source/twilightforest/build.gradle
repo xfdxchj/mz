@@ -128,13 +128,13 @@ neoForge {
 
 		client {
 			client()
-			systemProperty 'forge.enabledGameTestNamespaces', mod_id
+			systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
 			programArguments.addAll '--username', secrets.getProperty("username") ?: 'Dev', secrets.getProperty("uuid") ? '--uuid' : '', secrets.getProperty("uuid") ?: '', '-Xss10m'
 		}
 
 		server {
 			server()
-			systemProperty 'forge.enabledGameTestNamespaces', mod_id
+			systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
 			programArgument '--nogui'
 		}
 
@@ -208,12 +208,12 @@ dependencies {
 	testCompileOnly "${beanification}:test-sources"
 
 	//make sure to only pick one of these when testing (switch others to compileOnly)
-	implementation "mezz.jei:jei-${project.minecraft_version}-neoforge:${project.jei_version}"
+	implementation "mezz.jei:jei-${project.jei_minecraft_version}-neoforge:${project.jei_version}"
 	compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${project.rei_version}"
 	compileOnly "dev.emi:emi-neoforge:${project.emi_version}+${project.minecraft_version}"
 
 	// theillusivec4
-	implementation "top.theillusivec4.curios:curios-neoforge:${project.curios_version}+${project.minecraft_version}"
+	implementation "top.theillusivec4.curios:curios-neoforge:${project.curios_version}+${project.curios_minecraft_version}"
 
 	//curse maven
 	implementation "curse.maven:jade-324717:5529595"
