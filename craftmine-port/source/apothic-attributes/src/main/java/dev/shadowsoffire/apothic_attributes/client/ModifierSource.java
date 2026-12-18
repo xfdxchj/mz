@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.MobEffectTextureManager;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -103,7 +104,7 @@ public abstract class ModifierSource<T> implements Comparable<ModifierSource<T>>
             stack.pushPose();
             stack.scale(scale, scale, 1);
             stack.translate(x / scale, y / scale, 0);
-            gfx.blit(0, 0, 0, 18, 18, sprite);
+            gfx.blitSprite(RenderType::guiTextured, sprite, 0, 0, 18, 18);
             stack.popPose();
         }
 
