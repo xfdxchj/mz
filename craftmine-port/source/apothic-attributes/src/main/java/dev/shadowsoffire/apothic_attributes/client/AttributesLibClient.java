@@ -43,7 +43,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.GatherEffectScreenTooltipsEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -160,7 +160,7 @@ public class AttributesLibClient {
 
     public static class ModBusSub {
         @SubscribeEvent
-        public static void clientReload(RegisterClientReloadListenersEvent e) {
+        public static void clientReload(AddClientReloadListenersEvent e) {
             e.registerReloadListener(ALConfig.makeReloader());
         }
 
