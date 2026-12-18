@@ -161,5 +161,122 @@
   "parentId": 15,
   "scrollX": 0,
   "scrollY": 0
+ },
+ {
+  "id": 19,
+  "expanded": false,
+  "name": "体育馆",
+  "order": 19,
+  "parentId": 15,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 20,
+  "expanded": false,
+  "name": "操场",
+  "order": 20,
+  "parentId": 19,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 21,
+  "expanded": false,
+  "name": "游泳馆",
+  "order": 21,
+  "parentId": 15,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 22,
+  "expanded": false,
+  "name": "礼堂",
+  "order": 22,
+  "parentId": 15,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 23,
+  "expanded": false,
+  "name": "美术教室",
+  "order": 23,
+  "parentId": 6,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 24,
+  "expanded": false,
+  "name": "理科实验室",
+  "order": 24,
+  "parentId": 6,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 25,
+  "expanded": false,
+  "name": "学生会室",
+  "order": 25,
+  "parentId": 12,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 26,
+  "expanded": false,
+  "name": "广播室",
+  "order": 26,
+  "parentId": 12,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 27,
+  "expanded": false,
+  "name": "地下设备室",
+  "order": 27,
+  "parentId": 1,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 28,
+  "expanded": false,
+  "name": "校门岗亭",
+  "order": 28,
+  "parentId": 15,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 29,
+  "expanded": false,
+  "name": "中庭花园",
+  "order": 29,
+  "parentId": 15,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 30,
+  "expanded": false,
+  "name": "男生宿舍单间",
+  "order": 30,
+  "parentId": 17,
+  "scrollX": 0,
+  "scrollY": 0
+ },
+ {
+  "id": 31,
+  "expanded": false,
+  "name": "女生宿舍单间",
+  "order": 31,
+  "parentId": 18,
+  "scrollX": 0,
+  "scrollY": 0
  }
 ]
