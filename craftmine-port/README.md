@@ -14,8 +14,8 @@ Minecraft 25w14craftmine（2025 愚人节快照，基于 1.21.5）+ NeoForge 0.2
 ## 当前状态（2026-12-18）
 
 - 已完成：25w14craftmine + NeoForge 0.25w14craftmine.5-beta 开发环境搭通；MDK 示例工程编译成功；**Placebo 已移植并能编译、打包、进游戏加载**。
-- 进行中：Apothic Attributes 已改构建配置，还剩 6 个编译错误。
-- 未开始：Apothic Enchanting、Apothic Spawners、Apotheosis、Patchouli、Curios、GatewaysToEternity、Twilight Forest、Tinkers' Construct、Mantle。
+- 进行中：Apothic Attributes 的 6 处 API 编译问题已完成源码修改，尚待本地 Gradle 编译确认；其余目标模组尚未完成。
+- 本次移植范围：除 Tinkers' Construct 外，完成 Placebo、Apothic Attributes、Apothic Enchanting、Apothic Spawners、Apotheosis、Patchouli、Curios、GatewaysToEternity、Twilight Forest。Mantle 仅在非匠魂目标模组确有依赖时才纳入。
 - 另发现 2 个已在 NeoForge 关闭的 25w14craftmine 上游 bug（黑块渲染、进矿洞断线），修复方案见 `docs/已知上游问题与修复.md`，计划用一个独立修复 mod 解决。
 
 ## 目录
@@ -39,12 +39,11 @@ Minecraft 25w14craftmine（2025 愚人节快照，基于 1.21.5）+ NeoForge 0.2
 ```powershell
 # 编译某个模组（以 placebo 为例）
 cd <repo>\source\placebo
-$env:JAVA_OPTS='-Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=7890 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=7890'
 .\gradlew.bat compileJava --console=plain
 
 # 打包并发布到本地 maven（供 Apothic 系列依赖）
 .\gradlew.bat jar publishToMavenLocal --console=plain
 ```
 
-- 要求：JDK 21、Gradle 9.2.1（wrapper 已指向）、网络代理 127.0.0.1:7890。
+- 要求：JDK 21、Gradle 9.2.1（wrapper 已指向）。如果所在网络需要代理，请通过当前机器的环境变量或用户级 Gradle 配置设置，不要把本机代理地址写进项目 `gradle.properties`。
 - 本机路径（仅供对照，换机器按自己的路径改）：源码在 `D:\MineCraft\ports\src\`，游戏在 `D:\MineCraft\.minecraft\versions\neoforge-0.25w14craftmine.5-beta\`，测试 mods 目录是同目录下 `mods\`。
