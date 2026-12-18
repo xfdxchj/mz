@@ -161,7 +161,7 @@ public class AttributesLibClient {
     public static class ModBusSub {
         @SubscribeEvent
         public static void clientReload(AddClientReloadListenersEvent e) {
-            e.registerReloadListener(ALConfig.makeReloader());
+            e.addListener(ApothicAttributes.loc("config"), ALConfig.makeReloader());
         }
 
         @SubscribeEvent
