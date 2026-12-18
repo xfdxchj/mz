@@ -69,6 +69,10 @@ tasks.named('processResources').configure {
     dependsOn tasks.named('prepareCuriosSource')
 }
 
+tasks.matching { it.name == 'createMinecraftArtifacts' }.configureEach {
+    dependsOn tasks.named('prepareCuriosSource')
+}
+
 neoForge {
     version = project.neoforge_version
     addModdingDependenciesTo sourceSets.test
