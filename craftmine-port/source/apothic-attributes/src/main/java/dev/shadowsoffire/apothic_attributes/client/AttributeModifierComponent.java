@@ -10,6 +10,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
@@ -28,7 +29,7 @@ public class AttributeModifierComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         return this.text.size() * 10;
     }
 
@@ -38,8 +39,8 @@ public class AttributeModifierComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font font, int x, int y, GuiGraphics gfx) {
-        gfx.blit(TEXTURE, x, y, 0, this.source == null ? 9 : 0, 0, 9, 9, 18, 9);
+    public void renderImage(Font font, int x, int y, int width, int height, GuiGraphics gfx) {
+        gfx.blit(RenderType::guiTextured, TEXTURE, x, y, 0, this.source == null ? 9 : 0, 9, 9, 18, 9);
         if (this.source == null) return;
         this.source.render(gfx, font, x, y);
     }
