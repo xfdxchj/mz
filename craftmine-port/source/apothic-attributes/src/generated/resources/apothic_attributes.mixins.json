@@ -7,8 +7,8 @@
     "mixins": [
         "CombatRulesMixin",
         "EntityMixin",
-        "IItemExtensionMixin",
         "LivingEntityMixin",
+        "LivingEntityElytraMixin",
         "NearestAttackableTargetGoalMixin",
         "PlayerMixin",
         "ThrownTridentMixin"
