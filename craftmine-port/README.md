@@ -11,10 +11,10 @@ Minecraft 25w14craftmine（2025 愚人节快照，基于 1.21.5）+ NeoForge 0.2
 2. **本轮不移植 Tinkers' Construct（匠魂）**。Mantle 随匠魂排除，除非后续确认其他目标模组存在直接依赖。
 3. 服务器侧核心整合 Mod 属于后续独立工作，不计入本轮模组移植验收。
 
-## 当前状态（2026-12-18）
+## 当前状态（2026-12-19）
 
 - 已完成：25w14craftmine + NeoForge 0.25w14craftmine.5-beta 开发环境搭通；MDK 示例工程编译成功；**Placebo 已移植并能编译、打包、进游戏加载**。
-- 进行中：Apothic Attributes 的 6 处 API 编译问题已完成源码修改，尚待本地 Gradle 编译确认；其余目标模组尚未完成。
+- 进行中：Apothic Attributes 首轮 CI 暴露 45 个跨版本 API 编译错误，已提交第一批迁移修复，尚未获得修复后的 CI 结果。Apothic Enchanting / Spawners 已完成首轮构建配置迁移；Patchouli、Gateways、Twilight Forest、Apotheosis 已开始调整目标版本和依赖，但尚未通过编译验证。
 - 本次移植范围：除 Tinkers' Construct 外，完成 Placebo、Apothic Attributes、Apothic Enchanting、Apothic Spawners、Apotheosis、Patchouli、Curios、GatewaysToEternity、Twilight Forest。Mantle 仅在非匠魂目标模组确有依赖时才纳入。
 - 另发现 2 个已在 NeoForge 关闭的 25w14craftmine 上游 bug（黑块渲染、进矿洞断线），修复方案见 `docs/已知上游问题与修复.md`，计划用一个独立修复 mod 解决。
 
