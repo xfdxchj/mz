@@ -20,6 +20,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: craftmine-port-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   apothic-dependency-chain:
     runs-on: ubuntu-latest
