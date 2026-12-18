@@ -111,7 +111,7 @@ public class AttributesGui implements Renderable, GuiEventListener {
     @SuppressWarnings("deprecation")
     public void refreshData() {
         this.data.clear();
-        BuiltInRegistries.ATTRIBUTE.holders()
+        BuiltInRegistries.ATTRIBUTE.listElements()
             .map(this.player::getAttribute)
             .filter(Objects::nonNull)
             .filter(ai -> !ALConfig.hiddenAttributes.contains(ai.getAttribute().unwrapKey().get().location()))
