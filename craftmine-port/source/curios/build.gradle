@@ -85,9 +85,9 @@ tasks.register('prepareCuriosSource') {
         patchSource('java/top/theillusivec4/curios/common/inventory/container/CuriosMenu.java', [
             'this.player = playerInventory.player;': 'this.player = playerInventory.player();',
             'this.addCraftingGridSlots(98, 18);': 'this.addCraftingGridSlots(this.player, 98, 18);',
-            'serverlevel.getServer()\\n          .getRecipeManager()': 'serverlevel.recipeAccess()',
-            '  @Override\\n  public int getGridWidth()': '  public int getGridWidth()',
-            '  @Override\\n  public int getGridHeight()': '  public int getGridHeight()'
+            'serverlevel.getServer()\n          .getRecipeManager()': 'serverlevel.recipeAccess()',
+            '  @Override\n  public int getGridWidth()': '  public int getGridWidth()',
+            '  @Override\n  public int getGridHeight()': '  public int getGridHeight()'
         ])
     }
 }
