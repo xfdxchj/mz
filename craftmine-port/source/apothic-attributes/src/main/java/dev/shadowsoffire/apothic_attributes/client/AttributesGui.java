@@ -250,13 +250,18 @@ public class AttributesGui implements Renderable, GuiEventListener {
             }
 
             List<ClientTooltipComponent> finalTooltip = new ArrayList<>(list.size());
+            List<FormattedCharSequence> plainTooltip = new ArrayList<>(list.size());
             for (Component txt : list) {
                 this.addComp(txt, finalTooltip);
+                plainTooltip.addAll(this.font.split(txt, this.leftPos - 16));
             }
 
             if (inst.getModifiers().stream().anyMatch(modif -> modif.amount() != 0)) {
                 this.addComp(CommonComponents.EMPTY, finalTooltip);
-                this.addComp(Component.translatable("apothic_attributes.gui.modifiers").withStyle(ChatFormatting.GOLD), finalTooltip);
+                plainTooltip.add(CommonComponents.EMPTY.getVisualOrderText());
+                Component modifierTitle = Component.translatable("apothic_attributes.gui.modifiers").withStyle(ChatFormatting.GOLD);
+                this.addComp(modifierTitle, finalTooltip);
+                plainTooltip.addAll(this.font.split(modifierTitle, this.leftPos - 16));
 
                 Map<ResourceLocation, ModifierSource<?>> modifiersToSources = new HashMap<>();
 
@@ -278,6 +283,7 @@ public class AttributesGui implements Renderable, GuiEventListener {
                             Component comp = attr.toComponent(modif, ApothicAttributes.getTooltipFlag());
                             var src = modifiersToSources.get(modif.id());
                             finalTooltip.add(new AttributeModifierComponent(src, comp, this.font, this.leftPos - 16));
+                            plainTooltip.addAll(this.font.split(comp, this.leftPos - 16));
                         }
                     }
 
@@ -290,20 +296,27 @@ public class AttributesGui implements Renderable, GuiEventListener {
                 }
 
                 this.addComp(CommonComponents.EMPTY, finalTooltip);
-                this.addComp(Component.translatable("apothic_attributes.gui.formula").withStyle(ChatFormatting.GOLD), finalTooltip);
+                plainTooltip.add(CommonComponents.EMPTY.getVisualOrderText());
+                Component formulaTitle = Component.translatable("apothic_attributes.gui.formula").withStyle(ChatFormatting.GOLD);
+                this.addComp(formulaTitle, finalTooltip);
+                plainTooltip.addAll(this.font.split(formulaTitle, this.leftPos - 16));
 
                 Component base = isDynamic ? Component.translatable("apothic_attributes.gui.formula.base") : baseComp;
                 Component value = isDynamic ? Component.translatable("apothic_attributes.gui.formula.value") : valueComp;
 
                 Component formula = buildFormula(base, value, numericValues, attr);
                 this.addComp(formula, finalTooltip);
+                plainTooltip.addAll(this.font.split(formula, this.leftPos - 16));
             }
             else if (isDynamic) {
                 this.addComp(CommonComponents.EMPTY, finalTooltip);
-                this.addComp(Component.translatable("apothic_attributes.gui.no_modifiers").withStyle(ChatFormatting.GOLD), finalTooltip);
+                plainTooltip.add(CommonComponents.EMPTY.getVisualOrderText());
+                Component noModifiers = Component.translatable("apothic_attributes.gui.no_modifiers").withStyle(ChatFormatting.GOLD);
+                this.addComp(noModifiers, finalTooltip);
+                plainTooltip.addAll(this.font.split(noModifiers, this.leftPos - 16));
             }
 
-            gfx.renderTooltipInternal(font, finalTooltip, this.leftPos - 16 - finalTooltip.stream().map(c -> c.getWidth(this.font)).max(Integer::compare).get(), mouseY, DefaultTooltipPositioner.INSTANCE, null);
+            gfx.renderTooltip(font, plainTooltip, this.leftPos - 16 - plainTooltip.stream().map(this.font::width).max(Integer::compare).orElse(0), mouseY);
         }
     }
 
