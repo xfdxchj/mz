@@ -18,13 +18,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
 neoForge {
     version = project.properties.forgeVersion
 
-    parchment {
-        def split = "${parchmentVersion}".split('-')
-        minecraftVersion = split[1]
-        mappingsVersion = split[0]
-    }
-
-    mods {
+mods {
         create(project.name) {
             sourceSet project.sourceSets.main
         }
@@ -38,13 +32,13 @@ neoForge {
 
         client {
             client()
-            systemProperty 'forge.enabledGameTestNamespaces', "${modid}"
+            systemProperty 'neoforge.enabledGameTestNamespaces', "${modid}"
             ideName = "${project.name} - Client"
         }
 
         server {
             server()
-            systemProperty 'forge.enabledGameTestNamespaces', "${modid}"
+            systemProperty 'neoforge.enabledGameTestNamespaces', "${modid}"
             programArgument '--nogui'
             ideName = "${project.name} - Server"
         }
