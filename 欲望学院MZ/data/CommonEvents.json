@@ -1,0 +1,197 @@
+[
+ null,
+ {
+  "id": 1,
+  "list": [
+   {
+    "code": 0,
+    "indent": 0,
+    "parameters": []
+   }
+  ],
+  "name": "",
+  "switchId": 1,
+  "trigger": 0
+ },
+ {
+  "id": 2,
+  "list": [
+   {
+    "code": 0,
+    "indent": 0,
+    "parameters": []
+   }
+  ],
+  "name": "",
+  "switchId": 1,
+  "trigger": 0
+ },
+ {
+  "id": 3,
+  "list": [
+   {
+    "code": 0,
+    "indent": 0,
+    "parameters": []
+   }
+  ],
+  "name": "",
+  "switchId": 1,
+  "trigger": 0
+ },
+ {
+  "id": 4,
+  "list": [
+   {
+    "code": 0,
+    "indent": 0,
+    "parameters": []
+   }
+  ],
+  "name": "",
+  "switchId": 1,
+  "trigger": 0
+ },
+ {
+  "id": 5,
+  "list": [
+   {
+    "code": 355,
+    "indent": 0,
+    "parameters": [
+     "var v=$gameVariables;v.setValue(1,1);v.setValue(2,0);for(var i=3;i<=18;i++)v.setValue(i,0);v.setValue(13,'早上');var S=$gameSwitches;S.setValue(1,true);S.setValue(10,false);S.setValue(11,false);S.setValue(12,false);S.setValue(13,true);S.setValue(14,false);"
+    ]
+   },
+   {
+    "code": 101,
+    "indent": 0,
+    "parameters": [
+     "",
+     0,
+     0,
+     2,
+     ""
+    ]
+   },
+   {
+    "code": 401,
+    "indent": 0,
+    "parameters": [
+     "【第 1 天 · 早上】"
+    ]
+   },
+   {
+    "code": 401,
+    "indent": 0,
+    "parameters": [
+     "学校被「欲望的力量」封锁了。"
+    ]
+   },
+   {
+    "code": 401,
+    "indent": 0,
+    "parameters": [
+     "前 10 天一切照常，之后会怎样没人知道。"
+    ]
+   },
+   {
+    "code": 401,
+    "indent": 0,
+    "parameters": [
+     "先去教室看看吧。"
+    ]
+   },
+   {
+    "code": 0,
+    "indent": 0,
+    "parameters": []
+   }
+  ],
+  "name": "开场",
+  "switchId": 1,
+  "trigger": 0
+ },
+ {
+  "id": 6,
+  "list": [
+   {
+    "code": 355,
+    "indent": 0,
+    "parameters": [
+     "var v=$gameVariables;var p=v.value(2)+1,d=v.value(1);if(p>5){p=0;d=d+1;v.setValue(1,d);for(var i=14;i<=18;i++)v.setValue(i,0);}v.setValue(2,p);v.setValue(13,['早上','上课','课间','午餐','上课','晚上自由活动'][p]);var S=$gameSwitches;S.setValue(10,p===2);S.setValue(11,p===3);S.setValue(12,p===5);S.setValue(13,p===0);S.setValue(14,p===1||p===4);if(d>25){S.setValue(8,true);}"
+    ]
+   },
+   {
+    "code": 101,
+    "indent": 0,
+    "parameters": [
+     "",
+     0,
+     0,
+     2,
+     ""
+    ]
+   },
+   {
+    "code": 401,
+    "indent": 0,
+    "parameters": [
+     "第 \\V[1] 天 · \\V[13]"
+    ]
+   },
+   {
+    "code": 0,
+    "indent": 0,
+    "parameters": []
+   }
+  ],
+  "name": "时间推进",
+  "switchId": 1,
+  "trigger": 0
+ },
+ {
+  "id": 7,
+  "list": [
+   {
+    "code": 355,
+    "indent": 0,
+    "parameters": [
+     "var v=$gameVariables;v.setValue(1,v.value(1)+1);v.setValue(2,0);v.setValue(13,'早上');for(var i=14;i<=18;i++)v.setValue(i,0);var S=$gameSwitches;S.setValue(10,false);S.setValue(11,false);S.setValue(12,false);S.setValue(13,true);S.setValue(14,false);"
+    ]
+   },
+   {
+    "code": 101,
+    "indent": 0,
+    "parameters": [
+     "",
+     0,
+     0,
+     2,
+     ""
+    ]
+   },
+   {
+    "code": 401,
+    "indent": 0,
+    "parameters": [
+     "第 \\V[1] 天 · \\V[13]"
+    ]
+   },
+   {
+    "code": 401,
+    "indent": 0,
+    "parameters": [
+     "……新的一天开始了。"
+    ]
+   },
+   {
+    "code": 0,
+    "indent": 0,
+    "parameters": []
+   }
+  ],
+  "name": "新的一天",
+  "switchId": 1,
+  "trigger": 0
+ }
+]
