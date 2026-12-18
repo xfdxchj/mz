@@ -127,6 +127,9 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into layout.buildDirectory.dir('generated/sources/modMetadata')
 }
 
+generateModMetadata.configure {
+    dependsOn tasks.named('prepareCuriosSource')
+}
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
