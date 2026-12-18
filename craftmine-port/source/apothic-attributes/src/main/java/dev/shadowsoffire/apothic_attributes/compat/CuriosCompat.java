@@ -103,32 +103,64 @@ public class CuriosCompat {
      * Unfortunately this falls apart if multiple mods try to create equipment slots and groups for the same curio slot. Not sure what to do about that just yet.
      */
     public static void stackAttrModifierCompat(CurioAttributeModifierEvent e) {
-        Holder<EntityEquipmentSlot> curioSlot = getSlotForCurio(e.getSlotContext().identifier());
-        if (curioSlot != null) {
-            var builder = StackAttributeModifiers.builder();
-            // Try to find a group with the same name, if it exists.
-            // The mod which created the equipment slot should have also created the group object.
-            EntitySlotGroup group = BuiltInRegs.ENTITY_SLOT_GROUP.get(curioSlot.getKey().location());
-            if (group != null) {
-                e.getModifiers().forEach((attr, modif) -> {
-                    builder.add(attr, modif, group);
-                });
+        // Curios 11 fires this event for an ItemStack, not for a particular equipped slot.
+        // Reconstruct the relevant slot identifiers from the modifier predicates.
+        java.util.Set<String> slotIds = new java.util.LinkedHashSet<>();
+        for (var entry : e.getImmutableModifiers()) {
+            slotIds.addAll(entry.slotType().id());
+            if (entry.slotType().id().isEmpty()) {
+                for (EntityEquipmentSlot slot : BuiltInRegs.ENTITY_EQUIPMENT_SLOT) {
+                    if (slot instanceof CurioEquipmentSlot curioSlot) {
+                        slotIds.add(curioSlot.curioType());
+                    }
+                }
+            }
+        }
+
+        Map<String, Holder<EntityEquipmentSlot>> slotMap = new HashMap<>();
+        Map<String, EntitySlotGroup> groupMap = new HashMap<>();
+        for (String id : slotIds) {
+            Holder<EntityEquipmentSlot> slot = getSlotForCurio(id);
+            if (slot != null) {
+                EntitySlotGroup group = BuiltInRegs.ENTITY_SLOT_GROUP.get(slot.getKey().location())
+                    .map(Holder::value)
+                    .orElse(null);
+                if (group != null) {
+                    slotMap.put(id, slot);
+                    groupMap.put(id, group);
+                }
+            }
+        }
+        if (slotMap.isEmpty()) return;
+
+        var builder = StackAttributeModifiers.builder();
+        for (var entry : e.getImmutableModifiers()) {
+            for (var slot : slotMap.entrySet()) {
+                if (entry.slotType().matches(slot.getKey())) {
+                    builder.add(entry.attributeHolder(), entry.modifier(), groupMap.get(slot.getKey()));
+                }
+            }
+        }
+
+        var event = new StackAttributeModifiersEvent(e.getItemStack(), builder.build());
+        NeoForge.EVENT_BUS.post(event);
+
+        if (event.hasChanges()) {
+            // Preserve Curios' original predicates, including modifiers for slots unknown to Apothic.
+            var original = java.util.List.copyOf(e.getImmutableModifiers());
+            e.clearModifiers();
+            for (var entry : original) {
+                e.addModifier(entry.attributeHolder(), entry.modifier(), entry.slotType());
             }
 
-            var event = new StackAttributeModifiersEvent(e.getItemStack(), builder.build());
-            NeoForge.EVENT_BUS.post(event);
-
-            if (event.hasChanges()) {
-                // Only wipe the original modifiers if we were able to populate them to the stack event.
-                if (group != null) {
-                    e.clearModifiers();
-                }
-                StackAttributeModifiers newModifs = event.build();
-
-                for (StackAttributeModifiers.Entry entry : newModifs.modifiers()) {
-                    if (entry.slots().test(curioSlot)) {
-                        e.addModifier(entry.attribute(), entry.modifier());
-                    }
+            StackAttributeModifiers changed = event.build();
+            for (StackAttributeModifiers.Entry entry : changed.modifiers()) {
+                java.util.List<String> applicable = slotMap.entrySet().stream()
+                    .filter(slot -> entry.slots().test(slot.getValue()))
+                    .map(Map.Entry::getKey)
+                    .toList();
+                if (!applicable.isEmpty()) {
+                    e.replaceModifier(entry.attribute(), entry.modifier(), applicable.toArray(String[]::new));
                 }
             }
         }
