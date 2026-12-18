@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-import top.theillusivec4.curios.client.gui.CuriosScreen;
+import top.theillusivec4.curios.client.screen.CuriosScreen;
 
 public class CuriosClientCompat {
 
