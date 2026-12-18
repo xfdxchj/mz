@@ -19,7 +19,7 @@ neoForge {
     version = project.properties.forgeVersion
 
 mods {
-        create(project.name) {
+        create(project.modid) {
             sourceSet project.sourceSets.main
         }
     }
