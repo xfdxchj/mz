@@ -184,7 +184,7 @@ public class AttributeEvents {
     private static void applyPostColdDamage(LivingEntity attacker, LivingEntity target, DamageSource src, float dmg, float delta) {
         int duration = (int) Math.min(150, 15 * dmg);
         int amp = Math.max(0, Mth.log2(Math.round(dmg / 5)));
-        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, amp));
+        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, duration, amp));
     }
 
     /**
@@ -272,7 +272,7 @@ public class AttributeEvents {
     @SubscribeEvent
     public void arrow(EntityJoinLevelEvent e) {
         if (e.getEntity() instanceof AbstractArrow arrow) {
-            if (arrow.level().isClientSide || arrow.getPersistentData().getBoolean("apothic_attributes.arrow.done")) return;
+            if (arrow.level().isClientSide || arrow.getPersistentData().getBoolean("apothic_attributes.arrow.done").orElse(false)) return;
             if (arrow.getOwner() instanceof LivingEntity le) {
                 arrow.setBaseDamage(arrow.getBaseDamage() * le.getAttributeValue(ALObjects.Attributes.ARROW_DAMAGE));
                 arrow.setDeltaMovement(arrow.getDeltaMovement().scale(le.getAttributeValue(ALObjects.Attributes.ARROW_VELOCITY)));
@@ -429,7 +429,7 @@ public class AttributeEvents {
 
     @SubscribeEvent
     public void reloads(AddServerReloadListenersEvent e) {
-        e.addListener(ALConfig.makeReloader());
+        e.addListener(ApothicAttributes.loc("config"), ALConfig.makeReloader());
     }
 
     @SubscribeEvent
