@@ -5,11 +5,11 @@ Minecraft 25w14craftmine（2025 愚人节快照，基于 1.21.5）+ NeoForge 0.2
 
 ## 目标
 
-1. 把 3 个内容模组及其前置移植到 25w14craftmine：
-   - 暮色森林 The Twilight Forest（原 1.21.1 Fabric/NeoForge 分支）
-   - 神化 Apotheosis（原 1.21.1 NeoForge）+ 前置 Placebo、Apothic Attributes、Apothic Enchanting、Apothic Spawners、Patchouli、Curios（可选还有 GatewaysToEternity）
-   - 匠魂 Tinkers' Construct（原 1.20.1 Forge）+ 前置 Mantle（原 1.20.1 Forge）
-2. 服务器这边另做核心整合 mod（改动原版维度/内容，并接入上面这些模组）。
+1. 将以下模组及必要前置完整移植到 25w14craftmine + NeoForge：
+   - 神化 Apotheosis：Placebo、Apothic Attributes、Apothic Enchanting、Apothic Spawners、Patchouli、Curios、GatewaysToEternity
+   - 暮色森林 The Twilight Forest
+2. **本轮不移植 Tinkers' Construct（匠魂）**。Mantle 随匠魂排除，除非后续确认其他目标模组存在直接依赖。
+3. 服务器侧核心整合 Mod 属于后续独立工作，不计入本轮模组移植验收。
 
 ## 当前状态（2026-12-18）
 
