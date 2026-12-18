@@ -45,7 +45,7 @@ public class BonusModifierCommand {
                 .then(Commands.argument("op", StringArgumentType.word()).suggests(SUGGEST_OP).then(Commands.argument("value", FloatArgumentType.floatArg())
                     .then(Commands.argument("slot", ResourceLocationArgument.id()).suggests(SUGGEST_SLOT).executes(c -> {
                         Player p = c.getSource().getPlayerOrException();
-                        Holder<Attribute> attrib = BuiltInRegistries.ATTRIBUTE.getHolder(ResourceKey.create(Registries.ATTRIBUTE, c.getArgument("attribute", ResourceLocation.class))).orElseThrow();
+                        Holder<Attribute> attrib = BuiltInRegistries.ATTRIBUTE.getHolderOrThrow(ResourceKey.create(Registries.ATTRIBUTE, c.getArgument("attribute", ResourceLocation.class)));
                         Operation op = Operation.valueOf(c.getArgument("op", String.class).toUpperCase(Locale.ROOT));
                         EntitySlotGroup slot = BuiltInRegs.ENTITY_SLOT_GROUP.get(c.getArgument("slot", ResourceLocation.class)).map(Holder::value).orElse(null);
                         Preconditions.checkNotNull(slot, "Unknown slot: " + c.getArgument("slot", ResourceLocation.class));
