@@ -27,7 +27,7 @@ public class PlayerMixin {
     @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), method = "attack(Lnet/minecraft/world/entity/Entity;)V", require = 1)
     private static boolean apoth_handleKilledByAuxDmg(Entity target, DamageSource src, float dmg, Operation<Boolean> wrapped) {
         boolean res = wrapped.call(target, src, dmg);
-        return res || target.getPersistentData().getBoolean("apoth.killed_by_aux_dmg");
+        return res || target.getPersistentData().getBoolean("apoth.killed_by_aux_dmg").orElse(false);
     }
 
     /**
