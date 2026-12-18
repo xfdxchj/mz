@@ -287,6 +287,15 @@ def mavenToken = System.getenv("MAVEN_PASS")?: secrets.getProperty("maven_passwo
 
 publishing {
 	publications {
+		create('localMaven', MavenPublication) {
+			groupId group_name
+			artifactId "${mod_id}-${minecraft_version}"
+			version project.version
+			afterEvaluate {
+				artifact this.project.shadowJar
+				artifact this.project.sourceJar
+			}
+		}
 		create('mavenJava', MavenPublication) {
 			afterEvaluate {
 				artifact this.project.shadowJar
@@ -297,6 +306,7 @@ publishing {
 		}
 	}
 	repositories {
+		mavenLocal()
 		maven {
 			url "https://maven.tamaized.com/releases"
 			credentials {
