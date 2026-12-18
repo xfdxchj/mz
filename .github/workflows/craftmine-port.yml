@@ -9,6 +9,10 @@ on:
       - "craftmine-port/source/apothic-attributes/**"
       - "craftmine-port/source/apothic-enchanting/**"
       - "craftmine-port/source/apothic-spawners/**"
+      - "craftmine-port/source/patchouli/**"
+      - "craftmine-port/source/gateways-to-eternity/**"
+      - "craftmine-port/source/twilightforest/**"
+      - "craftmine-port/source/apotheosis/**"
       - ".github/workflows/craftmine-port.yml"
   workflow_dispatch:
 
@@ -55,3 +59,27 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal
+
+      - name: Build and publish Patchouli
+        working-directory: craftmine-port/source/patchouli
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace --console=plain :NeoForge:compileJava :NeoForge:jar publishToMavenLocal
+
+      - name: Build and publish Gateways to Eternity
+        working-directory: craftmine-port/source/gateways-to-eternity
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal
+
+      - name: Build and publish Twilight Forest
+        working-directory: craftmine-port/source/twilightforest
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace --console=plain compileJava jar shadowJar publishLocalMavenPublicationToMavenLocal
+
+      - name: Build Apotheosis
+        working-directory: craftmine-port/source/apotheosis
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace --console=plain compileJava jar
