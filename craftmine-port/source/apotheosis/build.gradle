@@ -114,6 +114,7 @@ dependencies {
     if (project.hasProperty('gamestagesVersion'))         localImplementation "net.darkhax.gamestages:GameStages-Forge-${mcVersion}:${gamestagesVersion}"
     if (project.hasProperty('twilightFileId'))            localImplementation "curse.maven:the-twilight-forest-227639:${twilightFileId}"
     if (project.hasProperty('gatewaysVersion'))           localImplementation "dev.shadowsoffire:GatewaysToEternity:${mcVersion}-${gatewaysVersion}"
+    if (project.hasProperty('twilightVersion'))           localImplementation "com.github.teamtwilight.twilightforest:twilightforest-${mcVersion}:${twilightVersion}"
     if (project.hasProperty('apothicAttributesVersion'))  implementation      "dev.shadowsoffire:ApothicAttributes:${mcVersion}-${apothicAttributesVersion}"
     // Apothic Spawners and Apothic Enchanting are optional at runtime, but required for compilation and datagen.
     // Pass -PexcludeApothicSpawners / -PexcludeApothicEnchanting to drop one from dev runs. Never combine these with runData.
@@ -333,6 +334,7 @@ tasks.register('stockDataPack', Zip) {
 
 publishing {
     repositories {
+        mavenLocal()
         maven {
             name = "shadowsMaven"
             url = "https://maven.shadowsoffire.dev/releases"
