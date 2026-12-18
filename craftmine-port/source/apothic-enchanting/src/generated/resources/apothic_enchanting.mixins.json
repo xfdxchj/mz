@@ -1,0 +1,30 @@
+{
+    "required": true,
+    "package": "dev.shadowsoffire.apothic_enchanting.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "AnvilMenuMixin",
+        "BlockMixin",
+        "BlocksMixin",
+        "CandleBlockMixin",
+        "CrossbowItemMixin",
+        "EnchantingTableBlockEntityMixin",
+        "EnchantmentMixin",
+        "GoldToolsHaveFortuneModuleMixin",
+        "IShearableMixin",
+        "ItemMixin",
+        "ItemStackMixin",
+        "ShearsItemMixin",
+        "SheepMixin",
+        "SpellCrossbowMixin",
+        "TemptGoalMixin",
+        "ThrownTridentMixin",
+        "TridentItemMixin"
+    ],
+    "client": [
+        "client.AnvilScreenMixin",
+        "client.EnchantmentScreenMixin",
+        "client.EnchantTableRendererMixin"
+    ],
+    "minVersion": "0.8"
+}

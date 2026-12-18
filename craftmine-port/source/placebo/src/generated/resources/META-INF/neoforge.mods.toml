@@ -1,0 +1,34 @@
+modLoader="javafml"
+
+loaderVersion="[2,)"
+
+license="MIT License"
+
+[[mods]] #mandatory
+
+modId="placebo"
+
+version="9.9.4"
+
+displayName="Placebo"
+
+authors="Shadows_of_Fire"
+
+description='''1 (one) library boi'''
+
+[[mixins]]
+config="placebo.mixins.json"
+
+[[dependencies.placebo]]
+    modId="minecraft"
+    type="required"
+    versionRange="[25w14craftmine,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.placebo]]
+    modId="neoforge"
+    type="required"
+    versionRange="[0.25w14craftmine.5-beta,)"
+    ordering="NONE"
+    side="BOTH"

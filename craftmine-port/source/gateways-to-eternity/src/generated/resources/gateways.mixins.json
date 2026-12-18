@@ -1,0 +1,12 @@
+{
+    "required": true,
+    "package": "dev.shadowsoffire.gateways.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "SpawnerBlockEntityMixin"
+    ],
+    "client": [
+
+    ],
+    "minVersion": "0.8"
+}
