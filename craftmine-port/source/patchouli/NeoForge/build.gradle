@@ -50,7 +50,7 @@ dependencies {
     implementation project(":Xplat")
 
     compileOnly "mezz.jei:jei-1.21.5-common-api:21.4.0.27"
-    testCompileOnly "mezz.jei:jei-1.21-common-api:19.5.0.33"
+    testCompileOnly "mezz.jei:jei-1.21.5-common-api:21.4.0.27"
 }
 
 tasks.named('test').configure {
