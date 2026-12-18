@@ -24,7 +24,7 @@ public class PlayerMixin {
      * {@link LivingEntity#die(DamageSource)} from being called twice.
      * Under normal conditions, canceling the event will cause {@code hurt} to return false, which would prevent follow-up effects (like sweep attacks).
      */
-    @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), method = "attack(Lnet/minecraft/world/entity/Entity;)V", require = 1)
+    @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurtOrSimulate(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), method = "attack(Lnet/minecraft/world/entity/Entity;)V", require = 1)
     private static boolean apoth_handleKilledByAuxDmg(Entity target, DamageSource src, float dmg, Operation<Boolean> wrapped) {
         boolean res = wrapped.call(target, src, dmg);
         return res || target.getPersistentData().getBoolean("apoth.killed_by_aux_dmg").orElse(false);
@@ -37,7 +37,7 @@ public class PlayerMixin {
      * You might notice that the signature of this one is slightly different from the one above, which is because the receiver is always
      * a {@link LivingEntity} for the sweep attack.
      */
-    @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), method = "attack(Lnet/minecraft/world/entity/Entity;)V", require = 1)
+    @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hurtOrSimulate(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), method = "attack(Lnet/minecraft/world/entity/Entity;)V", require = 1)
     private static boolean apoth_markSweepAttacks(LivingEntity target, DamageSource src, float dmg, Operation<Boolean> wrapped) {
         target.getPersistentData().putBoolean("apoth.hit_by_sweep_attack", true);
         boolean res = wrapped.call(target, src, dmg);
