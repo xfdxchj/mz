@@ -75,7 +75,7 @@ jobs:
         working-directory: craftmine-port/source/patchouli
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace --console=plain :NeoForge:compileJava :NeoForge:jar publishToMavenLocal
+          ./gradlew --no-daemon --stacktrace --console=plain :NeoForge:compileJava :NeoForge:jar :NeoForge:publishToMavenLocal :Xplat:publishToMavenLocal
 
       - name: Build and publish Gateways to Eternity
         working-directory: craftmine-port/source/gateways-to-eternity
