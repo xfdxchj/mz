@@ -359,7 +359,6 @@ public class ALObjects {
          */
         public static final AttachmentType<CooldownTracker> COOLDOWNS = R.attachment("cooldowns", () -> new CooldownTracker(), b -> b
             .serialize(CooldownTracker.CODEC)
-            .sync((tracker, player) -> true, CooldownTracker.STREAM_CODEC)
             .copyOnDeath());
 
         /**
