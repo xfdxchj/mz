@@ -32,7 +32,7 @@ public abstract class SmithingMenuMixin extends ItemCombinerMenu {
 
     @Inject(at = @At("HEAD"), method = "onTake")
     protected void onTake(Player player, ItemStack stack, CallbackInfo ci) {
-        if (this.selectedRecipe.value() instanceof ReactiveSmithingRecipe ext) {
+        if (this.selectedRecipe != null && this.selectedRecipe.value() instanceof ReactiveSmithingRecipe ext) {
             ext.onCraft(this.inputSlots, player, stack);
         }
     }
