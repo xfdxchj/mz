@@ -79,7 +79,7 @@ public class ApothEnchantmentHelper {
      */
     public static List<EnchantmentInstance> selectEnchantment(RandomSource rand, ItemStack stack, int level, EnchantmentTableStats stats, RegistryLookup<Enchantment> reg) {
         List<EnchantmentInstance> chosenEnchants = new ArrayList<>();
-        int enchantability = stack.getEnchantmentValue();
+        int enchantability = java.util.Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.ENCHANTABLE)).map(net.minecraft.world.item.enchantment.Enchantable::value).orElse(0);
 
         if (enchantability > 0) {
             float quantaFactor = getQuantaFactor(rand, stats.quanta(), stats.stable());
