@@ -59,14 +59,14 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal
 
-      - name: Build and publish Apothic Enchanting
-        working-directory: craftmine-port/source/apothic-enchanting
+      - name: Build and publish Apothic Spawners
+        working-directory: craftmine-port/source/apothic-spawners
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal
 
-      - name: Build and publish Apothic Spawners
-        working-directory: craftmine-port/source/apothic-spawners
+      - name: Build and publish Apothic Enchanting
+        working-directory: craftmine-port/source/apothic-enchanting
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal
