@@ -2,6 +2,10 @@ package vazkii.patchouli.common.util;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.TypeAdapter;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import java.io.IOException;
 import com.google.gson.JsonObject;
 
 import net.minecraft.resources.ResourceLocation;
@@ -17,7 +21,7 @@ public final class SerializationUtil {
 
 	public static final IVariable.Serializer VARIABLE_SERIALIZER = new IVariable.Serializer();
 	public static final Gson RAW_GSON = new GsonBuilder()
-			.registerTypeAdapter(ResourceLocation.class, new ResourceLocation.Serializer())
+			.registerTypeAdapter(ResourceLocation.class, new TypeAdapter<ResourceLocation>() { public void write(JsonWriter out, ResourceLocation value) throws IOException { out.value(value.toString()); } public ResourceLocation read(JsonReader in) throws IOException { return ResourceLocation.parse(in.nextString()); } })
 			.registerTypeAdapter(IVariable.class, VARIABLE_SERIALIZER)
 			.create();
 	public static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
