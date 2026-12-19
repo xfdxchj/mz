@@ -24,7 +24,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -44,16 +43,6 @@ public class GatewaysClient {
         NeoForge.EVENT_BUS.addListener(GatewaysClient::renderPre);
     }
 
-    @SubscribeEvent
-    public static void colors(RegisterColorHandlersEvent.Item e) {
-        e.register((stack, tint) -> {
-            DynamicHolder<Gateway> gate = GatePearlItem.getGate(stack);
-            if (gate.isBound()) {
-                return 0xFF000000 | gate.get().color().getValue();
-            }
-            return 0xFFAAAAFF;
-        }, GatewayObjects.GATE_PEARL.value());
-    }
 
     @SubscribeEvent
     public static void eRenders(RegisterRenderers e) {
