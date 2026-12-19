@@ -109,7 +109,7 @@ public class ASEvents {
         if (e.getLevel().getBlockEntity(e.getPos()) instanceof ApothSpawnerTile) {
             ItemStack s = e.getItemStack();
             if (s.getItem() instanceof SpawnEggItem egg) {
-                EntityType<?> type = egg.getType(level.registryAccess(), s);
+                EntityType<?> type = egg.getType(e.getLevel().registryAccess(), s);
                 if (type.is(ASObjects.BLACKLISTED_FROM_SPAWNERS)) {
                     e.setCanceled(true);
                 }
@@ -120,7 +120,7 @@ public class ASEvents {
     @SubscribeEvent
     public void handleTooltips(ItemTooltipEvent e) {
         ItemStack s = e.getItemStack();
-        if (s.getItem() instanceof SpawnEggItem egg) {
+        if (net.minecraft.client.Minecraft.getInstance().level != null && s.getItem() instanceof SpawnEggItem egg) {
             EntityType<?> type = egg.getType(level.registryAccess(), s);
             if (type.is(ASObjects.BLACKLISTED_FROM_SPAWNERS)) {
                 e.getToolTip().add(ApothicSpawners.lang("misc", "banned").withStyle(ChatFormatting.GRAY));
