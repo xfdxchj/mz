@@ -1,5 +1,7 @@
 package vazkii.patchouli.client.book.page.abstr;
 
+import vazkii.patchouli.client.book.page.RecipeDisplayUtil;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
@@ -40,7 +42,7 @@ public abstract class PageDoubleRecipeRegistry<T extends Recipe<?>> extends Page
 
 		if (tempRecipe != null) {
 			if (linkRecipe) {
-				entry.addRelevantStack(builder, tempRecipe.getResultItem(level.registryAccess()), pageNum);
+				entry.addRelevantStack(builder, RecipeDisplayUtil.output(tempRecipe), pageNum);
 			}
 			return tempRecipe;
 		}
