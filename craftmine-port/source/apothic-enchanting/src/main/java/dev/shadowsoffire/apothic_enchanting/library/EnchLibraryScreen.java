@@ -173,7 +173,7 @@ public class EnchLibraryScreen extends AbstractContainerScreen<EnchLibraryContai
 
         LibrarySlot libSlot = this.getHoveredSlot((int) pMouseX, (int) pMouseY);
         if (libSlot != null) {
-            int id = Minecraft.getInstance().level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getId(libSlot.ench.value());
+            int id = Minecraft.getInstance().level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getId(libSlot.ench.value());
             if (Screen.hasShiftDown()) id |= 0x80000000;
             this.menu.onButtonClick(id);
             PacketDistributor.sendToServer(new ButtonClickPayload(id));
