@@ -25,8 +25,8 @@ public class TomeItem extends Item implements EnchantableItem {
 
     final ItemStack rep;
 
-    public TomeItem(Item rep) {
-        super(new Item.Properties());
+    public TomeItem(Item.Properties properties, Item rep) {
+        super(properties);
         this.rep = new ItemStack(rep);
         ApothicEnchanting.TYPED_BOOKS.add(this);
     }
