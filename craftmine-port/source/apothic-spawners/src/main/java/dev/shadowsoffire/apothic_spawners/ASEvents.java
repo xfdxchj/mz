@@ -19,7 +19,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -182,7 +182,7 @@ public class ASEvents {
             return;
         }
 
-        if (MobSpawnType.isSpawner(mob.getSpawnType()) && ASConfig.entityDespawnDelay >= mob.tickCount) {
+        if (EntitySpawnReason.isSpawner(mob.getSpawnType()) && ASConfig.entityDespawnDelay >= mob.tickCount) {
             e.setResult(MobDespawnEvent.Result.DENY);
         }
     }
