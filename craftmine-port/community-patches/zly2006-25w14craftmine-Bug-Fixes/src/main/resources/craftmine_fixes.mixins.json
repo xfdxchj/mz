@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.github.zly2006.craftminefixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "critical.MixinDimensionGenerator",
+    "critical.MixinPets",
+    "critical.MixinPlayerUnlocks",
+    "critical.MixinServerLevel",
+    "critical.MixinServerPlayer",
+    "critical.MixinWorldEffects",
+    "fatal.MixinMineCraftingMenu",
+    "fatal.MixinServerPlayerEntity",
+    "minor.MixinResultSlot",
+    "minor.MixinServerLevel",
+    "minor.MixinServerPlayNetworkHandler",
+    "minor.MixinShieldItem",
+    "minor.MixinWarden",
+    "minor.MixinWorldEffectBuilder",
+    "minor.MixinWorldEffects",
+    "myfix.MixinMineCraftingMenu"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
