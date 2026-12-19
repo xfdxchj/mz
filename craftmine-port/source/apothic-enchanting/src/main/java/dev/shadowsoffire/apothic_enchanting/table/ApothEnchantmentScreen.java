@@ -131,7 +131,7 @@ public class ApothEnchantmentScreen extends EnchantmentScreen implements DrawsOn
     protected void renderBg(GuiGraphics gfx, float partialTicks, int mouseX, int mouseY) {
         int xCenter = (this.width - this.imageWidth) / 2;
         int yCenter = (this.height - this.imageHeight) / 2;
-        gfx.blit(TEXTURES, xCenter, yCenter, 0, 0, this.imageWidth, this.imageHeight);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, xCenter, yCenter, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight, 256, 256);
         this.renderBook(gfx, xCenter, yCenter, partialTicks);
 
         EnchantmentNames.getInstance().initSeed(this.menu.getEnchantmentSeed());
@@ -142,7 +142,7 @@ public class ApothEnchantmentScreen extends EnchantmentScreen implements DrawsOn
             int k1 = j1 + 20;
             int level = this.menu.costs[slot];
             if (level == 0) {
-                gfx.blit(TEXTURES, j1, yCenter + 14 + 19 * slot, 148, 218, 108, 19);
+                gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, j1, yCenter + 14 + 19 * slot, 148, 218, 108, 19, 108, 19, 256, 256);
             }
             else {
                 String s = "" + level;
@@ -151,8 +151,8 @@ public class ApothEnchantmentScreen extends EnchantmentScreen implements DrawsOn
                 int color = 6839882;
                 if ((lapis < slot + 1 || this.minecraft.player.experienceLevel < level) && !this.minecraft.player.getAbilities().instabuild || this.menu.enchantClue[slot] == -1) { // Forge: render buttons as disabled when enchantable
                                                                                                                                                                                     // but enchantability not met on lower levels
-                    gfx.blit(TEXTURES, j1, yCenter + 14 + 19 * slot, 148, 218, 108, 19);
-                    gfx.blit(TEXTURES, j1 + 1, yCenter + 15 + 19 * slot, 16 * slot, 239, 16, 16);
+                    gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, j1, yCenter + 14 + 19 * slot, 148, 218, 108, 19, 108, 19, 256, 256);
+                    gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, j1 + 1, yCenter + 15 + 19 * slot, 16 * slot, 239, 16, 16, 16, 16, 256, 256);
                     gfx.drawWordWrap(this.font, itextproperties, k1, yCenter + 16 + 19 * slot, width, (color & 16711422) >> 1);
                     color = 4226832;
                 }
@@ -160,14 +160,14 @@ public class ApothEnchantmentScreen extends EnchantmentScreen implements DrawsOn
                     int k2 = mouseX - (xCenter + 60);
                     int l2 = mouseY - (yCenter + 14 + 19 * slot);
                     if (k2 >= 0 && l2 >= 0 && k2 < 108 && l2 < 19) {
-                        gfx.blit(TEXTURES, j1, yCenter + 14 + 19 * slot, 148, 237, 108, 19);
+                        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, j1, yCenter + 14 + 19 * slot, 148, 237, 108, 19, 108, 19, 256, 256);
                         color = 16777088;
                     }
                     else {
-                        gfx.blit(TEXTURES, j1, yCenter + 14 + 19 * slot, 148, 199, 108, 19);
+                        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, j1, yCenter + 14 + 19 * slot, 148, 199, 108, 19, 108, 19, 256, 256);
                     }
 
-                    gfx.blit(TEXTURES, j1 + 1, yCenter + 15 + 19 * slot, 16 * slot, 223, 16, 16);
+                    gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, j1 + 1, yCenter + 15 + 19 * slot, 16 * slot, 223, 16, 16, 16, 16, 256, 256);
                     gfx.drawWordWrap(this.font, itextproperties, k1, yCenter + 16 + 19 * slot, width, color);
                     color = 8453920;
                 }
@@ -180,25 +180,25 @@ public class ApothEnchantmentScreen extends EnchantmentScreen implements DrawsOn
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.setShaderTexture(0, TEXTURES);
         if (this.eterna > 0) {
-            gfx.blit(TEXTURES, xCenter + 59, yCenter + 75, 0, 197, getBarLength(this.eterna), 5);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, xCenter + 59, yCenter + 75, 0, 197, getBarLength(this.eterna), 5, getBarLength(this.eterna), 5, 256, 256);
         }
         if (this.quanta > 0) {
-            gfx.blit(TEXTURES, xCenter + 59, yCenter + 85, 0, 202, getBarLength(this.quanta), 5);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, xCenter + 59, yCenter + 85, 0, 202, getBarLength(this.quanta), 5, getBarLength(this.quanta), 5, 256, 256);
         }
         if (this.arcana > 0) {
-            gfx.blit(TEXTURES, xCenter + 59, yCenter + 95, 0, 207, getBarLength(this.arcana), 5);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, xCenter + 59, yCenter + 95, 0, 207, getBarLength(this.arcana), 5, getBarLength(this.arcana), 5, 256, 256);
         }
         float playerMaxEterna = (float) Minecraft.getInstance().player.getAttributeValue(Ench.Attributes.MAX_ETERNA);
         if (playerMaxEterna < 100) {
             int length = 110 - getBarLength(playerMaxEterna);
             int start = xCenter + 59 + 110 - length;
-            gfx.blit(TEXTURES, start, yCenter + 75, 110 - length, 212, length, 5);
-            gfx.blit(TEXTURES, start, yCenter + 75, 0, 212, 1, 5);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, start, yCenter + 75, 110 - length, 212, length, 5, length, 5, 256, 256);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, start, yCenter + 75, 0, 212, 1, 5, 1, 5, 256, 256);
         }
 
         if (this.menu.getSlot(0).hasItem() && Arrays.stream(this.menu.enchantClue).boxed().map(enchIdMap::byId).allMatch(Predicates.notNull())) {
             int u = this.isHovering(145, -15, 27, 15, mouseX, mouseY) ? 15 : 0;
-            gfx.blit(TEXTURES, xCenter + 145, yCenter - 15, this.imageWidth, u, 27, 15);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, xCenter + 145, yCenter - 15, this.imageWidth, u, 27, 15, 27, 15, 256, 256);
         }
     }
 
