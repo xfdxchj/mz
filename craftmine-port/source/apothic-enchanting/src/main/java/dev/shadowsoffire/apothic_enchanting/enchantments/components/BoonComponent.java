@@ -50,7 +50,7 @@ public record BoonComponent(List<BoonData> entries) {
             if (comp != null) {
                 for (BoonData entry : comp.entries) {
                     if (entry.matches(e.getState())) {
-                        LootTable table = e.getLevel().getServer().reloadableRegistries().getLootTable(entry.lootTable);
+                        LootTable table = e.getLevel().reloadableRegistries().getLootTable(entry.lootTable);
                         if (table == LootTable.EMPTY) {
                             ApothicEnchanting.LOGGER.error("[Boon] Loot table '{}' not found!", entry.lootTable.location());
                             break;
