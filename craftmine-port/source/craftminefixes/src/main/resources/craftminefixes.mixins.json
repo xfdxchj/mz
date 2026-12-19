@@ -26,7 +26,8 @@
     "CommunityServerPlayerSoulLinkMixin",
     "CommunityWardenMixin",
     "CommunityPlayerUnlocksMixin",
-    "CommunityDimensionGeneratorMixin"
+    "CommunityDimensionGeneratorMixin",
+    "CommunityMineCraftingMenuSoulLinkMixin"
   ],
   "client": [
     "ModelBlockRendererMixin",
