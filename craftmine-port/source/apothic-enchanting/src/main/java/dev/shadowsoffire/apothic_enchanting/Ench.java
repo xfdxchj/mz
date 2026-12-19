@@ -391,11 +391,11 @@ public class Ench {
 
         public static final Holder<Item> BLAZING_HELLSHELF = R.item("blazing_hellshelf", () -> new BlockItem(Ench.Blocks.BLAZING_HELLSHELF.value(), new Item.Properties()));
 
-        public static final Holder<Item> BOOTS_TOME = R.item("boots_tome", () -> new TomeItem(DIAMOND_BOOTS));
+        public static final Holder<Item> BOOTS_TOME = R.item("boots_tome", p -> new TomeItem(p, DIAMOND_BOOTS));
 
-        public static final Holder<Item> BOW_TOME = R.item("bow_tome", () -> new TomeItem(BOW));
+        public static final Holder<Item> BOW_TOME = R.item("bow_tome", p -> new TomeItem(p, BOW));
 
-        public static final Holder<Item> CHESTPLATE_TOME = R.item("chestplate_tome", () -> new TomeItem(Items.DIAMOND_CHESTPLATE));
+        public static final Holder<Item> CHESTPLATE_TOME = R.item("chestplate_tome", p -> new TomeItem(p, Items.DIAMOND_CHESTPLATE));
 
         public static final Holder<Item> CRYSTAL_SEASHELF = R.blockItem("crystal_seashelf", Ench.Blocks.CRYSTAL_SEASHELF);
 
@@ -417,7 +417,7 @@ public class Ench {
 
         public static final Holder<Item> FILTERING_SHELF = R.blockItem("filtering_shelf", Ench.Blocks.FILTERING_SHELF, p -> p.rarity(Rarity.UNCOMMON));
 
-        public static final Holder<Item> FISHING_TOME = R.item("fishing_tome", () -> new TomeItem(Items.FISHING_ROD));
+        public static final Holder<Item> FISHING_TOME = R.item("fishing_tome", p -> new TomeItem(p, Items.FISHING_ROD));
 
         public static final Holder<Item> GEODE_SHELF = R.blockItem("geode_shelf", Ench.Blocks.GEODE_SHELF, p -> p.rarity(Rarity.UNCOMMON));
 
@@ -427,33 +427,33 @@ public class Ench {
 
         public static final Holder<Item> HELLSHELF = R.blockItem("hellshelf", Ench.Blocks.HELLSHELF);
 
-        public static final Holder<Item> HELMET_TOME = R.item("helmet_tome", () -> new TomeItem(Items.DIAMOND_HELMET));
+        public static final Holder<Item> HELMET_TOME = R.item("helmet_tome", p -> new TomeItem(p, Items.DIAMOND_HELMET));
 
         public static final Holder<Item> IMPROVED_SCRAP_TOME = R.item("improved_scrap_tome", ImprovedScrappingTomeItem::new, p -> p.rarity(Rarity.RARE));
 
-        public static final Holder<Item> INERT_TRIDENT = R.item("inert_trident", () -> new Item(new Item.Properties().stacksTo(1)));
+        public static final Holder<Item> INERT_TRIDENT = R.item("inert_trident", p -> new Item(p.stacksTo(1)));
 
-        public static final Holder<Item> INFUSED_BREATH = R.item("infused_breath", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC)));
+        public static final Holder<Item> INFUSED_BREATH = R.item("infused_breath", p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)));
 
         public static final Holder<Item> INFUSED_HELLSHELF = R.blockItem("infused_hellshelf", Ench.Blocks.INFUSED_HELLSHELF, GlowyBlockItem::new, UnaryOperator.identity());
 
         public static final Holder<Item> INFUSED_SEASHELF = R.blockItem("infused_seashelf", Ench.Blocks.INFUSED_SEASHELF, GlowyBlockItem::new, UnaryOperator.identity());
 
-        public static final Holder<Item> LEGGINGS_TOME = R.item("leggings_tome", () -> new TomeItem(net.minecraft.world.item.Items.DIAMOND_LEGGINGS));
+        public static final Holder<Item> LEGGINGS_TOME = R.item("leggings_tome", p -> new TomeItem(p, net.minecraft.world.item.Items.DIAMOND_LEGGINGS));
 
         public static final Holder<Item> LIBRARY = R.blockItem("library", Ench.Blocks.LIBRARY);
 
         public static final Holder<Item> MELONSHELF = R.blockItem("melonshelf", Ench.Blocks.MELONSHELF);
 
-        public static final Holder<Item> OTHER_TOME = R.item("other_tome", () -> new TomeItem(net.minecraft.world.item.Items.AIR));
+        public static final Holder<Item> OTHER_TOME = R.item("other_tome", p -> new TomeItem(p, net.minecraft.world.item.Items.AIR));
 
         public static final Holder<Item> PEARL_ENDSHELF = R.blockItem("pearl_endshelf", Ench.Blocks.PEARL_ENDSHELF);
 
-        public static final Holder<Item> PICKAXE_TOME = R.item("pickaxe_tome", () -> new TomeItem(net.minecraft.world.item.Items.DIAMOND_PICKAXE));
+        public static final Holder<Item> PICKAXE_TOME = R.item("pickaxe_tome", p -> new TomeItem(p, net.minecraft.world.item.Items.DIAMOND_PICKAXE));
 
-        public static final Holder<Item> PRISMATIC_WEB = R.item("prismatic_web", () -> new Item(new Item.Properties()));
+        public static final Holder<Item> PRISMATIC_WEB = R.item("prismatic_web", Item::new);
 
-        public static final Holder<Item> SCRAP_TOME = R.item("scrap_tome", () -> new ScrappingTomeItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+        public static final Holder<Item> SCRAP_TOME = R.item("scrap_tome", p -> new ScrappingTomeItem(p.rarity(Rarity.UNCOMMON)));
 
         public static final Holder<Item> SEASHELF = R.blockItem("seashelf", Ench.Blocks.SEASHELF);
 
@@ -469,9 +469,9 @@ public class Ench {
 
         public static final Holder<Item> TREASURE_SHELF = R.blockItem("treasure_shelf", Ench.Blocks.TREASURE_SHELF, p -> p.rarity(Rarity.UNCOMMON));
 
-        public static final Holder<Item> WARDEN_TENDRIL = R.item("warden_tendril", () -> new Item(new Item.Properties()));
+        public static final Holder<Item> WARDEN_TENDRIL = R.item("warden_tendril", Item::new);
 
-        public static final Holder<Item> WEAPON_TOME = R.item("weapon_tome", () -> new TomeItem(net.minecraft.world.item.Items.DIAMOND_SWORD));
+        public static final Holder<Item> WEAPON_TOME = R.item("weapon_tome", p -> new TomeItem(p, net.minecraft.world.item.Items.DIAMOND_SWORD));
 
         // Animals only, low durability
         public static final Holder<Item> FLIMSY_ENDER_LEAD = R.item("flimsy_ender_lead", p -> new EnderLeadItem(p, EnderLeadItem.Type.FLIMSY), p -> p.stacksTo(1).durability(8));
