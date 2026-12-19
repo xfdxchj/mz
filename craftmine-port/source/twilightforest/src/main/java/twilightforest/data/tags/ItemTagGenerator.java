@@ -88,6 +88,10 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 	public static final TagKey<Item> REPAIRS_FIERY_TOOLS = create("repairs_fiery_tools");
 	public static final TagKey<Item> REPAIRS_GIANT_TOOLS = create("repairs_giant_tools");
 	public static final TagKey<Item> REPAIRS_ICE_TOOLS = create("repairs_ice_tools");
+	public static final TagKey<Item> REPAIRS_NAGA_ARMOR = create("repairs_naga_armor");
+	public static final TagKey<Item> REPAIRS_TRAVELLERS_GEAR = create("repairs_travellers_gear");
+	public static final TagKey<Item> REPAIRS_YETI_ARMOR = create("repairs_yeti_armor");
+	public static final TagKey<Item> REPAIRS_ARCTIC_ARMOR = create("repairs_arctic_armor");
 	public static final TagKey<Item> SCEPTERS = create("scepters");
 	public static final TagKey<Item> IMMUNE_TO_THORNS = create("immune_to_thorns");
 
@@ -381,6 +385,10 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 		this.tag(REPAIRS_FIERY_TOOLS).addTag(FIERY_INGOTS);
 		this.tag(REPAIRS_GIANT_TOOLS).add(TFBlocks.GIANT_COBBLESTONE.asItem());
 		this.tag(REPAIRS_ICE_TOOLS).add(Blocks.ICE.asItem(), Blocks.PACKED_ICE.asItem(), Blocks.BLUE_ICE.asItem());
+		this.tag(REPAIRS_NAGA_ARMOR).add(TFItems.NAGA_SCALE.get());
+		this.tag(REPAIRS_TRAVELLERS_GEAR).add(TFItems.TANNED_LEATHER.get());
+		this.tag(REPAIRS_YETI_ARMOR).add(TFItems.ALPHA_YETI_FUR.get());
+		this.tag(REPAIRS_ARCTIC_ARMOR).add(TFItems.ARCTIC_FUR.get());
 
 		this.tag(ItemTags.MEAT).add(
 			TFItems.RAW_VENISON.get(),
