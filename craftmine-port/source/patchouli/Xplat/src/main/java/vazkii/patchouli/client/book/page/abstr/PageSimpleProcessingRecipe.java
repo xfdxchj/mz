@@ -1,5 +1,7 @@
 package vazkii.patchouli.client.book.page.abstr;
 
+import vazkii.patchouli.client.book.page.RecipeDisplayUtil;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.Minecraft;
@@ -30,7 +32,7 @@ public abstract class PageSimpleProcessingRecipe<T extends Recipe<?>> extends Pa
 
 		parent.renderIngredient(graphics, recipeX + 4, recipeY + 4, mouseX, mouseY, recipe.getIngredients().get(0));
 		parent.renderItemStack(graphics, recipeX + 40, recipeY + 4, mouseX, mouseY, recipe.getToastSymbol());
-		parent.renderItemStack(graphics, recipeX + 76, recipeY + 4, mouseX, mouseY, recipe.getResultItem(level.registryAccess()));
+		parent.renderItemStack(graphics, recipeX + 76, recipeY + 4, mouseX, mouseY, RecipeDisplayUtil.output(recipe));
 	}
 
 	@Override
@@ -39,7 +41,7 @@ public abstract class PageSimpleProcessingRecipe<T extends Recipe<?>> extends Pa
 			return ItemStack.EMPTY;
 		}
 
-		return recipe.getResultItem(level.registryAccess());
+		return RecipeDisplayUtil.output(recipe);
 	}
 
 	@Override
