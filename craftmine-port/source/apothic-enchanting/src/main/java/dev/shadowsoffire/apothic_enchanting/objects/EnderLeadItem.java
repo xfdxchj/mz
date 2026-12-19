@@ -128,7 +128,7 @@ public class EnderLeadItem extends Item {
                 Entity entity = EntityType.loadEntityRecursive(tag, level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED, Function.identity());
                 if (entity != null) {
                     entity.getSelfAndPassengers().forEach(ent -> {
-                        ent.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0, 0);
+                        ent.snapTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0, 0);
                         level.addFreshEntity(ent);
                     });
                 }
@@ -179,10 +179,6 @@ public class EnderLeadItem extends Item {
         return containsEntity(stack);
     }
 
-    @Override
-    public boolean isEnchantable(ItemStack stack) {
-        return false;
-    }
 
     private static void playSound(Player player) {
         player.level().playSound(player, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.AMBIENT, 1, 1);
