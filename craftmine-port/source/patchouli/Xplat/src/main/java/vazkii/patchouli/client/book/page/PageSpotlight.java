@@ -40,7 +40,7 @@ public class PageSpotlight extends PageWithText {
 		int h = 26;
 
 		RenderSystem.enableBlend();
-		graphics.blit(book.craftingTexture, GuiBook.PAGE_WIDTH / 2 - w / 2, 10, 0, 128 - h, w, h, 128, 256);
+		graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, book.craftingTexture, GuiBook.PAGE_WIDTH / 2 - w / 2, 10, 0, 128 - h, w, h, 128, 256);
 
 		Component toDraw;
 		if (title != null && !title.isEmpty()) {
