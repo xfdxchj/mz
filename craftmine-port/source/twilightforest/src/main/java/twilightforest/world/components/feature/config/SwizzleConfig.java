@@ -53,7 +53,7 @@ public record SwizzleConfig(HolderSet<WoodPalette> targets, WeightedList<Weighte
 		return WeightedList.of(common, uncommon, rare, treasure);
 	}
 
-	public static SwizzleConfig generate(HolderGetter<WoodPalette> paletteHolders, TagKey<WoodPalette> swizzleMask, WeightedRandomList<WeightedEntry.Wrapper<HolderSet<WoodPalette>>> paletteChoices, ProcessorRule... postProcessingRules) {
+	public static SwizzleConfig generate(HolderGetter<WoodPalette> paletteHolders, TagKey<WoodPalette> swizzleMask, WeightedList<Weighted<HolderSet<WoodPalette>>> paletteChoices, ProcessorRule... postProcessingRules) {
 		return new SwizzleConfig(paletteHolders.getOrThrow(swizzleMask), paletteChoices, List.of(postProcessingRules));
 	}
 
