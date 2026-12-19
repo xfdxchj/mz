@@ -90,7 +90,7 @@ public class LyingLevel implements ServerLevelAccessor {
     }
 
     @Override
-    public void playSound(Player pPlayer, BlockPos pPos, SoundEvent pSound, SoundSource pCategory, float pVolume, float pPitch) {
+    public void playSound(Entity pPlayer, BlockPos pPos, SoundEvent pSound, SoundSource pCategory, float pVolume, float pPitch) {
         this.wrapped.playSound(pPlayer, pPos, pSound, pCategory, pVolume, pPitch);
     }
 
