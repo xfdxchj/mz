@@ -86,7 +86,7 @@ public class MiscUtil {
      * Checks if the affix is still on cooldown, if a cooldown was set via {@link #startCooldown(ResourceLocation, int, LivingEntity)}
      */
     public static boolean isOnCooldown(ResourceLocation id, LivingEntity entity) {
-        long cooldownEndTime = entity.getPersistentData().getLong("apothic_enchanting.cooldown." + id.toString());
+        long cooldownEndTime = entity.getPersistentData().getLong("apothic_enchanting.cooldown." + id.toString()).orElse(0L);
         return cooldownEndTime > entity.level().getGameTime();
     }
 
