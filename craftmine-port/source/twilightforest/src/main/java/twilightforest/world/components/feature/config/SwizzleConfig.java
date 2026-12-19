@@ -31,7 +31,7 @@ public record SwizzleConfig(HolderSet<WoodPalette> targets, WeightedList<Weighte
 	).apply(instance, SwizzleConfig::new));
 
 	@NotNull
-	public static WeightedRandomList<WeightedEntry.Wrapper<HolderSet<WoodPalette>>> buildRarityPalette(HolderGetter<WoodPalette> paletteHolders) {
+	public static WeightedList<Weighted<HolderSet<WoodPalette>>> buildRarityPalette(HolderGetter<WoodPalette> paletteHolders) {
 		// Old code with chances:
 		//  getRandomWeighted(RandomSource random) {
 		//	  int randomVal = random.nextInt();
