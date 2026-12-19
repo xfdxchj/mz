@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - craftmine-port
+      - craftmine-community-port
     paths:
       - "craftmine-port/source/**"
       - "craftmine-port/gradle/**"
