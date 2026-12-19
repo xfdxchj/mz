@@ -53,7 +53,7 @@ public class ApothSpawnerItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, java.util.function.Consumer<Component> tooltip, net.minecraft.world.item.TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, net.minecraft.world.item.TooltipFlag tooltipFlag) {
         if (stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
             if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
                 CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
