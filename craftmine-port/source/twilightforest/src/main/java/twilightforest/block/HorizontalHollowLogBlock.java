@@ -6,7 +6,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -134,7 +134,7 @@ public class HorizontalHollowLogBlock extends Block implements WaterloggedBlock 
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		Direction.Axis stateAxis = state.getValue(HORIZONTAL_AXIS);
 		if (!isInside(hit, stateAxis, pos)) return super.useItemOn(stack, state, level, pos, player, hand, hit);
 
@@ -146,7 +146,7 @@ public class HorizontalHollowLogBlock extends Block implements WaterloggedBlock 
 				playPlaceSound(TFBlocks.MOSS_PATCH.get().defaultBlockState(), level, pos, player);
 				stack.consume(1, player);
 
-				return ItemInteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.sidedSuccess(level.isClientSide());
 			}
 		} else if (stack.is(Blocks.SHORT_GRASS.asItem())) {
 			if (variant == HollowLogVariants.Horizontal.MOSS) {
@@ -154,7 +154,7 @@ public class HorizontalHollowLogBlock extends Block implements WaterloggedBlock 
 				playPlaceSound(Blocks.SHORT_GRASS.defaultBlockState(), level, pos, player);
 				stack.consume(1, player);
 
-				return ItemInteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.sidedSuccess(level.isClientSide());
 			}
 		} else if (stack.is(Items.SNOWBALL)) {
 			if (canChangeVariant(variant, level, pos, stateAxis)) {
@@ -162,7 +162,7 @@ public class HorizontalHollowLogBlock extends Block implements WaterloggedBlock 
 				playPlaceSound(Blocks.SNOW.defaultBlockState(), level, pos, player);
 				stack.consume(1, player);
 
-				return ItemInteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.sidedSuccess(level.isClientSide());
 			}
 		} else if (stack.canPerformAction(ItemAbilities.SHOVEL_DIG)) {
 			if (variant == HollowLogVariants.Horizontal.SNOW) {
@@ -173,7 +173,7 @@ public class HorizontalHollowLogBlock extends Block implements WaterloggedBlock 
 					level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(Items.SNOWBALL)));
 				}
 
-				return ItemInteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.sidedSuccess(level.isClientSide());
 			}
 		} else if (stack.canPerformAction(ItemAbilities.SHEARS_HARVEST)) {
 			if (variant == HollowLogVariants.Horizontal.MOSS || variant == HollowLogVariants.Horizontal.MOSS_AND_GRASS) {
@@ -187,7 +187,7 @@ public class HorizontalHollowLogBlock extends Block implements WaterloggedBlock 
 						level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(Blocks.SHORT_GRASS)));
 				}
 
-				return ItemInteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.sidedSuccess(level.isClientSide());
 			}
 		}
 
