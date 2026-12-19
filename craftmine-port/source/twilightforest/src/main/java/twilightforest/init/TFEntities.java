@@ -138,7 +138,7 @@ public class TFEntities {
 		if (fireproof) builder.fireImmune();
 		DeferredHolder<EntityType<?>, EntityType<E>> ret = ENTITIES.register(id.getPath(), () -> builder.build(id.toString()));
 		if (primary != 0 && secondary != 0) {
-			SPAWN_EGGS.register(id.getPath() + "_spawn_egg", () -> new SpawnEggItem((EntityType<? extends Mob>) ret.get(), primary, secondary, new Item.Properties()));
+			SPAWN_EGGS.register(id.getPath() + "_spawn_egg", () -> new SpawnEggItem(new Item.Properties().spawnEgg((EntityType<? extends Mob>) ret.get())));
 		}
 		return ret;
 	}
