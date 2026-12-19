@@ -14,6 +14,7 @@ on:
       - "craftmine-port/source/gateways-to-eternity/**"
       - "craftmine-port/source/twilightforest/**"
       - "craftmine-port/source/apotheosis/**"
+      - "craftmine-port/source/craftminecore/**"
       - "craftmine-port/source/craftminefixes/**"
       - "craftmine-port/gradle/**"
       - ".github/workflows/craftmine-port.yml"
@@ -27,6 +28,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  craftminecore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile craftminecore
+        working-directory: craftmine-port/source/craftminecore
+        run: |
+          chmod +x ./gradlew
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon --stacktrace --console=plain clean compileJava jar; then
+              exit 0
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep $((attempt * 20))
+          done
+
   craftminefixes:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -47,7 +76,13 @@ jobs:
         working-directory: craftmine-port/source/craftminefixes
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace --console=plain clean compileJava jar
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon --stacktrace --console=plain clean compileJava jar; then
+              exit 0
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep $((attempt * 20))
+          done
 
   apothic-dependency-chain:
     runs-on: ubuntu-latest
