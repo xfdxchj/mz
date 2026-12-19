@@ -12,7 +12,7 @@ public class SheepMixin {
 
     @ModifyConstant(method = "shear", constant = @Constant(intValue = 3), require = 1)
     public int apoth_shearFortune(int oldVal, SoundSource category) {
-        int fortune = ((Sheep) (Object) this).getPersistentData().getInt("apoth.sheep_fortune");
+        int fortune = ((Sheep) (Object) this).getPersistentData().getInt("apoth.sheep_fortune").orElse(0);
         return oldVal + fortune * 2;
     }
 
