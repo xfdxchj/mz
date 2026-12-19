@@ -32,7 +32,7 @@ public abstract class PageSimpleProcessingRecipe<T extends Recipe<?>> extends Pa
 
 		parent.renderIngredient(graphics, recipeX + 4, recipeY + 4, mouseX, mouseY, recipe.getIngredients().get(0));
 		parent.renderItemStack(graphics, recipeX + 40, recipeY + 4, mouseX, mouseY, recipe.getToastSymbol());
-		parent.renderItemStack(graphics, recipeX + 76, recipeY + 4, mouseX, mouseY, RecipeDisplayUtil.output(recipe));
+		parent.renderItemStack(graphics, recipeX + 76, recipeY + 4, mouseX, mouseY, RecipeDisplayUtil.output(recipe, level));
 	}
 
 	@Override
@@ -41,7 +41,7 @@ public abstract class PageSimpleProcessingRecipe<T extends Recipe<?>> extends Pa
 			return ItemStack.EMPTY;
 		}
 
-		return RecipeDisplayUtil.output(recipe);
+		return RecipeDisplayUtil.output(recipe, level);
 	}
 
 	@Override
