@@ -385,11 +385,11 @@ public class Ench {
         public static final Holder<Item> RAVEN_ENCHANTING_TABLE = R.blockItem("raven_enchanting_table", Ench.Blocks.RAVEN_ENCHANTING_TABLE,
             TooltipBlockItem::new, UnaryOperator.identity());
 
-        public static final Holder<Item> BASIC_BOOKSHELF = R.item("basic_bookshelf", () -> new BlockItem(Ench.Blocks.BASIC_BOOKSHELF.value(), new Item.Properties()));
+        public static final Holder<Item> BASIC_BOOKSHELF = R.item("basic_bookshelf", p -> new BlockItem(Ench.Blocks.BASIC_BOOKSHELF.value(), p));
 
-        public static final Holder<Item> BEESHELF = R.item("beeshelf", () -> new BlockItem(Ench.Blocks.BEESHELF.value(), new Item.Properties()));
+        public static final Holder<Item> BEESHELF = R.item("beeshelf", p -> new BlockItem(Ench.Blocks.BEESHELF.value(), p));
 
-        public static final Holder<Item> BLAZING_HELLSHELF = R.item("blazing_hellshelf", () -> new BlockItem(Ench.Blocks.BLAZING_HELLSHELF.value(), new Item.Properties()));
+        public static final Holder<Item> BLAZING_HELLSHELF = R.item("blazing_hellshelf", p -> new BlockItem(Ench.Blocks.BLAZING_HELLSHELF.value(), p));
 
         public static final Holder<Item> BOOTS_TOME = R.item("boots_tome", p -> new TomeItem(p, DIAMOND_BOOTS));
 
