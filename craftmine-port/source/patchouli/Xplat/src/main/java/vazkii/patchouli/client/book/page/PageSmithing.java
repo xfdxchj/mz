@@ -1,5 +1,7 @@
 package vazkii.patchouli.client.book.page;
 
+import vazkii.patchouli.client.book.page.RecipeDisplayUtil;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.Minecraft;
@@ -34,7 +36,7 @@ public class PageSmithing extends PageDoubleRecipeRegistry<SmithingRecipe> {
 		parent.renderIngredient(graphics, recipeX + 4, recipeY + 23, mouseX, mouseY, getAddition(recipe));
 		parent.renderIngredient(graphics, recipeX + 40, recipeY + 4, mouseX, mouseY, getTemplate(recipe));
 		parent.renderItemStack(graphics, recipeX + 40, recipeY + 20, mouseX, mouseY, recipe.getToastSymbol());
-		parent.renderItemStack(graphics, recipeX + 76, recipeY + 13, mouseX, mouseY, recipe.getResultItem(level.registryAccess()));
+		parent.renderItemStack(graphics, recipeX + 76, recipeY + 13, mouseX, mouseY, RecipeDisplayUtil.output(recipe));
 	}
 
 	private Ingredient getBase(SmithingRecipe recipe) {
@@ -73,7 +75,7 @@ public class PageSmithing extends PageDoubleRecipeRegistry<SmithingRecipe> {
 			return ItemStack.EMPTY;
 		}
 
-		return recipe.getResultItem(level.registryAccess());
+		return RecipeDisplayUtil.output(recipe);
 	}
 
 	@Override
