@@ -277,7 +277,7 @@ public class AffixHelper {
             return;
         }
 
-        int seed = player.getPersistentData().getInt(ReforgingMenu.REFORGE_SEED);
+        int seed = player.getPersistentData().getInt(ReforgingMenu.REFORGE_SEED).orElse(0);
         RandomSource rand = new SingleThreadedRandomSource(seed);
 
         ItemAffixes.Builder builder = stack.getOrDefault(Components.AFFIXES, ItemAffixes.EMPTY).toBuilder();
