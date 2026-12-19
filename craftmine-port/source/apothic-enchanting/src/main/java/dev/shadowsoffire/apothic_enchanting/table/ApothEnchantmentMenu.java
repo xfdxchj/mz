@@ -52,7 +52,7 @@ public class ApothEnchantmentMenu extends EnchantmentMenu {
     public ApothEnchantmentMenu(int id, Inventory inv, BlockPos pos) {
         super(id, inv, ContainerLevelAccess.NULL);
         this.pos = pos;
-        this.player = inv.player;
+        this.player = inv.getPlayer();
         this.slots.clear();
         this.addSecretSlot(new Slot(this.enchantSlots, 0, 15, 47){
             @Override
@@ -77,7 +77,7 @@ public class ApothEnchantmentMenu extends EnchantmentMenu {
     public ApothEnchantmentMenu(int id, Inventory inv, ContainerLevelAccess wPos, EnchantmentTableItemHandler teInv, BlockPos pos) {
         super(id, inv, wPos);
         this.pos = pos;
-        this.player = inv.player;
+        this.player = inv.getPlayer();
         this.slots.clear();
         this.addSecretSlot(new Slot(this.enchantSlots, 0, 15, 47){
             @Override
@@ -141,7 +141,7 @@ public class ApothEnchantmentMenu extends EnchantmentMenu {
             if (!list.isEmpty()) {
                 EnchantmentUtils.chargeExperience(player, MiscUtil.getExpCostForSlot(level, slot));
                 player.onEnchantmentPerformed(toEnchant, 0); // Pass zero here instead of the cost so no experience is taken, but the method is still called for tracking reasons.
-                if (list.get(0).enchantment.is(Ench.Enchantments.INFUSION)) {
+                if (list.get(0).enchantment().is(Ench.Enchantments.INFUSION)) {
                     InfusionRecipe match = InfusionRecipe.findMatch(world, toEnchant, eterna, quanta, arcana);
                     if (match != null) this.enchantSlots.setItem(0, match.assemble(toEnchant, eterna, quanta, arcana));
                     else return;
@@ -214,8 +214,8 @@ public class ApothEnchantmentMenu extends EnchantmentMenu {
 
                             if (list != null && !list.isEmpty()) {
                                 EnchantmentInstance enchantmentdata = list.remove(this.random.nextInt(list.size()));
-                                this.enchantClue[slot] = this.player.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getId(enchantmentdata.enchantment.value());
-                                this.levelClue[slot] = enchantmentdata.level;
+                                this.enchantClue[slot] = this.player.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getId(enchantmentdata.enchantment().value());
+                                this.levelClue[slot] = enchantmentdata.level();
                                 int clues = this.stats.clues();
                                 List<EnchantmentInstance> clueList = new ArrayList<>();
                                 if (clues-- > 0) clueList.add(enchantmentdata);
