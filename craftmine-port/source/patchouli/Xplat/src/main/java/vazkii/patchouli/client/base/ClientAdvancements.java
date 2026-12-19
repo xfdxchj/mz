@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.toasts.Toast;
+import net.minecraft.client.gui.components.toasts.ToastManager;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -66,9 +67,20 @@ public class ClientAdvancements {
 	public static class LexiconToast implements Toast {
 		private static final ResourceLocation BACKGROUND_SPRITE = ResourceLocation.withDefaultNamespace("toast/advancement");
 		private final Book book;
+		private boolean expired;
 
 		public LexiconToast(Book book) {
 			this.book = book;
+		}
+
+		@Override
+		public Visibility getWantedVisibility() {
+			return expired ? Visibility.HIDE : Visibility.SHOW;
+		}
+
+		@Override
+		public void update(ToastManager manager, long visibilityTime) {
+			expired = visibilityTime >= 5000L;
 		}
 
 		@NotNull
