@@ -147,7 +147,9 @@ public class EntityEvents {
 		if (!(event.getSource() instanceof OminousFireDamageSource) && event.getSource().getEntity() instanceof Zombie zombie && zombie.hasData(TFDataAttachments.ZOMBIFIED_PLAYER)) {
 			float amount = event.getAmount();
 			event.setCanceled(true);
-			event.getEntity().hurt(new OminousFireDamageSource(event.getSource()), amount);
+			if (event.getEntity().level() instanceof ServerLevel serverLevel) {
+				event.getEntity().hurtServer(serverLevel, new OminousFireDamageSource(event.getSource()), amount);
+			}
 		}
 	}
 
