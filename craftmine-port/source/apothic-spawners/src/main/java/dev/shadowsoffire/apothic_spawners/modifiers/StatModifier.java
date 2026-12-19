@@ -39,7 +39,7 @@ public record StatModifier<T>(SpawnerStat<T> stat, T value, Optional<T> min, Opt
         return switch (this.mode) {
             case ADD -> this.stat.applyModifier(tile, this.value, this.min, this.max);
             case SET -> {
-                if (this.stat.getValue(tile) == this.value) {
+                if (java.util.Objects.equals(this.stat.getValue(tile), this.value)) {
                     yield false;
                 }
                 this.stat.setValue(tile, value);
@@ -58,7 +58,7 @@ public record StatModifier<T>(SpawnerStat<T> stat, T value, Optional<T> min, Opt
     }
 
     public static StatModifier<?> read(FriendlyByteBuf buf) {
-        SpawnerStat<?> stat = SpawnerStats.REGISTRY.get(buf.readResourceLocation());
+        SpawnerStat<?> stat = SpawnerStats.REGISTRY.getValue(buf.readResourceLocation());
         return modifierCodec(stat).codec().decode(NbtOps.INSTANCE, buf.readNbt()).getOrThrow().getFirst();
     }
 
