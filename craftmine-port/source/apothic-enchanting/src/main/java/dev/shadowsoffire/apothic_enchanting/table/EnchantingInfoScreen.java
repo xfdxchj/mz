@@ -32,8 +32,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.util.Mth;
-import net.minecraft.util.random.WeightedEntry.IntrusiveBase;
-import net.minecraft.util.random.WeightedRandom;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 
@@ -165,7 +163,7 @@ public class EnchantingInfoScreen extends Screen {
             Component rarityName = TooltipUtil.lang("rarity", rarity.name().toLowerCase(Locale.ROOT)).withColor(rarity.color());
             list.add(TooltipUtil.lang("info", "enchinfo_weight", realWeight, rarityName).withStyle(ChatFormatting.DARK_AQUA));
 
-            list.add(TooltipUtil.lang("info", "enchinfo_chance", String.format("%.2f", 100F * hover.getWeight().asInt() / WeightedRandom.getTotalWeight(this.enchantments)) + "%").withStyle(ChatFormatting.DARK_AQUA));
+            list.add(TooltipUtil.lang("info", "enchinfo_chance", String.format("%.2f", 100F * hover.getWeight() / this.enchantments.stream().mapToInt(EnchantmentDataWrapper::getWeight).sum()) + "%").withStyle(ChatFormatting.DARK_AQUA));
             if (I18n.exists(MiscUtil.getEnchDescKey(hover.getEnch()))) {
                 list.add(Component.translatable(MiscUtil.getEnchDescKey(hover.getEnch())).withStyle(ChatFormatting.DARK_AQUA));
             }
@@ -377,13 +375,16 @@ public class EnchantingInfoScreen extends Screen {
         }
     }
 
-    protected static class EnchantmentDataWrapper extends IntrusiveBase {
+    protected static class EnchantmentDataWrapper {
+        private final int weight;
+        public int getWeight() { return this.weight; }
+
 
         protected final ArcanaEnchantmentData data;
         protected final boolean isBlacklisted;
 
         public EnchantmentDataWrapper(ArcanaEnchantmentData data, boolean isBlacklisted) {
-            super(isBlacklisted ? 0 : data.getWeight().asInt());
+            this.weight = isBlacklisted ? 0 : data.getWeight();
             this.data = data;
             this.isBlacklisted = isBlacklisted;
         }
