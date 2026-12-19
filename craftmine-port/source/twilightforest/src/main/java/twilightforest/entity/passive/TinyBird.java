@@ -13,7 +13,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.VariantHolder;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -32,7 +31,7 @@ import twilightforest.init.custom.TinyBirdVariants;
 
 import java.util.Optional;
 
-public class TinyBird extends FlyingBird implements VariantHolder<Holder<TinyBirdVariant>> {
+public class TinyBird extends FlyingBird {
 
 	private static final EntityDataAccessor<Holder<TinyBirdVariant>> VARIANT = SynchedEntityData.defineId(TinyBird.class, TFDataSerializers.TINY_BIRD_VARIANT.get());
 
@@ -82,12 +81,10 @@ public class TinyBird extends FlyingBird implements VariantHolder<Holder<TinyBir
 		return data;
 	}
 
-	@Override
 	public Holder<TinyBirdVariant> getVariant() {
 		return this.getEntityData().get(VARIANT);
 	}
 
-	@Override
 	public void setVariant(Holder<TinyBirdVariant> variant) {
 		this.getEntityData().set(VARIANT, variant);
 	}
