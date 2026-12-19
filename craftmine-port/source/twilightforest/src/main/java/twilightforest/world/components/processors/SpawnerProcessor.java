@@ -12,7 +12,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.InclusiveRange;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.SpawnData;
@@ -40,14 +40,14 @@ public class SpawnerProcessor extends StructureProcessor {
 	private final Optional<Short> range;
 	private final Optional<Float> startDelayFactor;
 	private final Optional<Float> entityWidthMax;
-	private final SimpleWeightedRandomList<SpawnData> entities;
+	private final WeightedList<SpawnData> entities;
 
 	public static SpawnerProcessor compile(int range, Object2IntMap<EntityType<?>> weightMap) {
 		return compile(range, 0, weightMap);
 	}
 
 	public static SpawnerProcessor compile(int range, float maxWidth, Object2IntMap<EntityType<?>> weightMap) {
-		SimpleWeightedRandomList.Builder<SpawnData> entities = SimpleWeightedRandomList.builder();
+		WeightedList.Builder<SpawnData> entities = WeightedList.builder();
 
 		for (Map.Entry<EntityType<?>, Integer> entry : weightMap.entrySet()) {
 			CompoundTag entityInfo = new CompoundTag();
@@ -81,7 +81,7 @@ public class SpawnerProcessor extends StructureProcessor {
 			}
 
 			if (!nbtInfo.contains("SpawnData") || nbtInfo.getList("SpawnData", Tag.TAG_COMPOUND).isEmpty()) {
-				Optional<SpawnData> randomSpawn = this.entities.getRandomValue(placeSettings.getRandom(modifiedInfo.pos()));
+				Optional<SpawnData> randomSpawn = this.entities.getRandom(placeSettings.getRandom(modifiedInfo.pos()));
 
 				if (randomSpawn.isPresent()) {
 					SpawnData spawn = randomSpawn.get();
