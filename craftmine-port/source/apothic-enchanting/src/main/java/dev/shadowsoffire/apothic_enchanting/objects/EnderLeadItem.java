@@ -71,7 +71,7 @@ public class EnderLeadItem extends Item {
                 target.discard();
             }
             playSound(player);
-            return InteractionResult.sidedSuccess(player.level().isClientSide);
+            return InteractionResult.SUCCESS;
         }
         return super.interactLivingEntity(stack, player, target, usedHand);
     }
@@ -125,11 +125,11 @@ public class EnderLeadItem extends Item {
                 CompoundTag tag = data.copyTag();
                 tag.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
 
-                Entity entity = EntityType.loadEntityRecursive(tag, level, Function.identity());
+                Entity entity = EntityType.loadEntityRecursive(tag, level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED, Function.identity());
                 if (entity != null) {
                     entity.getSelfAndPassengers().forEach(ent -> {
-                        entity.absMoveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0, 0);
-                        level.addFreshEntity(entity);
+                        ent.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0, 0);
+                        level.addFreshEntity(ent);
                     });
                 }
 
