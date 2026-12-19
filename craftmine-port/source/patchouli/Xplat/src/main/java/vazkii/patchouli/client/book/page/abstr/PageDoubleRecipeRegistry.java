@@ -42,7 +42,7 @@ public abstract class PageDoubleRecipeRegistry<T extends Recipe<?>> extends Page
 
 		if (tempRecipe != null) {
 			if (linkRecipe) {
-				entry.addRelevantStack(builder, RecipeDisplayUtil.output(tempRecipe), pageNum);
+				entry.addRelevantStack(builder, RecipeDisplayUtil.output(tempRecipe, level), pageNum);
 			}
 			return tempRecipe;
 		}
