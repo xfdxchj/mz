@@ -75,11 +75,12 @@ public class EnchLibraryBlock extends HorizontalDirectionalBlock implements Enti
         return this.tileSupplier.create(pPos, pState);
     }
 
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    @Override
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         ItemStack s = new ItemStack(this);
         BlockEntity te = level.getBlockEntity(pos);
-        if (te != null) {
-            s.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(te.saveWithoutMetadata(level.registryAccess())));
+        if (includeData && te != null) {
+            s.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(te.saveWithId(level.registryAccess())));
         }
         return s;
     }
@@ -98,7 +99,7 @@ public class EnchLibraryBlock extends HorizontalDirectionalBlock implements Enti
         ItemStack s = new ItemStack(this);
         BlockEntity te = ctx.getParameter(LootContextParams.BLOCK_ENTITY);
         if (te != null) {
-            s.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(te.saveWithoutMetadata(ctx.getLevel().registryAccess())));
+            s.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(te.saveWithId(ctx.getLevel().registryAccess())));
         }
         return Arrays.asList(s);
     }
