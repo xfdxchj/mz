@@ -130,7 +130,7 @@ public class WorldTierSelectScreen extends Screen {
         Component desc = Apotheosis.lang("text", "world_tier." + this.displayedTier.getSerializedName() + ".desc");
         gfx.drawString(font, desc, leftPos + 15, topPos + 45, 0xC8C86E);
 
-        gfx.blit(SEPARATOR_LINE, leftPos, topPos + 50, 0, 0, 0, 275, 30, 275, 30);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, SEPARATOR_LINE, leftPos, topPos + 50, 0, 0, 275, 30, 275, 30, 275, 30);
 
         Component diffText = Apotheosis.lang("text", "world_tier.difficulty").withStyle(ChatFormatting.BOLD, ChatFormatting.RED);
         gfx.drawString(font, diffText.getVisualOrderText(), leftPos + 15, topPos + 80, 0xFFFFFF, true);
@@ -141,7 +141,7 @@ public class WorldTierSelectScreen extends Screen {
         for (int i = 0; i < 5; i++) {
             ResourceLocation tex = this.displayedTier.ordinal() >= i ? SWORD_FULL : SWORD_EMPTY;
             int swordLeft = leftPos + font.width(diffText) + 20 + i * (int) (30 * scale);
-            gfx.blit(tex, (int) (swordLeft / scale), (int) ((topPos + 77) / scale), 0, 0, 0, 30, 30, 30, 30);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, tex, (int) (swordLeft / scale), (int) ((topPos + 77) / scale), 0, 0, 30, 30, 30, 30, 30, 30);
         }
         pose.popPose();
 
