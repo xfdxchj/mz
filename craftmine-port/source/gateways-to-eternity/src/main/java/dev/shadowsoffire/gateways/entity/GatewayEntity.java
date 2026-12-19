@@ -398,7 +398,7 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
         tag.putLongArray("wave_entities", ids);
         tag.putBoolean("active", this.isWaveActive());
         tag.putInt("ticks_active", this.getTicksActive());
-        tag.putUUID("summoner", this.summonerId);
+        tag.putString("summoner", this.summonerId.toString());
         ListTag stacks = new ListTag();
         for (ItemStack s : this.undroppedItems) {
             stacks.add(s.save(this.registryAccess()));
@@ -430,7 +430,7 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
 
         if (tag.contains("active")) this.entityData.set(WAVE_ACTIVE, tag.getBoolean("active").orElse(false));
         if (tag.contains("ticks_active")) this.entityData.set(TICKS_ACTIVE, tag.getInt("ticks_active").orElse(0));
-        if (tag.contains("summoner")) this.summonerId = tag.getUUID("summoner");
+        if (tag.contains("summoner")) this.summonerId = UUID.fromString(tag.getString("summoner").orElse(""));
         if (tag.contains("queued_stacks")) {
             this.undroppedItems.clear();
             ListTag stacks = tag.getList("queued_stacks").orElseGet(ListTag::new);
