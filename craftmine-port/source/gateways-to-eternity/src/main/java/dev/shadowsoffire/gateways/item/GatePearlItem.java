@@ -3,7 +3,6 @@ package dev.shadowsoffire.gateways.item;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.Consumer;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -17,6 +16,7 @@ import dev.shadowsoffire.placebo.tabs.ITabFiller;
 import dev.shadowsoffire.placebo.util.SpecialTooltipItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -121,12 +121,12 @@ public class GatePearlItem extends Item implements ITabFiller, SpecialTooltipIte
 
     @Nullable
     @Override
-    public String getCreatorModId() {
+    public String getCreatorModId(HolderLookup.Provider registries, ItemStack stack) {
         DynamicHolder<Gateway> gate = getGate(stack);
         if (gate.isBound()) {
             return gate.getId().getNamespace();
         }
-        return super.getCreatorModId();
+        return super.getCreatorModId(registries, stack);
     }
 
     public static void generateGatePearlStacks(Consumer<ItemStack> output) {
