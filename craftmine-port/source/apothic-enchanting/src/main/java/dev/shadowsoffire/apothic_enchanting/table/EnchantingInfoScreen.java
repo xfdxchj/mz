@@ -269,7 +269,7 @@ public class EnchantingInfoScreen extends Screen {
         this.enchantments = ApothEnchantmentHelper.getAvailableEnchantmentResults(this.currentPower, this.toEnchant, possible)
             .stream()
             .map(e -> new ArcanaEnchantmentData(arc, e))
-            .map(a -> new EnchantmentDataWrapper(a, blacklist.contains(a.data.enchantment)))
+            .map(a -> new EnchantmentDataWrapper(a, blacklist.contains(a.data.enchantment())))
             .collect(Collectors.toList());
 
         if (this.startIndex + 11 >= this.enchantments.size()) {
@@ -390,11 +390,11 @@ public class EnchantingInfoScreen extends Screen {
         }
 
         public Holder<Enchantment> getEnch() {
-            return this.data.data.enchantment;
+            return this.data.data.enchantment();
         }
 
         public int getLevel() {
-            return this.data.data.level;
+            return this.data.data.level();
         }
 
     }
