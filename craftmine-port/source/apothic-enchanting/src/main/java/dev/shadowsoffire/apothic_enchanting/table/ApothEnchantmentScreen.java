@@ -247,7 +247,7 @@ public class ApothEnchantmentScreen extends EnchantmentScreen implements DrawsOn
                     if (!this.clues.get(slot).isEmpty()) {
                         list.add(TooltipUtil.lang("info", "runes" + (this.hasAllClues[slot] ? "_all" : "")).withStyle(ChatFormatting.YELLOW, ChatFormatting.UNDERLINE));
                         for (EnchantmentInstance i : this.clues.get(slot)) {
-                            list.add(Enchantment.getFullname(i.enchantment, i.level));
+                            list.add(Enchantment.getFullname(i.enchantment(), i.level()));
                         }
                     }
                     else {
