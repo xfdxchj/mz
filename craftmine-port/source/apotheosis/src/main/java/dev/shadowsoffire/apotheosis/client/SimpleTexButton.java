@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-import org.spongepowered.include.com.google.common.base.Preconditions;
+import com.google.common.base.Preconditions;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.datafixers.util.Either;
@@ -107,7 +107,7 @@ public class SimpleTexButton extends Button {
         RenderSystem.enableBlend();
         if (this.texture.left().isPresent()) {
             ResourceLocation texture = this.texture.left().orElseThrow();
-            gfx.blit(texture, this.getX(), this.getY(), this.xTexStart, yTex, this.width, this.height, this.textureWidth, this.textureHeight);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, texture, this.getX(), this.getY(), this.xTexStart, yTex, this.width, this.height, this.width, this.height, this.textureWidth, this.textureHeight);
         }
         else {
             WidgetSprites sprites = this.texture.right().orElseThrow();
