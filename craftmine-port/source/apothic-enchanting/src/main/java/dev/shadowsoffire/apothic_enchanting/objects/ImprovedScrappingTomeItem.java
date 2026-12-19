@@ -23,7 +23,6 @@ public class ImprovedScrappingTomeItem extends Item {
         super(properties);
     }
 
-    @Override
     public boolean isEnchantable(ItemStack stack) {
         return false;
     }
