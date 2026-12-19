@@ -50,7 +50,7 @@ public class GatePearlItem extends Item implements ITabFiller, SpecialTooltipIte
 
         Component errMsg = gate.get().canOpen(ctx.getPlayer());
         if (errMsg != null) {
-            ctx.getPlayer().sendSystemMessage(Component.translatable("%s", errMsg).withStyle(ChatFormatting.RED));
+            ctx.getPlayer().displayClientMessage(Component.translatable("%s", errMsg).withStyle(ChatFormatting.RED), false);
             return InteractionResult.FAIL;
         }
 
@@ -70,7 +70,7 @@ public class GatePearlItem extends Item implements ITabFiller, SpecialTooltipIte
             else break;
         }
         if (!world.noCollision(entity)) {
-            ctx.getPlayer().sendSystemMessage(Component.translatable("error.gateways.no_space").withStyle(ChatFormatting.RED));
+            ctx.getPlayer().displayClientMessage(Component.translatable("error.gateways.no_space").withStyle(ChatFormatting.RED), false);
             return InteractionResult.FAIL;
         }
         world.addFreshEntity(entity);
