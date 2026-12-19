@@ -47,10 +47,10 @@ public class TomeItem extends Item implements EnchantableItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag tooltipFlag) {
-        tooltip.add(TooltipUtil.lang("info", BuiltInRegistries.ITEM.getKey(this).getPath()).withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
+        tooltip.accept(TooltipUtil.lang("info", BuiltInRegistries.ITEM.getKey(this).getPath()).withStyle(ChatFormatting.GRAY));
         if (stack.isEnchanted()) {
-            tooltip.add(TooltipUtil.lang("info", "tome_error").withStyle(ChatFormatting.RED));
+            tooltip.accept(TooltipUtil.lang("info", "tome_error").withStyle(ChatFormatting.RED));
         }
     }
 
