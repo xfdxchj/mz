@@ -1,12 +1,9 @@
 package vazkii.patchouli.client.handler;
 
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import com.mojang.datafixers.util.Pair;
 
-import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -41,13 +38,10 @@ import vazkii.patchouli.client.base.ClientTicker;
 import vazkii.patchouli.client.base.PersistentData.Bookmark;
 import vazkii.patchouli.common.multiblock.StateMatcher;
 import vazkii.patchouli.common.util.RotationUtil;
-import vazkii.patchouli.mixin.client.AccessorMultiBufferSource;
 
 import java.awt.*;
 import java.util.Collection;
-import java.util.IdentityHashMap;
 import java.util.Map;
-import java.util.SequencedMap;
 import java.util.function.Function;
 
 public class MultiblockVisualizationHandler {
@@ -135,7 +129,7 @@ public class MultiblockVisualizationHandler {
 					// which isn't really expected behavior for getPickBlock
 					try {
 						Block block = lookingState.getBlock();
-						ItemStack stack = block.getCloneItemStack(mc.level, lookingPos, lookingState);
+						ItemStack stack = block.getCloneItemStack(mc.level, lookingPos, lookingState, false);
 
 						if (!stack.isEmpty()) {
 							graphics.drawString(mc.font, stack.getHoverName(), left + 20, top + height + 8, 0xFFFFFF, true);
@@ -227,7 +221,7 @@ public class MultiblockVisualizationHandler {
 		ms.translate(-renderPosX, -renderPosY, -renderPosZ);
 
 		if (buffers == null) {
-			buffers = initBuffers(mc.renderBuffers().bufferSource());
+			buffers = mc.renderBuffers().bufferSource();
 		}
 
 		BlockPos checkPos = null;
@@ -311,25 +305,7 @@ public class MultiblockVisualizationHandler {
 	}
 
 	private static void drawGradientRect(GuiGraphics graphics, int left, int top, int right, int bottom, int startColor, int endColor) {
-		float f = (float) (startColor >> 24 & 255) / 255.0F;
-		float f1 = (float) (startColor >> 16 & 255) / 255.0F;
-		float f2 = (float) (startColor >> 8 & 255) / 255.0F;
-		float f3 = (float) (startColor & 255) / 255.0F;
-		float f4 = (float) (endColor >> 24 & 255) / 255.0F;
-		float f5 = (float) (endColor >> 16 & 255) / 255.0F;
-		float f6 = (float) (endColor >> 8 & 255) / 255.0F;
-		float f7 = (float) (endColor & 255) / 255.0F;
-		RenderSystem.enableBlend();
-		RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
-		Tesselator tessellator = Tesselator.getInstance();
-		BufferBuilder bufferbuilder = tessellator.begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-		Matrix4f mat = graphics.pose().last().pose();
-		bufferbuilder.addVertex(mat, right, top, 0).setColor(f1, f2, f3, f);
-		bufferbuilder.addVertex(mat, left, top, 0).setColor(f1, f2, f3, f);
-		bufferbuilder.addVertex(mat, left, bottom, 0).setColor(f5, f6, f7, f4);
-		bufferbuilder.addVertex(mat, right, bottom, 0).setColor(f5, f6, f7, f4);
-		BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
-		RenderSystem.disableBlend();
+		graphics.fillGradient(left, top, right, bottom, startColor, endColor);
 	}
 
 	/**
@@ -337,55 +313,6 @@ public class MultiblockVisualizationHandler {
 	 */
 	private static Rotation getRotation(Entity entity) {
 		return RotationUtil.rotationFromFacing(entity.getDirection());
-	}
-
-	private static MultiBufferSource.BufferSource initBuffers(MultiBufferSource.BufferSource original) {
-		ByteBufferBuilder fallback = ((AccessorMultiBufferSource) original).getFallbackBuffer();
-		SequencedMap<RenderType, ByteBufferBuilder> layerBuffers = ((AccessorMultiBufferSource) original).getFixedBuffers();
-		SequencedMap<RenderType, ByteBufferBuilder> remapped = new Object2ObjectLinkedOpenHashMap<>();
-		for (Map.Entry<RenderType, ByteBufferBuilder> e : layerBuffers.entrySet()) {
-			remapped.put(GhostRenderLayer.remap(e.getKey()), e.getValue());
-		}
-		return new GhostBuffers(fallback, remapped);
-	}
-
-	private static class GhostBuffers extends MultiBufferSource.BufferSource {
-		protected GhostBuffers(ByteBufferBuilder fallback, SequencedMap<RenderType, ByteBufferBuilder> layerBuffers) {
-			super(fallback, layerBuffers);
-		}
-
-		@Override
-		public VertexConsumer getBuffer(RenderType type) {
-			return super.getBuffer(GhostRenderLayer.remap(type));
-		}
-	}
-
-	private static class GhostRenderLayer extends RenderType {
-		private static final Map<RenderType, RenderType> remappedTypes = new IdentityHashMap<>();
-
-		private GhostRenderLayer(RenderType original) {
-			super(String.format("%s_%s_ghost", original.toString(), PatchouliAPI.MOD_ID), original.format(), original.mode(), original.bufferSize(), original.affectsCrumbling(), true, () -> {
-				original.setupRenderState();
-
-				RenderSystem.disableDepthTest();
-				RenderSystem.enableBlend();
-				RenderSystem.setShaderColor(1, 1, 1, 0.4F);
-			}, () -> {
-				RenderSystem.setShaderColor(1, 1, 1, 1);
-				RenderSystem.disableBlend();
-				RenderSystem.enableDepthTest();
-
-				original.clearRenderState();
-			});
-		}
-
-		public static RenderType remap(RenderType in) {
-			if (in instanceof GhostRenderLayer) {
-				return in;
-			} else {
-				return remappedTypes.computeIfAbsent(in, GhostRenderLayer::new);
-			}
-		}
 	}
 
 }
