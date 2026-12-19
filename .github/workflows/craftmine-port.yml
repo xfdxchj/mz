@@ -123,6 +123,7 @@ jobs:
           done
 
       - name: Build and publish Patchouli
+        id: patchouli
         continue-on-error: true
         working-directory: craftmine-port/source/patchouli
         run: |
@@ -140,6 +141,7 @@ jobs:
           done
 
       - name: Build and publish Gateways to Eternity
+        id: gateways
         continue-on-error: true
         working-directory: craftmine-port/source/gateways-to-eternity
         run: |
@@ -157,6 +159,7 @@ jobs:
           done
 
       - name: Build and publish Twilight Forest
+        id: twilight
         continue-on-error: true
         working-directory: craftmine-port/source/twilightforest
         run: |
@@ -174,6 +177,7 @@ jobs:
           done
 
       - name: Build Apotheosis
+        id: apotheosis
         continue-on-error: true
         working-directory: craftmine-port/source/apotheosis
         run: |
@@ -189,3 +193,24 @@ jobs:
             fi
             sleep $((attempt * 30))
           done
+
+      - name: Verify all module builds
+        if: always()
+        env:
+          PATCHOULI_OUTCOME: ${{ steps.patchouli.outcome }}
+          GATEWAYS_OUTCOME: ${{ steps.gateways.outcome }}
+          TWILIGHT_OUTCOME: ${{ steps.twilight.outcome }}
+          APOTHEOSIS_OUTCOME: ${{ steps.apotheosis.outcome }}
+        run: |
+          failed=0
+          for module in PATCHOULI GATEWAYS TWILIGHT APOTHEOSIS; do
+            outcome="${!module}_OUTCOME"
+            printf '%s: %s\\n' "$module" "$outcome"
+            if [ "$outcome" != "success" ]; then
+              failed=1
+            fi
+          done
+          if [ "$failed" -ne 0 ]; then
+            echo "One or more port builds failed; see the individual step logs."
+            exit 1
+          fi
