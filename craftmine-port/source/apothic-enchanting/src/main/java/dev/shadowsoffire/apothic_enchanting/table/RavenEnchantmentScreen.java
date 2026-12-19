@@ -181,7 +181,7 @@ public class RavenEnchantmentScreen extends ApothEnchantmentScreen {
      */
     private static void blitFractional(GuiGraphics gfx, ResourceLocation tex, float x, float y, float w, float h, float u, float v, float srcW, float srcH) {
         // The target GUI renderer uses render pipelines rather than immediate buffer uploads.
-        gfx.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex,
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, tex,
             Math.round(x), Math.round(y), u, v, Math.round(w), Math.round(h),
             Math.round(srcW), Math.round(srcH), TEX_W, TEX_H);
     }
