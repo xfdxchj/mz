@@ -91,7 +91,7 @@ public class HelmetCrab extends Monster {
 	}
 
 	@Override
-	public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
+	public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnType, @Nullable SpawnGroupData spawnGroupData) {
 		this.getEntityData().set(BLUE, this.getRandom().nextInt(10000) == 0);
 		return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
 	}
