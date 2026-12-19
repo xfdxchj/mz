@@ -21,7 +21,7 @@ public class RecipeTestProcessor implements IComponentProcessor {
 		String recipeId = variables.get("recipe", level.registryAccess()).asString();
 		var server = net.minecraft.client.Minecraft.getInstance().getSingleplayerServer();
 		if (server == null) throw new IllegalStateException("Recipe lookup requires an integrated server");
-		var serverLevel = server.getAllLevels().stream().filter(serverLevel -> serverLevel.dimension() == Level.OVERWORLD).findFirst().orElseThrow();
+		var serverLevel = server.getAllLevels().stream().filter(candidate -> candidate.dimension() == Level.OVERWORLD).findFirst().orElseThrow();
 		var manager = (RecipeManager) serverLevel.recipeAccess();
 		recipe = manager.byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, ResourceLocation.tryParse(recipeId))).orElseThrow(IllegalArgumentException::new).value();
 	}
