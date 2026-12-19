@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.craftminefixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DimensionGeneratorDebugMixin",
+    "MineDataDebugMixin",
+    "ServerPlayerGameModeDebugMixin",
+    "ServerLevelDebugMixin",
+    "ServerPlayerDebugMixin",
+    "TheGameDebugMixin",
+    "ServerGamePacketListenerImplMixin",
+    "ServerHibernateConfigPacketListenerImplMixin",
+    "ServerLessCommonPacketListenerImplAccessor"
+  ],
+  "client": [
+    "ModelBlockRendererMixin",
+    "ClientConfigurationPacketListenerImplMixin",
+    "MultiPlayerGameModeDebugMixin",
+    "MinecraftDebugMixin",
+    "WindowDebugMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.craftminecore.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AttributeMapAccessor",
+    "ChunkAccessHeightmapsAccessor",
+    "LevelMixin",
+    "MineSpawnStrategyMixin",
+    "NaturalSpawnerMixin",
+    "NaturalSpawnerSwarmMixin",
+    "PlayerUnlockBuilderInvoker",
+    "PlayerUnlockBuilderMixin",
+    "PlayerUnlocksMixin",
+    "ServerLevelMixin",
+    "ServerPlayerMixin",
+    "ServerPlayerUnlocksMixin",
+    "WorldEffectBuilderInvoker"
+  ],
+  "client": [
+    "ClientLevelSkyColorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
