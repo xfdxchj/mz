@@ -79,13 +79,23 @@ public class InfusionRecipe implements Recipe<RecipeInput> {
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends InfusionRecipe> getSerializer() {
         return InfusionRecipe.SERIALIZER;
     }
 
     @Override
-    public RecipeType<?> getType() {
+    public RecipeType<InfusionRecipe> getType() {
         return Ench.RecipeTypes.INFUSION;
+    }
+
+    @Override
+    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
+        return net.minecraft.world.item.crafting.PlacementInfo.create(this.input);
+    }
+
+    @Override
+    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
+        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
     }
 
     public static class Serializer implements RecipeSerializer<InfusionRecipe> {
@@ -145,16 +155,5 @@ public class InfusionRecipe implements Recipe<RecipeInput> {
         return ItemStack.EMPTY;
     }
 
-    @Override
-    @Deprecated
-    public boolean canCraftInDimensions(int pWidth, int pHeight) {
-        return false;
-    }
-
-    @Override
-    @Deprecated
-    public ItemStack getResultItem(HolderLookup.Provider regs) {
-        return this.output;
-    }
 
 }
