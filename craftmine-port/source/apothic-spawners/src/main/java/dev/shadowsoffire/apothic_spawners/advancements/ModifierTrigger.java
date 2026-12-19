@@ -69,7 +69,7 @@ public class ModifierTrigger extends SimpleCriterionTrigger<ModifierTrigger.Trig
         }
 
         private <T> boolean check(ApothSpawnerTile tile, SpawnerStat<T> stat, Optional<T> target) {
-            return target.isEmpty() || target.get() == stat.getValue(tile);
+            return target.isEmpty() || java.util.Objects.equals(target.get(), stat.getValue(tile));
         }
 
     }
