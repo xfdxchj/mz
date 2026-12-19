@@ -27,18 +27,21 @@ public class RecipeTestProcessor implements IComponentProcessor {
 	public IVariable process(Level level, String key) {
 		if (key.startsWith("item")) {
 			int index = Integer.parseInt(key.substring(4)) - 1;
-			Ingredient ingredient = recipe.getIngredients().get(index);
-			ItemStack[] stacks = ingredient.getItems();
-			ItemStack stack = stacks.length == 0 ? ItemStack.EMPTY : stacks[0];
+			var ingredients = recipe.placementInfo().ingredients();
+			ItemStack stack = ItemStack.EMPTY;
+			if (index >= 0 && index < ingredients.size()) {
+				Ingredient ingredient = ingredients.get(index);
+				stack = ingredient.display().resolveForFirstStack(net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level));
+			}
 
 			return IVariable.from(stack, level.registryAccess());
 		} else if (key.equals("text")) {
-			ItemStack out = recipe.getResultItem(level.registryAccess());
+			ItemStack out = vazkii.patchouli.client.book.page.RecipeDisplayUtil.output(recipe, level);
 			return IVariable.wrap(out.getCount() + "x$(br)" + out.getHoverName(), level.registryAccess());
 		} else if (key.equals("icount")) {
-			return IVariable.wrap(recipe.getResultItem(level.registryAccess()).getCount(), level.registryAccess());
+			return IVariable.wrap(vazkii.patchouli.client.book.page.RecipeDisplayUtil.output(recipe, level).getCount(), level.registryAccess());
 		} else if (key.equals("iname")) {
-			return IVariable.wrap(recipe.getResultItem(level.registryAccess()).getHoverName().getString(), level.registryAccess());
+			return IVariable.wrap(vazkii.patchouli.client.book.page.RecipeDisplayUtil.output(recipe, level).getHoverName().getString(), level.registryAccess());
 		}
 
 		return null;
