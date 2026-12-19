@@ -108,7 +108,7 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
-sourceSets.main.java.exclude '**/compat/SpawnerHwylaPlugin.java'
+sourceSets.main.java.exclude '**/compat/SpawnerHwylaPlugin.java', '**/advancements/SpawnEggItemPredicate.java'
 
 dependencies {
     if (project.mixin.toBoolean())                   annotationProcessor "org.spongepowered:mixin:${mixinVersion}:processor"
