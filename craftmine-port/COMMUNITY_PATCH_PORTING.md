@@ -20,12 +20,13 @@ The following fixes have been adapted into the NeoForge module and registered in
 11. `CommunityServerPlayerSoulLinkMixin` — prevents recursive magic-damage re-entry in Soul Link.
 12. `CommunityWardenMixin` — redirects the mob-head timer write to the rocket timer.
 13. `CommunityPlayerUnlocksMixin` — restores the Dragon Fire unlock condition.
+14. `CommunityDimensionGeneratorMixin` + `BiomeTagsProvider` — writes the missing biome tags for generated mine dimensions, which are required by structure placement.
 
 Adapted source retains attribution to the community project. The original project is LGPL-3.0-or-later; the full license text is included at `source/craftminefixes/src/main/resources/LICENSE-LGPL-3.0-or-later.txt`.
 
 ## Deferred pending NeoForge-specific implementation
 
-- `MixinDimensionGenerator` and `BiomeTagsProvider`: the original patch injects into dimension generation with MixinExtras local capture and writes generated tag JSON using Fabric-era assumptions. This needs a deliberate NeoForge resource/data-generation implementation and validation of all generated mine-biome tags and structure placement. It has not been represented as ported.
+- Structure/worldgen data is now handled by `CommunityDimensionGeneratorMixin` and the adapted `BiomeTagsProvider`, which write the missing mine-dimension biome tags after `DimensionGenerator.generateDimension`. This uses MixinExtras local capture against the exact 25w14craftmine method. Runtime validation of all generated tags and structure placement is still required.
 - Fabric metadata/access-widener and Fabric loader setup are not copied into the NeoForge runtime.
 - The community patch does not contain a demonstrated underwater oxygen-consumption fix.
 
