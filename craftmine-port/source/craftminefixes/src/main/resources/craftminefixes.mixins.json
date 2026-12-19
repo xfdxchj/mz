@@ -25,7 +25,8 @@
     "CommunityWorldEffectBuilderMixin",
     "CommunityServerPlayerSoulLinkMixin",
     "CommunityWardenMixin",
-    "CommunityPlayerUnlocksMixin"
+    "CommunityPlayerUnlocksMixin",
+    "CommunityDimensionGeneratorMixin"
   ],
   "client": [
     "ModelBlockRendererMixin",
