@@ -110,19 +110,13 @@ public class EnchLibraryBlock extends HorizontalDirectionalBlock implements Enti
         list.accept(Component.translatable("tooltip.enchlib.capacity", Component.translatable("enchantment.level." + this.maxLevel)).withStyle(ChatFormatting.GOLD));
         CustomData data = stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY);
         if (!data.isEmpty() && data.contains("points")) {
-            int points = data.getUnsafe().getCompound("points").size();
+            int points = data.getUnsafe().getCompound("points").map(net.minecraft.nbt.CompoundTag::size).orElse(0);
             if (points > 0) {
                 list.accept(Component.translatable("tooltip.enchlib.item", points).withStyle(ChatFormatting.GRAY));
             }
         }
     }
 
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (newState.getBlock() != this) {
-            world.removeBlockEntity(pos);
-        }
-    }
 
     @Override
     protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
