@@ -25,8 +25,8 @@ import java.util.List;
 
 @Mixin(InventoryScreen.class)
 public abstract class MixinInventoryScreen extends AbstractRecipeBookScreen<InventoryMenu> {
-	public MixinInventoryScreen(InventoryMenu container, Inventory playerInventory, Component text) {
-		super(container, playerInventory, text);
+	public MixinInventoryScreen(InventoryMenu container, net.minecraft.client.gui.screens.recipebook.RecipeBookComponent<?> recipeBook, Inventory playerInventory, Component text) {
+		super(container, recipeBook, playerInventory, text);
 	}
 
 	@Inject(at = @At("RETURN"), method = "init()V")
