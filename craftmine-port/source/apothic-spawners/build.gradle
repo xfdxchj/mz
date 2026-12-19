@@ -108,6 +108,8 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+sourceSets.main.java.exclude '**/compat/SpawnerHwylaPlugin.java'
+
 dependencies {
     if (project.mixin.toBoolean())                   annotationProcessor "org.spongepowered:mixin:${mixinVersion}:processor"
     if (project.hasProperty('placeboVersion'))       implementation      "dev.shadowsoffire:Placebo:${mcVersion}-${placeboVersion}"
