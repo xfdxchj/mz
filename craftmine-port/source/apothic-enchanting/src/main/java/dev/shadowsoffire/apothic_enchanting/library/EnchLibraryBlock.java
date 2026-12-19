@@ -106,13 +106,13 @@ public class EnchLibraryBlock extends HorizontalDirectionalBlock implements Enti
 
     @Override
     @SuppressWarnings("deprecation")
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> list, TooltipFlag tooltipFlag) {
-        list.add(Component.translatable("tooltip.enchlib.capacity", Component.translatable("enchantment.level." + this.maxLevel)).withStyle(ChatFormatting.GOLD));
+    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> list, TooltipFlag tooltipFlag) {
+        list.accept(Component.translatable("tooltip.enchlib.capacity", Component.translatable("enchantment.level." + this.maxLevel)).withStyle(ChatFormatting.GOLD));
         CustomData data = stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY);
         if (!data.isEmpty() && data.contains("points")) {
             int points = data.getUnsafe().getCompound("points").size();
             if (points > 0) {
-                list.add(Component.translatable("tooltip.enchlib.item", points).withStyle(ChatFormatting.GRAY));
+                list.accept(Component.translatable("tooltip.enchlib.item", points).withStyle(ChatFormatting.GRAY));
             }
         }
     }
