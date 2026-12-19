@@ -333,11 +333,11 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                             return;
                         }
 
-                        ListTag posList = tag.getList("Pos", 6);
+                        ListTag posList = tag.getList("Pos").orElseGet(ListTag::new);
                         int size = posList.size();
-                        double x = size >= 1 ? posList.getDouble(0) : pPos.getX() + (rand.nextDouble() - rand.nextDouble()) * this.spawnRange + 0.5D;
-                        double y = size >= 2 ? posList.getDouble(1) : (double) (pPos.getY() + rand.nextInt(3) - 1);
-                        double z = size >= 3 ? posList.getDouble(2) : pPos.getZ() + (rand.nextDouble() - rand.nextDouble()) * this.spawnRange + 0.5D;
+                        double x = size >= 1 ? posList.getDouble(0).orElse(0.0D) : pPos.getX() + (rand.nextDouble() - rand.nextDouble()) * this.spawnRange + 0.5D;
+                        double y = size >= 2 ? posList.getDouble(1).orElse(0.0D) : (double) (pPos.getY() + rand.nextInt(3) - 1);
+                        double z = size >= 3 ? posList.getDouble(2).orElse(0.0D) : pPos.getZ() + (rand.nextDouble() - rand.nextDouble()) * this.spawnRange + 0.5D;
                         if (level.noCollision(entityType.getSpawnAABB(x, y, z))) {
                             BlockPos blockpos = BlockPos.containing(x, y, z);
 
