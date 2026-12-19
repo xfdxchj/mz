@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import twilightforest.TwilightForestMod;
 
 import java.util.ArrayList;
@@ -21,6 +21,7 @@ import java.util.Optional;
 public abstract class CodecResourceReloadListener<T> extends SimpleJsonResourceReloadListener {
 	protected final Gson gson;
 	private final Codec<T> codec;
+	private final ResourceLocation listenerId;
 
 	public CodecResourceReloadListener(String directory, Codec<T> codec) {
 		this(new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create(), directory, codec);
@@ -31,6 +32,7 @@ public abstract class CodecResourceReloadListener<T> extends SimpleJsonResourceR
 
 		this.gson = gson;
 		this.codec = codec;
+		this.listenerId = ResourceLocation.fromNamespaceAndPath(TwilightForestMod.ID, "codec_" + directory.replace('/', '_'));
 	}
 
 	@Override
@@ -80,7 +82,7 @@ public abstract class CodecResourceReloadListener<T> extends SimpleJsonResourceR
 	/**
 	 * Intentionally not subscribed, it is on the subclasses to opt into subscription
 	 */
-	public void registerListener(AddReloadListenerEvent event) {
-		event.addListener(this);
+	public void registerListener(AddServerReloadListenersEvent event) {
+		event.addListener(this.listenerId, this);
 	}
 }

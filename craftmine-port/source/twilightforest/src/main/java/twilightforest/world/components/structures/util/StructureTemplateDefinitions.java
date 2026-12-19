@@ -14,7 +14,7 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import org.jetbrains.annotations.Nullable;
 import tamaized.beanification.Component;
 import twilightforest.util.jigsaw.JigsawPlaceContext;
@@ -74,7 +74,7 @@ public final class StructureTemplateDefinitions extends CodecResourceReloadListe
 	}
 
 	@Override
-	public void registerListener(AddReloadListenerEvent event) {
+	public void registerListener(AddServerReloadListenersEvent event) {
 		this.registryAccess = event.getRegistryAccess();
 
 		super.registerListener(event);
