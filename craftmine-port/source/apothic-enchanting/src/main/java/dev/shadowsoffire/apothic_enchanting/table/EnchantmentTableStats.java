@@ -34,16 +34,22 @@ public record EnchantmentTableStats(float eterna, float quanta, float arcana, in
 
     public static final EnchantmentTableStats INVALID = new EnchantmentTableStats(0, 0, 0, 0, Collections.emptySet(), false, false);
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, EnchantmentTableStats> STREAM_CODEC = NeoForgeStreamCodecs
-        .<RegistryFriendlyByteBuf, EnchantmentTableStats, Float, Float, Float, Integer, Set<Holder<Enchantment>>, Boolean, Boolean>composite(
-            ByteBufCodecs.FLOAT, EnchantmentTableStats::eterna,
-            ByteBufCodecs.FLOAT, EnchantmentTableStats::quanta,
-            ByteBufCodecs.FLOAT, EnchantmentTableStats::arcana,
-            ByteBufCodecs.INT, EnchantmentTableStats::clues,
-            ByteBufCodecs.collection(HashSet::new, ByteBufCodecs.holderRegistry(Registries.ENCHANTMENT)).map(Set::copyOf, HashSet::new), EnchantmentTableStats::blacklist,
-            ByteBufCodecs.BOOL, EnchantmentTableStats::treasure,
-            ByteBufCodecs.BOOL, EnchantmentTableStats::stable,
-            EnchantmentTableStats::new);
+    private static final StreamCodec<RegistryFriendlyByteBuf, Set<Holder<Enchantment>>> BLACKLIST_CODEC =
+        ByteBufCodecs.collection(HashSet::new, ByteBufCodecs.holderRegistry(Registries.ENCHANTMENT)).map(Set::copyOf, HashSet::new);
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, EnchantmentTableStats> STREAM_CODEC = StreamCodec.of(
+        (buf, value) -> {
+            buf.writeFloat(value.eterna);
+            buf.writeFloat(value.quanta);
+            buf.writeFloat(value.arcana);
+            buf.writeVarInt(value.clues);
+            BLACKLIST_CODEC.encode(buf, value.blacklist);
+            buf.writeBoolean(value.treasure);
+            buf.writeBoolean(value.stable);
+        },
+        buf -> new EnchantmentTableStats(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(),
+            BLACKLIST_CODEC.decode(buf), buf.readBoolean(), buf.readBoolean()));
+
 
     public EnchantmentTableStats(float eterna, float quanta, float arcana, int clues, Set<Holder<Enchantment>> blacklist, boolean treasure, boolean stable) {
         this.eterna = Mth.clamp(round(eterna), 0, 100);
