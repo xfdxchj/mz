@@ -128,7 +128,7 @@ public class MiscUtil {
             player = FakePlayerFactory.getMinecraft(level);
         }
 
-        player.getInventory().items.set(player.getInventory().selected, mainhand);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, mainhand);
 
         if (state.getDestroySpeed(level, pos) < 0 || !state.canHarvestBlock(level, pos, player)) {
             return false;
