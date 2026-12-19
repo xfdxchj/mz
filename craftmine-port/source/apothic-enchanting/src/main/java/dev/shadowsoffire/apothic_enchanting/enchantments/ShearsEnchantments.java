@@ -10,7 +10,7 @@ import com.mojang.datafixers.util.Pair;
 import dev.shadowsoffire.apothic_enchanting.Ench;
 import net.minecraft.Util;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
