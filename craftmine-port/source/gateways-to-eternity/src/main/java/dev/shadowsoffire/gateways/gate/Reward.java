@@ -289,7 +289,7 @@ public interface Reward extends CodecProvider<Reward> {
         @Override
         public void generateLoot(ServerLevel level, GatewayEntity gate, Player summoner, Consumer<ItemStack> list) {
             String realCmd = this.command.replace("<summoner>", summoner.getGameProfile().getName());
-            level.theGame().commands().performPrefixedCommand(gate.createCommandSourceStack(), realCmd);
+            level.theGame().commands().performPrefixedCommand(level.theGame().createCommandSourceStack(), realCmd);
         }
 
         @Override
