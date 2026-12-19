@@ -68,7 +68,7 @@ public class GemCuttingScreen extends AdventureContainerScreen<GemCuttingMenu> {
     protected void renderBg(GuiGraphics gfx, float pPartialTick, int pMouseX, int pMouseY) {
         int xCenter = (this.width - this.imageWidth) / 2;
         int yCenter = (this.height - this.imageHeight) / 2;
-        gfx.blit(TEXTURE, xCenter, yCenter, 0, 0, this.imageWidth, this.imageHeight);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, xCenter, yCenter, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight, 256, 256);
     }
 
     protected static class GemUpgradeSound extends AbstractTickableSoundInstance {

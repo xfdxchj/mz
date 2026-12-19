@@ -160,10 +160,10 @@ public class GemCaseScreen extends AbstractContainerScreen<GemCaseMenu> implemen
     protected void renderBg(GuiGraphics gfx, float partial, int mouseX, int mouseY) {
         int left = this.leftPos;
         int top = this.topPos;
-        gfx.blit(TEXTURES, left, top, 0, 0, this.imageWidth, this.imageHeight, 307, 256);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, left, top, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight, 307, 256);
         int scrollbarPos = (int) (90F * this.scrollOffs);
-        gfx.blit(TEXTURES, left + 13, top + 29 + scrollbarPos, 303, this.isScrollBarActive() ? 0 : 12, 4, 12, 307, 256);
-        gfx.blit(TEXTURES, left - LEFT_PANEL_WIDTH, top + LEFT_PANEL_Y_OFFSET, 198, 0, LEFT_PANEL_WIDTH, LEFT_PANEL_HEIGHT, 307, 256);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, left + 13, top + 29 + scrollbarPos, 303, this.isScrollBarActive() ? 0 : 12, 4, 12, 4, 12, 307, 256);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, left - LEFT_PANEL_WIDTH, top + LEFT_PANEL_Y_OFFSET, 198, 0, LEFT_PANEL_WIDTH, LEFT_PANEL_HEIGHT, LEFT_PANEL_WIDTH, LEFT_PANEL_HEIGHT, 307, 256);
 
         // Render the stack for each purity of the selected gem in the "selected" slots.
         if (this.getSelectedGem() != null) {

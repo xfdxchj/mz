@@ -45,7 +45,7 @@ public class SocketTooltipRenderer implements ClientTooltipComponent {
     @Override
     public void renderImage(Font font, int x, int y, GuiGraphics gfx) {
         for (int i = 0; i < this.comp.gems.size(); i++) {
-            gfx.blit(SOCKET, x, y + this.spacing * i, 0, 0, 0, 9, 9, 9, 9);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, SOCKET, x, y + this.spacing * i, 0, 0, 9, 9, 9, 9, 9, 9);
         }
         for (GemInstance inst : this.comp.gems()) {
             if (inst.isValid()) {
