@@ -145,16 +145,16 @@ public class EnderLeadItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
         EntityType<?> type = getType(stack);
         if (type != null) {
             Component name = type.getDescription();
-            tooltip.add(ApothicEnchanting.lang("info", "leashed_entity", name).withStyle(ChatFormatting.GRAY));
+            tooltip.accept(ApothicEnchanting.lang("info", "leashed_entity", name).withStyle(ChatFormatting.GRAY));
         }
         else {
-            tooltip.add(ApothicEnchanting.lang("info", "leash_no_entity").withStyle(ChatFormatting.GRAY));
+            tooltip.accept(ApothicEnchanting.lang("info", "leash_no_entity").withStyle(ChatFormatting.GRAY));
         }
-        tooltip.add(Component.translatable(this.getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
+        tooltip.accept(Component.translatable(this.getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
     }
 
     @Override
