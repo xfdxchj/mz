@@ -80,11 +80,6 @@ public class LyingLevel implements ServerLevelAccessor {
     }
 
     @Override
-    public MinecraftServer getServer() {
-        return this.wrapped.getServer();
-    }
-
-    @Override
     public ChunkSource getChunkSource() {
         return this.wrapped.getChunkSource();
     }
@@ -105,7 +100,7 @@ public class LyingLevel implements ServerLevelAccessor {
     }
 
     @Override
-    public void levelEvent(Player pPlayer, int pType, BlockPos pPos, int pData) {
+    public void levelEvent(Entity pPlayer, int pType, BlockPos pPos, int pData) {
         this.wrapped.levelEvent(pPlayer, pType, pPos, pData);
     }
 
@@ -247,11 +242,6 @@ public class LyingLevel implements ServerLevelAccessor {
     @Override
     public void addFreshEntityWithPassengers(Entity pEntity) {
         this.wrapped.addFreshEntityWithPassengers(pEntity);
-    }
-
-    @Override
-    public void blockUpdated(BlockPos pPos, Block pBlock) {
-        this.wrapped.blockUpdated(pPos, pBlock);
     }
 
     @Override
