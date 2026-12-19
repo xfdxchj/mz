@@ -97,7 +97,7 @@ public class ApothSpawnerBlock extends SpawnerBlock {
             if (te instanceof ApothSpawnerTile spawner) {
                 spawner.hasBeenModified = true;
                 if (ASConfig.spawnersDropEmpty) {
-                    spawner.getSpawner().spawnPotentials = WeightedList.empty();
+                    spawner.getSpawner().spawnPotentials = WeightedList.of();
                     spawner.getSpawner().nextSpawnData = null;
                     spawner.getSpawner().spawnDelay = 0;
                 }
