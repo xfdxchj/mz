@@ -417,3 +417,8 @@ sourceSets.main.java.exclude '**/compat/EnchJadePlugin.java'
 
 // Legacy data generators target the previous Minecraft API. Runtime uses the checked-in generated resources.
 sourceSets.main.java.exclude 'dev/shadowsoffire/apothic_enchanting/data/**'
+
+// JEI integration needs a Craftmine-compatible recipe synchronization API.
+// Keep the integration sources for a later compatibility pass.
+sourceSets.main.java.exclude 'dev/shadowsoffire/apothic_enchanting/compat/EnchJEIPlugin.java'
+sourceSets.main.java.exclude 'dev/shadowsoffire/apothic_enchanting/compat/InfusionRecipeCategory.java'
