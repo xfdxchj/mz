@@ -36,7 +36,9 @@ public class BookContentResourceListenerLoader extends SimpleJsonResourceReloadL
 	private Map<ResourceLocation, Map<ResourceLocation, JsonElement>> data;
 
 	private BookContentResourceListenerLoader() {
-		super(BookRegistry.GSON, "patchouli_books");
+		super(com.mojang.serialization.Codec.PASSTHROUGH.xmap(
+				d -> d.convert(com.mojang.serialization.JsonOps.INSTANCE).getValue(),
+				j -> new com.mojang.serialization.Dynamic<>(com.mojang.serialization.JsonOps.INSTANCE, j)), "patchouli_books");
 	}
 
 	@Override
