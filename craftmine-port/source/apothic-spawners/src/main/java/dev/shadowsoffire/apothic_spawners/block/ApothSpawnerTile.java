@@ -22,13 +22,13 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -224,7 +224,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
         public void setEntityId(EntityType<?> type, @Nullable Level level, RandomSource rand, BlockPos pos) {
             this.nextSpawnData = new SpawnData();
             super.setEntityId(type, level, rand, pos);
-            this.spawnPotentials = SimpleWeightedRandomList.single(this.nextSpawnData);
+            this.spawnPotentials = WeightedList.single(this.nextSpawnData);
             if (level != null) this.delay(level, pos);
         }
 
@@ -406,14 +406,14 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
 
                             entity.moveTo(entity.getX(), entity.getY(), entity.getZ(), rand.nextFloat() * 360.0F, 0.0F);
                             if (entity instanceof Mob mob) {
-                                if (!this.checkSpawnPositionSpawner(mob, useLiar ? liar : level, MobSpawnType.SPAWNER, spawnData, this)) {
+                                if (!this.checkSpawnPositionSpawner(mob, useLiar ? liar : level, EntitySpawnReason.SPAWNER, spawnData, this)) {
                                     continue;
                                 }
 
                                 boolean shouldFinalize = spawnData.getEntityToSpawn().size() == 1 && spawnData.getEntityToSpawn().contains(Entity.ID_TAG, 8);
                                 // Neo: Patch in FinalizeSpawn for spawners so it may be fired unconditionally, instead of only when vanilla would normally call it.
                                 // The local flag1 is the conditions under which the spawner will normally call Mob#finalizeSpawn.
-                                net.neoforged.neoforge.event.EventHooks.finalizeMobSpawnSpawner(mob, useLiar ? liar : level, level.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.SPAWNER, null, this, shouldFinalize);
+                                net.neoforged.neoforge.event.EventHooks.finalizeMobSpawnSpawner(mob, useLiar ? liar : level, level.getCurrentDifficultyAt(entity.blockPosition()), EntitySpawnReason.SPAWNER, null, this, shouldFinalize);
 
                                 spawnData.getEquipment().ifPresent(mob::equip);
                             }
@@ -440,14 +440,14 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
             }
         }
 
-        public boolean checkSpawnPositionSpawner(Mob mob, ServerLevelAccessor level, MobSpawnType spawnType, SpawnData spawnData, BaseSpawner spawner) {
+        public boolean checkSpawnPositionSpawner(Mob mob, ServerLevelAccessor level, EntitySpawnReason spawnType, SpawnData spawnData, BaseSpawner spawner) {
             var event = new PositionCheck(mob, level, spawnType, spawner);
             NeoForge.EVENT_BUS.post(event);
             if (event.getResult() == PositionCheck.Result.DEFAULT) {
                 return mob.checkSpawnObstruction(level) &&
                     (this.getStatValue(SpawnerStats.IGNORE_CONDITIONS)
                         || spawnData.getCustomSpawnRules().isPresent()
-                        || mob.checkSpawnRules(level, MobSpawnType.SPAWNER));
+                        || mob.checkSpawnRules(level, EntitySpawnReason.SPAWNER));
             }
             return event.getResult() == PositionCheck.Result.SUCCEED;
         }
@@ -468,7 +468,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                     return false;
                 }
             }
-            else if (!SpawnPlacements.checkSpawnRules(entityType, pServerLevel, MobSpawnType.SPAWNER, blockpos, pServerLevel.getRandom())) {
+            else if (!SpawnPlacements.checkSpawnRules(entityType, pServerLevel, EntitySpawnReason.SPAWNER, blockpos, pServerLevel.getRandom())) {
                 return false;
             }
             return true;
