@@ -30,13 +30,13 @@ public class PageCrafting extends PageDoubleRecipeRegistry<Recipe<?>> {
 		}
 
 		RenderSystem.enableBlend();
-		graphics.blit(book.craftingTexture, recipeX - 2, recipeY - 2, 0, 0, 100, 62, 128, 256);
+		graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, book.craftingTexture, recipeX - 2, recipeY - 2, 0, 0, 100, 62, 128, 256);
 
 		boolean shaped = recipe instanceof ShapedRecipe;
 		if (!shaped) {
 			int iconX = recipeX + 62;
 			int iconY = recipeY + 2;
-			graphics.blit(book.craftingTexture, iconX, iconY, 0, 64, 11, 11, 128, 256);
+			graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, book.craftingTexture, iconX, iconY, 0, 64, 11, 11, 128, 256);
 			if (parent.isMouseInRelativeRange(mouseX, mouseY, iconX, iconY, 11, 11)) {
 				parent.setTooltip(Component.translatable("patchouli.gui.lexicon.shapeless"));
 			}
