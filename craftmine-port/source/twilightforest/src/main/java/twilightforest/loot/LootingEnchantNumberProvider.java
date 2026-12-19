@@ -10,8 +10,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.parameters.ContextKey;
-import net.minecraft.world.level.storage.loot.parameters.ContextKeys;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.providers.number.LootNumberProviderType;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProviders;
@@ -46,7 +46,7 @@ public class LootingEnchantNumberProvider implements NumberProvider {
 
 	@Override
 	public float getFloat(LootContext context) {
-		if (context.getParamOrNull(ContextKeys.ATTACKING_ENTITY) instanceof LivingEntity living) {
+		if (context.getParamOrNull(LootContextParams.ATTACKING_ENTITY) instanceof LivingEntity living) {
 			return EnchantmentHelper.getEnchantmentLevel(this.enchantment, living) + this.baseValue.getFloat(context);
 		}
 		return this.baseValue.getFloat(context);
