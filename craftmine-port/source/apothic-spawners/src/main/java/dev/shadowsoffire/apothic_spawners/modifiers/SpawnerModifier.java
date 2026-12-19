@@ -131,7 +131,7 @@ public class SpawnerModifier implements Recipe<RecipeInput> {
 
     @Nullable
     public static SpawnerModifier findMatch(ApothSpawnerTile tile, ItemStack mainhand, ItemStack offhand) {
-        return tile.getLevel().getRecipeManager().getAllRecipesFor(ASObjects.SPAWNER_MODIFIER.get())
+        return tile.getLevel().recipeAccess().getAllRecipesFor(ASObjects.SPAWNER_MODIFIER.get())
             .stream()
             .map(RecipeHolder::value)
             .sorted((r1, r2) -> r1.offHand == Ingredient.EMPTY ? r2.offHand == Ingredient.EMPTY ? 0 : 1 : -1)
