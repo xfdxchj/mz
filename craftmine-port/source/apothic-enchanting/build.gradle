@@ -414,3 +414,6 @@ task publishAll() {
 // Optional Jade integration is unavailable on the Craftmine snapshot.
 // Restore this source when a compatible Jade API is available.
 sourceSets.main.java.exclude '**/compat/EnchJadePlugin.java'
+
+// Legacy data generators target the previous Minecraft API. Runtime uses the checked-in generated resources.
+sourceSets.main.java.exclude 'dev/shadowsoffire/apothic_enchanting/data/**'
