@@ -181,7 +181,7 @@ public class EnchantingInfoScreen extends Screen {
 
         gfx.renderFakeItem(this.toEnchant, this.leftPos + 49, this.topPos + 39);
         if (this.isHovering(49, 39, 18, 18, pMouseX, pMouseY)) {
-            AbstractContainerScreen.renderSlotHighlight(gfx, this.leftPos + 49, this.topPos + 39, 0);
+            gfx.fill(this.leftPos + 49, this.topPos + 39, this.leftPos + 65, this.topPos + 55, 0x80FFFFFF);
             gfx.renderTooltip(font, toEnchant, pMouseX, pMouseY);
         }
 
