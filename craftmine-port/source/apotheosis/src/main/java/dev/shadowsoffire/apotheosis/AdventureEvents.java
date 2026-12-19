@@ -157,7 +157,8 @@ public class AdventureEvents {
      */
     @SubscribeEvent
     public void impact(ProjectileImpactEvent e) {
-        if (e.getProjectile() instanceof Projectile proj) {
+        {
+            Projectile proj = e.getProjectile();
             SocketHelper.getGemInstances(proj).forEach(inst -> inst.onProjectileImpact(proj, e.getRayTraceResult()));
 
             var affixes = AffixHelper.getAffixes(proj);
@@ -286,10 +287,13 @@ public class AdventureEvents {
         if (isReentrant) {
             return;
         }
-        SocketHelper.getGems(e.getStack()).getEnchantmentLevels(e);
-
-        AffixHelper.streamAffixes(e.getStack()).forEach(inst -> inst.getEnchantmentLevels(e));
-        reentrantLock.get().set(false);
+        try {
+            SocketHelper.getGems(e.getStack()).getEnchantmentLevels(e);
+            AffixHelper.streamAffixes(e.getStack()).forEach(inst -> inst.getEnchantmentLevels(e));
+        }
+        finally {
+            reentrantLock.get().set(false);
+        }
     }
 
     @SubscribeEvent
