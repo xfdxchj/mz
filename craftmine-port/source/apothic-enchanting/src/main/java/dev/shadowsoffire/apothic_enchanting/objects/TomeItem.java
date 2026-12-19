@@ -70,7 +70,7 @@ public class TomeItem extends Item implements EnchantableItem {
         stack = stack.transmuteCopy(Items.ENCHANTED_BOOK);
 
         for (EnchantmentInstance inst : enchantments) {
-            stack.enchant(inst.enchantment, inst.level);
+            stack.enchant(inst.enchantment(), inst.level());
         }
 
         return stack;
