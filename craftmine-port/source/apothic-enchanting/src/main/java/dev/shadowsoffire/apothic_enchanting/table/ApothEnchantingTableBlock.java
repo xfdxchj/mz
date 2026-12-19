@@ -56,15 +56,12 @@ public class ApothEnchantingTableBlock extends EnchantingTableBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (state.getBlock() != newState.getBlock()) {
-            BlockEntity tileentity = world.getBlockEntity(pos);
-            if (tileentity instanceof EnchantingTableBlockEntity) {
-                ItemStack fuel = tileentity.getData(EnchantmentTableItemHandler.TYPE).getStackInSlot(0);
-                Block.popResource(world, pos, fuel);
-                world.removeBlockEntity(pos);
-            }
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel world, BlockPos pos, boolean isMoving) {
+        if (world.getBlockEntity(pos) instanceof EnchantingTableBlockEntity tile) {
+            ItemStack fuel = tile.getData(EnchantmentTableItemHandler.TYPE).getStackInSlot(0);
+            Block.popResource(world, pos, fuel);
         }
+        super.affectNeighborsAfterRemoval(state, world, pos, isMoving);
     }
 
     @Override
