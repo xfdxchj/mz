@@ -60,7 +60,7 @@ public class SpawnerProcessor extends StructureProcessor {
 		return new SpawnerProcessor(range <= 0 ? Optional.empty() : Optional.of((short) range), Optional.of(0.25f), maxWidth <= 0 ? Optional.empty() : Optional.of(maxWidth), entities.build());
 	}
 
-	public SpawnerProcessor(Optional<Short> range, Optional<Float> startDelayFactor, Optional<Float> entityWidthMax, SimpleWeightedRandomList<SpawnData> entities) {
+	public SpawnerProcessor(Optional<Short> range, Optional<Float> startDelayFactor, Optional<Float> entityWidthMax, WeightedList<SpawnData> entities) {
 		this.range = range;
 		this.startDelayFactor = startDelayFactor;
 		this.entities = entities;
@@ -144,7 +144,7 @@ public class SpawnerProcessor extends StructureProcessor {
 		return this.entityWidthMax;
 	}
 
-	private SimpleWeightedRandomList<SpawnData> getPossibleEntities() {
+	private WeightedList<SpawnData> getPossibleEntities() {
 		return this.entities;
 	}
 }

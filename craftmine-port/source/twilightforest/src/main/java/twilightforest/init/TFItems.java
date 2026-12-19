@@ -3,7 +3,7 @@ package twilightforest.init;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.ItemUseAnimation;
+
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -194,11 +194,11 @@ public class TFItems {
 		}
 
 		@Override
-		public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		public InteractionResult use(Level level, Player player, InteractionHand hand) {
 			BlockHitResult fluidHitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
 			BlockHitResult placeBlockResult = fluidHitResult.withPosition(fluidHitResult.getBlockPos().above());
 			InteractionResult result = super.useOn(new UseOnContext(player, hand, placeBlockResult));
-			return new InteractionResultHolder<>(result, player.getItemInHand(hand));
+			return result;
 		}
 	});
 
