@@ -422,3 +422,6 @@ sourceSets.main.java.exclude 'dev/shadowsoffire/apothic_enchanting/data/**'
 // Keep the integration sources for a later compatibility pass.
 sourceSets.main.java.exclude 'dev/shadowsoffire/apothic_enchanting/compat/EnchJEIPlugin.java'
 sourceSets.main.java.exclude 'dev/shadowsoffire/apothic_enchanting/compat/InfusionRecipeCategory.java'
+
+// Handler depends on the deferred JEI recipe category.
+sourceSets.main.java.exclude 'dev/shadowsoffire/apothic_enchanting/compat/RavenTransferHandler.java'
