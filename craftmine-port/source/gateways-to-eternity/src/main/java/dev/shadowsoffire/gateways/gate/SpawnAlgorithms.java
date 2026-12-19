@@ -67,7 +67,7 @@ public class SpawnAlgorithms {
             double z = pos.z() + (level.random.nextDouble() - level.random.nextDouble()) * spawnRange + 0.5D;
 
             // Find the floor
-            while (level.getBlockState(BlockPos.containing(x, y - 1, z)).isAir() && y > level.getMinBuildHeight()) {
+            while (level.getBlockState(BlockPos.containing(x, y - 1, z)).isAir() && y > level.getMinY()) {
                 y--;
             }
 
