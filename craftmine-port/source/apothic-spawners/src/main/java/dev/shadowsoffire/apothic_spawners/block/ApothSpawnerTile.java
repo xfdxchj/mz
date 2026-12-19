@@ -183,7 +183,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                     double y = pos.getY() + (rand.nextDouble() - 0.5);
                     double z = pos.getZ() + 0.5 + (rand.nextDouble() - rand.nextDouble()) * 1.5;
                     Entity entity = EntityType.loadEntityRecursive(entityTag, level, fresh -> {
-                        fresh.moveTo(x, y, z, rand.nextFloat() * 360.0F, 0.0F);
+                        fresh.snapTo(x, y, z, rand.nextFloat() * 360.0F, 0.0F);
                         return fresh;
                     });
                     if (entity != null) {
@@ -196,7 +196,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
             }
         }
 
-        LootTable table = level.getServer().reloadableRegistries().getLootTable(ASObjects.UNSTABLE_SPAWNER_LOOT);
+        LootTable table = level.theGame().reloadableRegistries().getLootTable(ASObjects.UNSTABLE_SPAWNER_LOOT);
         if (table != LootTable.EMPTY) {
             LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
@@ -262,7 +262,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
             }
 
             this.spawnPotentials.getRandom(pLevel.random).ifPresent(potential -> {
-                this.setNextSpawnData(pLevel, pPos, potential.data());
+                this.setNextSpawnData(pLevel, pPos, potential);
             });
             this.broadcastEvent(pLevel, pPos, 1);
         }
@@ -361,7 +361,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                             }
 
                             Entity entity = EntityType.loadEntityRecursive(tag, level, freshEntity -> {
-                                freshEntity.moveTo(x, y, z, freshEntity.getYRot(), freshEntity.getXRot());
+                                freshEntity.snapTo(x, y, z, freshEntity.getYRot(), freshEntity.getXRot());
                                 return freshEntity;
                             });
 
@@ -404,13 +404,13 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                                 }
                             });
 
-                            entity.moveTo(entity.getX(), entity.getY(), entity.getZ(), rand.nextFloat() * 360.0F, 0.0F);
+                            entity.snapTo(entity.getX(), entity.getY(), entity.getZ(), rand.nextFloat() * 360.0F, 0.0F);
                             if (entity instanceof Mob mob) {
                                 if (!this.checkSpawnPositionSpawner(mob, useLiar ? liar : level, EntitySpawnReason.SPAWNER, spawnData, this)) {
                                     continue;
                                 }
 
-                                boolean shouldFinalize = spawnData.getEntityToSpawn().size() == 1 && spawnData.getEntityToSpawn().contains(Entity.ID_TAG, 8);
+                                boolean shouldFinalize = spawnData.getEntityToSpawn().size() == 1 && spawnData.getEntityToSpawn().getString(Entity.ID_TAG).isPresent();
                                 // Neo: Patch in FinalizeSpawn for spawners so it may be fired unconditionally, instead of only when vanilla would normally call it.
                                 // The local flag1 is the conditions under which the spawner will normally call Mob#finalizeSpawn.
                                 net.neoforged.neoforge.event.EventHooks.finalizeMobSpawnSpawner(mob, useLiar ? liar : level, level.getCurrentDifficultyAt(entity.blockPosition()), EntitySpawnReason.SPAWNER, null, this, shouldFinalize);
