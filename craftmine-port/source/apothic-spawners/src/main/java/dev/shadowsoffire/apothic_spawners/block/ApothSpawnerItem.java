@@ -32,7 +32,7 @@ public class ApothSpawnerItem extends BlockItem {
             if (data.contains("SpawnData")) {
                 try {
                     String name = data.copyTag().getCompound("SpawnData").flatMap(t -> t.getCompound("entity")).flatMap(t -> t.getString("id")).orElse("");
-                    EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.tryParse(name));
+                    EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.getValue(ResourceLocation.tryParse(name));
                     if (t == null || t == EntityType.PIG && !"minecraft:pig".equals(name)) {
                         return super.getName(stack);
                     }
