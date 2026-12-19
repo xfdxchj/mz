@@ -182,7 +182,7 @@ public interface Reward extends CodecProvider<Reward> {
                 for (int i = 0; i < this.rolls; i++) {
                     if (this.nbt != null) entity.load(this.nbt);
                     entity.setPos(summoner.getX(), summoner.getY(), summoner.getZ());
-                    DamageSource src = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC_KILL), summoner);
+                    DamageSource src = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.GENERIC_KILL), summoner);
                     entity.hurtServer(level, src, 1);
                     entity.captureDrops(items);
                     DROP_LOOT.invoke(entity, level.damageSources().playerAttack(summoner), true);
@@ -221,7 +221,7 @@ public interface Reward extends CodecProvider<Reward> {
 
         @Override
         public void generateLoot(ServerLevel level, GatewayEntity gate, Player summoner, Consumer<ItemStack> list) {
-            LootTable realTable = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, this.table));
+            LootTable realTable = level.theGame().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, this.table));
             for (int i = 0; i < this.rolls; i++) {
                 LootParams.Builder ctx = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, gate.getPosition(1));
                 ctx.withLuck(summoner.getLuck()).withParameter(LootContextParams.THIS_ENTITY, summoner).withParameter(LootContextParams.TOOL, summoner.getMainHandItem());
@@ -289,7 +289,7 @@ public interface Reward extends CodecProvider<Reward> {
         @Override
         public void generateLoot(ServerLevel level, GatewayEntity gate, Player summoner, Consumer<ItemStack> list) {
             String realCmd = this.command.replace("<summoner>", summoner.getGameProfile().getName());
-            level.getServer().getCommands().performPrefixedCommand(gate.createCommandSourceStack(), realCmd);
+            level.theGame().commands().performPrefixedCommand(gate.createCommandSourceStack(), realCmd);
         }
 
         @Override
