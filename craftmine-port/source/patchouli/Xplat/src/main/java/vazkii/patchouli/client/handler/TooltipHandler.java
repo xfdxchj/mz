@@ -60,7 +60,7 @@ public class TooltipHandler {
 					float requiredTime = PatchouliConfig.get().quickLookupTime();
 					graphics.fill(x + 2, tooltipY + 20, x + 2 + (int) (16 * Math.min(1F, lexiconLookupTime / requiredTime)), tooltipY + 22, 0xFF00FF00);
 					if (lexiconLookupTime >= requiredTime) {
-						mc.player.getInventory().selected = lexSlot;
+						mc.player.getInventory().setSelectedSlot(lexSlot);
 						int spread = lexiconEntry.getSecond();
 						ClientBookRegistry.INSTANCE.displayBookGui(lexiconEntry.getFirst().getBook().id, lexiconEntry.getFirst().getId(), spread * 2);
 					}
