@@ -71,7 +71,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ChargedProjectiles;
-import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -482,7 +481,7 @@ public class Ench {
 
         // All entities, high durability. Can convert mob spawners to the leashed entity.
         public static final Holder<Item> OCCULT_ENDER_LEAD = R.item("occult_ender_lead", p -> new EnderLeadItem(p, EnderLeadItem.Type.REINFORCED),
-            p -> p.stacksTo(1).durability(1024).component(DataComponents.UNBREAKABLE, new Unbreakable(true)));
+            p -> p.stacksTo(1).durability(1024).component(DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE));
 
         public static final Holder<Item> MUSIC_DISC_ETERNA = R.item("music_disc_eterna", Item::new, p -> p.stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(Songs.ETERNA));
 
