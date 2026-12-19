@@ -121,7 +121,7 @@ public class ASEvents {
     public void handleTooltips(ItemTooltipEvent e) {
         ItemStack s = e.getItemStack();
         if (net.minecraft.client.Minecraft.getInstance().level != null && s.getItem() instanceof SpawnEggItem egg) {
-            EntityType<?> type = egg.getType(level.registryAccess(), s);
+            EntityType<?> type = egg.getType(net.minecraft.client.Minecraft.getInstance().level.registryAccess(), s);
             if (type.is(ASObjects.BLACKLISTED_FROM_SPAWNERS)) {
                 e.getToolTip().add(ApothicSpawners.lang("misc", "banned").withStyle(ChatFormatting.GRAY));
             }
