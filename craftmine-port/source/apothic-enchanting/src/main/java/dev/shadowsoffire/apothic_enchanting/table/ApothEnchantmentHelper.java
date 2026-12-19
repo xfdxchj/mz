@@ -25,8 +25,6 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.WeightedEntry.IntrusiveBase;
-import net.minecraft.util.random.WeightedRandom;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.ConditionalEffect;
@@ -127,7 +125,7 @@ public class ApothEnchantmentHelper {
      * Randomly selects an enchantment from the possible enchantments and adds it to the list of chosen enchantments.
      */
     public static void pickEnchantment(RandomSource rand, List<EnchantmentInstance> chosenEnchants, List<ArcanaEnchantmentData> possibleEnchants) {
-        chosenEnchants.add(WeightedRandom.getRandomItem(rand, possibleEnchants).get().data);
+        chosenEnchants.add(pickWeighted(rand, possibleEnchants).data);
         removeIncompatible(possibleEnchants, Util.lastOf(chosenEnchants));
     }
 
@@ -219,11 +217,25 @@ public class ApothEnchantmentHelper {
         return f.getValue();
     }
 
-    public static class ArcanaEnchantmentData extends IntrusiveBase {
+    public static ArcanaEnchantmentData pickWeighted(RandomSource rand, List<ArcanaEnchantmentData> entries) {
+        int total = entries.stream().mapToInt(ArcanaEnchantmentData::getWeight).sum();
+        if (total <= 0) throw new IllegalArgumentException("No positive enchantment weights");
+        int choice = rand.nextInt(total);
+        for (ArcanaEnchantmentData entry : entries) {
+            choice -= entry.getWeight();
+            if (choice < 0) return entry;
+        }
+        throw new IllegalStateException("Invalid enchantment weights");
+    }
+
+    public static class ArcanaEnchantmentData {
+        private final int weight;
+        public int getWeight() { return this.weight; }
+
         EnchantmentInstance data;
 
         public ArcanaEnchantmentData(Arcana arcana, EnchantmentInstance data) {
-            super(arcana.adjustWeight(data.enchantment.value().getWeight()));
+            this.weight = arcana.adjustWeight(data.enchantment.value().getWeight());
             this.data = data;
         }
     }
