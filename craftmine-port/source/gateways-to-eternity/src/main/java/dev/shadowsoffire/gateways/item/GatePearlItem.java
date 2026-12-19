@@ -3,6 +3,7 @@ package dev.shadowsoffire.gateways.item;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Consumer;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -108,10 +109,10 @@ public class GatePearlItem extends Item implements ITabFiller, SpecialTooltipIte
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         DynamicHolder<Gateway> holder = GatePearlItem.getGate(stack);
         if (!holder.isBound()) {
-            tooltip.add(Gateways.lang("text", "errored_gate_pearl", holder.getId().toString()));
+            tooltip.accept(Gateways.lang("text", "errored_gate_pearl", holder.getId().toString()));
         }
         else if (FMLEnvironment.dist.isClient()) {
             holder.get().appendPearlTooltip(ctx, tooltip, flag);
@@ -120,12 +121,12 @@ public class GatePearlItem extends Item implements ITabFiller, SpecialTooltipIte
 
     @Nullable
     @Override
-    public String getCreatorModId(ItemStack stack) {
+    public String getCreatorModId() {
         DynamicHolder<Gateway> gate = getGate(stack);
         if (gate.isBound()) {
             return gate.getId().getNamespace();
         }
-        return super.getCreatorModId(stack);
+        return super.getCreatorModId();
     }
 
     public static void generateGatePearlStacks(Consumer<ItemStack> output) {
