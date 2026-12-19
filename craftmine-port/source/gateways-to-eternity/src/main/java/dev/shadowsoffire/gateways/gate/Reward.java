@@ -177,7 +177,7 @@ public interface Reward extends CodecProvider<Reward> {
             try {
                 List<ItemEntity> items = new ArrayList<>();
 
-                Entity entity = this.type.create(level);
+                Entity entity = this.type.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
                 entity.getPersistentData().putBoolean("apoth.no_pinata", true);
                 for (int i = 0; i < this.rolls; i++) {
                     if (this.nbt != null) entity.load(this.nbt);
