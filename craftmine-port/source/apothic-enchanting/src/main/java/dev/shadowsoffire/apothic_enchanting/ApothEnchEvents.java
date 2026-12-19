@@ -98,7 +98,7 @@ public class ApothEnchEvents {
         }
 
         if (left.getCount() == 1 && (left.getItem() == Items.CHIPPED_ANVIL || left.getItem() == Items.DAMAGED_ANVIL) && e.getRight().is(Tags.Items.STORAGE_BLOCKS_IRON)) {
-            Item target = left.getItem() == Items.CHIPPED_ANVIL ? Items.DAMAGED_ANVIL : Items.ANVIL; // Repair the anvil, chipped -> damaged, damaged -> normal
+            Item target = left.getItem() == Items.DAMAGED_ANVIL ? Items.CHIPPED_ANVIL : Items.ANVIL; // Repair the anvil, chipped -> damaged, damaged -> normal
             ItemStack out = left.transmuteCopy(target);
             e.setOutput(out);
             e.setCost(5);
