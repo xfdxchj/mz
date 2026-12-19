@@ -2,20 +2,12 @@ package dev.shadowsoffire.apothic_enchanting.table;
 
 import javax.annotation.Nullable;
 
-import org.joml.Matrix4f;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 
 import dev.shadowsoffire.apothic_enchanting.Ench;
 import dev.shadowsoffire.apothic_enchanting.payloads.SetRavenStatsPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -188,19 +180,10 @@ public class RavenEnchantmentScreen extends ApothEnchantmentScreen {
      * Replaces 26.1's FractionalBlitRenderState, which has no equivalent in the immediate-mode pipeline.
      */
     private static void blitFractional(GuiGraphics gfx, ResourceLocation tex, float x, float y, float w, float h, float u, float v, float srcW, float srcH) {
-        RenderSystem.setShaderTexture(0, tex);
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        Matrix4f pose = gfx.pose().last().pose();
-        float u0 = u / TEX_W;
-        float u1 = (u + srcW) / TEX_W;
-        float v0 = v / TEX_H;
-        float v1 = (v + srcH) / TEX_H;
-        BufferBuilder buf = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        buf.addVertex(pose, x, y, 0).setUv(u0, v0);
-        buf.addVertex(pose, x, y + h, 0).setUv(u0, v1);
-        buf.addVertex(pose, x + w, y + h, 0).setUv(u1, v1);
-        buf.addVertex(pose, x + w, y, 0).setUv(u1, v0);
-        BufferUploader.drawWithShader(buf.buildOrThrow());
+        // The target GUI renderer uses render pipelines rather than immediate buffer uploads.
+        gfx.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex,
+            Math.round(x), Math.round(y), u, v, Math.round(w), Math.round(h),
+            Math.round(srcW), Math.round(srcH), TEX_W, TEX_H);
     }
 
     private void updateDraggedValue(double mouseX, DraggedStat stat, int max) {
