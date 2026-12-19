@@ -343,7 +343,7 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
         this.failureReason = reason;
         NeoForge.EVENT_BUS.post(new GateEvent.Failed(this));
         Player player = this.summonerOrClosest();
-        if (player != null) player.sendSystemMessage(reason.getMsg());
+        if (player != null) player.displayClientMessage(reason.getMsg(), false);
         spawnLightningOn(this, false);
         remaining.stream().filter(Entity::isAlive).forEach(e -> {
             if (this.getGateway().rules().removeOnFailure()) {
