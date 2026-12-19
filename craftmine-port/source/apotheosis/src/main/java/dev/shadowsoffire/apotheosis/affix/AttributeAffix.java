@@ -101,7 +101,7 @@ public class AttributeAffix extends Affix implements AttributeProvidingAffix {
             return;
         }
         ModifierInst modif = this.modifiers.get(inst.getRarity());
-        if (modif.attr == null) {
+        if (modif == null || modif.attr == null) {
             Apotheosis.LOGGER.debug("The affix {} has attempted to apply a null attribute modifier to {}!", this.id(), inst.stack().getHoverName().getString());
             return;
         }
