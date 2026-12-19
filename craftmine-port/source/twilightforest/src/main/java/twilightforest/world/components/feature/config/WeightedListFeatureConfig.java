@@ -13,16 +13,16 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 public class WeightedListFeatureConfig implements FeatureConfiguration {
-	public static final Codec<WeightedListFeatureConfig> CODEC = WeightedList.codec(Weighted.codec(PlacedFeature.CODEC)).xmap(WeightedListFeatureConfig::new, c -> c.randomFeatures);
+	public static final Codec<WeightedListFeatureConfig> CODEC = WeightedList.codec(PlacedFeature.CODEC).xmap(WeightedListFeatureConfig::new, c -> c.randomFeatures);
 
-	private final WeightedList<Weighted<Holder<PlacedFeature>>> randomFeatures;
+	private final WeightedList<Holder<PlacedFeature>> randomFeatures;
 
 	public WeightedListFeatureConfig(WeightedList<Weighted<Holder<PlacedFeature>>> randomFeatures) {
 		this.randomFeatures = randomFeatures;
 	}
 
 	public Optional<Holder<PlacedFeature>> getRandomFeature(RandomSource random) {
-		return this.randomFeatures.getRandom(random).map(Weighted::value);
+		return this.randomFeatures.getRandom(random);
 	}
 
 	@Override
