@@ -46,7 +46,7 @@ public class ApothSpawnerItem extends BlockItem {
                     return ApothicSpawners.lang("item", "spawner", Component.translatable(t.getDescriptionId())).withStyle(color);
                 }
                 catch (Exception ex) {
-                    super.getName(stack);
+                    return super.getName(stack);
                 }
             }
         }
