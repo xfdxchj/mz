@@ -28,6 +28,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.gui.screens.inventory.EnchantmentNames;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -93,7 +94,7 @@ public class InfusionRecipeCategory implements IRecipeCategory<InfusionRecipe> {
     public void draw(InfusionRecipe recipe, IRecipeSlotsView slots, GuiGraphics gfx, double mouseX, double mouseY) {
         boolean hover = false;
         if (mouseX > 57 && mouseX <= 57 + 108 && mouseY > 4 && mouseY <= 4 + 19) {
-            gfx.blit(TEXTURES, 57, 4, 0, 0, 71, 108, 19, 256, 256);
+            gfx.blit(RenderType::guiTextured, TEXTURES, 57, 4, 0, 0, 71, 108, 19, 256, 256);
             hover = true;
         }
 
@@ -116,25 +117,23 @@ public class InfusionRecipeCategory implements IRecipeCategory<InfusionRecipe> {
 
         int[] pos = { getBarLength(stats.eterna()), getBarLength(stats.quanta()), getBarLength(stats.arcana()) };
         if (stats.eterna() > 0) {
-            gfx.blit(TEXTURES, 56, 27, 0, 56, pos[0], 5, 256, 256);
+            gfx.blit(RenderType::guiTextured, TEXTURES, 56, 27, 0, 56, pos[0], 5, 256, 256);
         }
         if (stats.quanta() > 0) {
-            gfx.blit(TEXTURES, 56, 37, 0, 61, pos[1], 5, 256, 256);
+            gfx.blit(RenderType::guiTextured, TEXTURES, 56, 37, 0, 61, pos[1], 5, 256, 256);
         }
         if (stats.arcana() > 0) {
-            gfx.blit(TEXTURES, 56, 47, 0, 66, pos[2], 5, 256, 256);
+            gfx.blit(RenderType::guiTextured, TEXTURES, 56, 47, 0, 66, pos[2], 5, 256, 256);
         }
-        RenderSystem.enableBlend();
         if (maxStats.eterna() > 0) {
-            gfx.blit(TEXTURES, 56 + pos[0], 27, pos[0], 90, getBarLength(maxStats.eterna() - stats.eterna()), 5, 256, 256);
+            gfx.blit(RenderType::guiTextured, TEXTURES, 56 + pos[0], 27, pos[0], 90, getBarLength(maxStats.eterna() - stats.eterna()), 5, 256, 256);
         }
         if (maxStats.quanta() > 0) {
-            gfx.blit(TEXTURES, 56 + pos[1], 37, pos[1], 95, getBarLength(maxStats.quanta() - stats.quanta()), 5, 256, 256);
+            gfx.blit(RenderType::guiTextured, TEXTURES, 56 + pos[1], 37, pos[1], 95, getBarLength(maxStats.quanta() - stats.quanta()), 5, 256, 256);
         }
         if (maxStats.arcana() > 0) {
-            gfx.blit(TEXTURES, 56 + pos[2], 47, pos[2], 100, getBarLength(maxStats.arcana() - stats.arcana()), 5, 256, 256);
+            gfx.blit(RenderType::guiTextured, TEXTURES, 56 + pos[2], 47, pos[2], 100, getBarLength(maxStats.arcana() - stats.arcana()), 5, 256, 256);
         }
-        RenderSystem.disableBlend();
         gfx.pose().pushPose();
         gfx.pose().translate(0, 0, 100);
 
