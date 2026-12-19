@@ -10,6 +10,8 @@ import dev.shadowsoffire.gateways.gate.Gateway;
 import dev.shadowsoffire.gateways.gate.GatewayRegistry;
 import dev.shadowsoffire.gateways.item.GatePearlItem;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.ShapedRecipe;
@@ -30,7 +32,7 @@ public class GatewayRecipeSerializer extends ShapedRecipe.Serializer {
     }
 
     public static ShapedRecipe buildRecipe(ShapedRecipe recipe, DynamicHolder<Gateway> holder) {
-        ItemStack gateway = recipe.getResultItem(null);
+        ItemStack gateway = recipe.assemble(CraftingInput.EMPTY, RegistryAccess.EMPTY);
         if (!(gateway.getItem() instanceof GatePearlItem)) {
             throw new JsonSyntaxException("Gateway Recipe output must be a gate opener item.  Provided: " + BuiltInRegistries.ITEM.getKey(gateway.getItem()));
         }
