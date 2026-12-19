@@ -17,9 +17,9 @@ import net.minecraft.core.Holder.Reference;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -97,7 +97,7 @@ public class ApothSpawnerBlock extends SpawnerBlock {
             if (te instanceof ApothSpawnerTile spawner) {
                 spawner.hasBeenModified = true;
                 if (ASConfig.spawnersDropEmpty) {
-                    spawner.getSpawner().spawnPotentials = SimpleWeightedRandomList.empty();
+                    spawner.getSpawner().spawnPotentials = WeightedList.empty();
                     spawner.getSpawner().nextSpawnData = null;
                     spawner.getSpawner().spawnDelay = 0;
                 }
@@ -110,14 +110,14 @@ public class ApothSpawnerBlock extends SpawnerBlock {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         BlockEntity te = world.getBlockEntity(pos);
         ItemStack otherStack = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
         if (te instanceof ApothSpawnerTile tile) {
             SpawnerModifier match = SpawnerModifier.findMatch(tile, stack, otherStack);
             if (match != null && match.apply(tile)) {
                 if (world.isClientSide) {
-                    return ItemInteractionResult.SUCCESS;
+                    return InteractionResult.SUCCESS;
                 }
 
                 if (!player.isCreative()) {
@@ -130,10 +130,10 @@ public class ApothSpawnerBlock extends SpawnerBlock {
                 ASObjects.MODIFIER_TRIGGER.trigger((ServerPlayer) player, tile, match);
                 world.sendBlockUpdated(pos, state, state, 3);
                 tile.hasBeenModified = true;
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             }
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.PASS;
     }
 
     @Override
