@@ -200,7 +200,7 @@ public interface WaveModifier extends CodecProvider<WaveModifier> {
         @Override
         public void apply(LivingEntity entity, GatewayEntity gate) {
             if (entity instanceof Mob mob) {
-                mob.lootTable = this.table;
+                mob.lootTable = Optional.of(this.table);
             }
         }
 
