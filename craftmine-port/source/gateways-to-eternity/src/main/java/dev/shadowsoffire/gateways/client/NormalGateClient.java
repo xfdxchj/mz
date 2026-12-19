@@ -142,8 +142,8 @@ public class NormalGateClient {
 
         pose.pushPose();
         pose.translate(0, 0, -0.01);
-        gfx.blitSprite(GatewaysClient.WHITE_BACKGROUND, x, y, 182, 5);
-        gfx.blitSprite(GatewaysClient.WHITE_BACKGROUND, x, y2, 182, 5);
+        gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_BACKGROUND, x, y, 182, 5);
+        gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_BACKGROUND, x, y2, 182, 5);
         pose.popPose();
 
         float waveProgress = 1F / maxWave;
@@ -151,17 +151,17 @@ public class NormalGateClient {
         if (gate.isWaveActive()) progress -= waveProgress * ((float) (maxEnemies - enemies) / maxEnemies);
 
         int i = (int) (progress * 183.0F);
-        if (i > 0) gfx.blitSprite(GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, y, i, 5);
+        if (i > 0) gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, y, i, 5);
 
         float maxTime = gate.getMaxWaveTime();
         if (gate.isWaveActive()) {
             i = (int) ((maxTime - gate.getTicksActive()) / maxTime * 183.0F);
-            if (i > 0) gfx.blitSprite(GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, y2, i, 5);
+            if (i > 0) gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, y2, i, 5);
         }
         else {
             maxTime = gate.getSetupTime();
             i = (int) (gate.getTicksActive() / maxTime * 183.0F);
-            if (i > 0) gfx.blitSprite(GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, y2, i, 5);
+            if (i > 0) gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, y2, i, 5);
         }
 
         RenderSystem.setShaderColor(1, 1, 1, 1);
