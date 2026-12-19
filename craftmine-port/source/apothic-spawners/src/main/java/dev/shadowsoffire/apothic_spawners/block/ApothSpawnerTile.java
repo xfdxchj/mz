@@ -157,7 +157,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
         if (this.isUnstable()) return;
         this.capturedSpawnData = this.spawner.nextSpawnData;
         if (this.capturedSpawnData == null && this.level != null) {
-            this.capturedSpawnData = this.spawner.spawnPotentials.getRandomValue(this.level.getRandom()).orElse(null);
+            this.capturedSpawnData = this.spawner.spawnPotentials.getRandom(this.level.getRandom()).orElse(null);
         }
         this.unstableTicks = INSTABILITY_DURATION_TICKS;
         this.setChanged();
@@ -224,7 +224,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
         public void setEntityId(EntityType<?> type, @Nullable Level level, RandomSource rand, BlockPos pos) {
             this.nextSpawnData = new SpawnData();
             super.setEntityId(type, level, rand, pos);
-            this.spawnPotentials = WeightedList.single(this.nextSpawnData);
+            this.spawnPotentials = WeightedList.of(this.nextSpawnData);
             if (level != null) this.delay(level, pos);
         }
 
