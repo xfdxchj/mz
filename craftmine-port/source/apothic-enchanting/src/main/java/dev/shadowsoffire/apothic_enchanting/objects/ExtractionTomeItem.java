@@ -65,7 +65,7 @@ public class ExtractionTomeItem extends Item {
         }
         else {
             Inventory inventory = player.getInventory();
-            if (inventory.player instanceof ServerPlayer) {
+            if (player instanceof ServerPlayer) {
                 inventory.placeItemBackInInventory(stack);
             }
         }
