@@ -384,7 +384,7 @@ public class ApothEnchantmentScreen extends EnchantmentScreen implements DrawsOn
                     int minPow = this.menu.stats.stable() ? level : Math.round(Mth.clamp(level - level * quanta, 1, 200));
                     int maxPow = Math.round(Mth.clamp(level + level * quanta, 1, 200));
                     list.add(TooltipUtil.lang("info", "power_range", Component.literal("" + minPow).withStyle(ChatFormatting.DARK_RED), Component.literal("" + maxPow).withStyle(ChatFormatting.BLUE)));
-                    list.add(TooltipUtil.lang("info", "item_ench", Component.literal("" + enchanting.getEnchantmentValue()).withStyle(ChatFormatting.GREEN)));
+                    list.add(TooltipUtil.lang("info", "item_ench", Component.literal("" + java.util.Optional.ofNullable(enchanting.get(net.minecraft.core.component.DataComponents.ENCHANTABLE)).map(net.minecraft.world.item.enchantment.Enchantable::value).orElse(0)).withStyle(ChatFormatting.GREEN)));
                     list.add(TooltipUtil.lang("info", "num_clues", Component.literal("" + (1 + this.menu.stats.clues())).withStyle(ChatFormatting.DARK_AQUA)));
                     this.drawOnLeft(gfx, list, this.getGuiTop() + 29);
                     break;
