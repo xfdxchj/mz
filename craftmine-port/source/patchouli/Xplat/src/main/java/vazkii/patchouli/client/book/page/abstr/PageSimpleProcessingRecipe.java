@@ -27,7 +27,7 @@ public abstract class PageSimpleProcessingRecipe<T extends Recipe<?>> extends Pa
 		}
 
 		RenderSystem.enableBlend();
-		graphics.blit(book.craftingTexture, recipeX, recipeY, 11, 71, 96, 24, 128, 256);
+		graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, book.craftingTexture, recipeX, recipeY, 11, 71, 96, 24, 128, 256);
 		parent.drawCenteredStringNoShadow(graphics, getTitle(second).getVisualOrderText(), GuiBook.PAGE_WIDTH / 2, recipeY - 10, book.headerColor);
 
 		var ingredients = recipe.placementInfo().ingredients();
