@@ -11,6 +11,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
@@ -99,20 +101,20 @@ public class ItemModBook extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-		super.appendHoverText(stack, context, tooltip, flagIn);
+	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
+		super.appendHoverText(stack, context, display, tooltip, flagIn);
 
 		ResourceLocation rl = getBookId(stack);
 		if (flagIn.isAdvanced()) {
-			tooltip.add(Component.literal("Book ID: " + rl).withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.literal("Book ID: " + rl).withStyle(ChatFormatting.GRAY));
 		}
 
 		Book book = getBook(stack);
 		if (book != null && !book.getContents().isErrored()) {
-			tooltip.add(book.getSubtitle().withStyle(ChatFormatting.GRAY));
+			tooltip.accept(book.getSubtitle().withStyle(ChatFormatting.GRAY));
 		} else if (book == null) {
 			if (rl == null) {
-				tooltip.add(Component.translatable("item.patchouli.guide_book.undefined")
+				tooltip.accept(Component.translatable("item.patchouli.guide_book.undefined")
 						.withStyle(ChatFormatting.DARK_GRAY));
 			} else {
 				tooltip.add(Component.translatable("item.patchouli.guide_book.invalid", rl)
