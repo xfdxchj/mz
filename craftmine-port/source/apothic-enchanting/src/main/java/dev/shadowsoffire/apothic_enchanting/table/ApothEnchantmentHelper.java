@@ -114,7 +114,7 @@ public class ApothEnchantmentHelper {
         for (int i = 0; i < chosenEnchants.size(); i++) {
             EnchantmentInstance inst = chosenEnchants.get(i);
             if (rand.nextFloat() < chance) {
-                chosenEnchants.set(i, new EnchantmentInstance(inst.enchantment, inst.level + 1));
+                chosenEnchants.set(i, new EnchantmentInstance(inst.enchantment(), inst.level() + 1));
             }
         }
 
@@ -135,7 +135,7 @@ public class ApothEnchantmentHelper {
     public static void removeIncompatible(List<ArcanaEnchantmentData> possibleEnchants, EnchantmentInstance data) {
         Iterator<ArcanaEnchantmentData> iterator = possibleEnchants.iterator();
         while (iterator.hasNext()) {
-            if (!Enchantment.areCompatible(data.enchantment, iterator.next().data.enchantment)) {
+            if (!Enchantment.areCompatible(data.enchantment(), iterator.next().data.enchantment())) {
                 iterator.remove();
             }
         }
@@ -235,7 +235,7 @@ public class ApothEnchantmentHelper {
         EnchantmentInstance data;
 
         public ArcanaEnchantmentData(Arcana arcana, EnchantmentInstance data) {
-            this.weight = arcana.adjustWeight(data.enchantment.value().getWeight());
+            this.weight = arcana.adjustWeight(data.enchantment().value().getWeight());
             this.data = data;
         }
     }
