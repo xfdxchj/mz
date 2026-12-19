@@ -248,9 +248,11 @@ public class GuiBookEntry extends GuiBook implements IComponentRenderContext {
 
 	@Override
 	public void renderIngredient(GuiGraphics graphics, int x, int y, int mouseX, int mouseY, Ingredient ingr) {
-		ItemStack[] stacks = ingr.getItems();
-		if (stacks.length > 0) {
-			renderItemStack(graphics, x, y, mouseX, mouseY, stacks[(ticksInBook / 20) % stacks.length]);
+		var level = Minecraft.getInstance().level;
+		if (level == null || ingr == null) return;
+		var stacks = ingr.display().resolveForStacks(net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level));
+		if (!stacks.isEmpty()) {
+			renderItemStack(graphics, x, y, mouseX, mouseY, stacks.get((ticksInBook / 20) % stacks.size()));
 		}
 	}
 
