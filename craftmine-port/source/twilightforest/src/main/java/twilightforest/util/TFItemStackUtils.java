@@ -88,18 +88,10 @@ public class TFItemStackUtils {
 		return result;
 	}
 
-	public static boolean hasToolMaterial(ItemStack stack, Tier tier) {
+	public static boolean hasToolMaterial(ItemStack stack, ToolMaterial tier) {
 
-		Item item = stack.getItem();
-
-		// see TileEntityFurnace.getItemBurnTime
-		if (item instanceof TieredItem tieredItem && tier.equals(tieredItem.getTier())) {
-			return true;
-		}
-		if (item instanceof SwordItem sword && tier.equals(sword.getTier())) {
-			return true;
-		}
-		return item instanceof HoeItem hoe && tier.equals(hoe.getTier());
+		var tool = stack.get(DataComponents.TOOL);
+		return tool != null && tool.rules().stream().anyMatch(rule -> rule.blocks().unwrapKey().filter(tier.incorrectBlocksForDrops()::equals).isPresent());
 	}
 
 
