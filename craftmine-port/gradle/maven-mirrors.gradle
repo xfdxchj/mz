@@ -1,0 +1,26 @@
+// Shared fallback repositories for the custom mod build chain.
+// Google hosts a Maven Central mirror; Aliyun is a secondary fallback.
+def centralMirrors = [
+    "https://maven-central.storage-download.googleapis.com/maven2/",
+    "https://maven.aliyun.com/repository/central/"
+]
+
+gradle.beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        centralMirrors.each { mirrorUrl ->
+            maven { url = uri(mirrorUrl) }
+        }
+    }
+    settings.dependencyResolutionManagement.repositories {
+        centralMirrors.each { mirrorUrl ->
+            maven { url = uri(mirrorUrl) }
+        }
+    }
+}
+
+gradle.beforeProject { project ->
+    centralMirrors.each { mirrorUrl ->
+        project.repositories.maven { url = uri(mirrorUrl) }
+        project.buildscript.repositories.maven { url = uri(mirrorUrl) }
+    }
+}
