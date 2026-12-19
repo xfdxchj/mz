@@ -58,7 +58,7 @@ public class ClientAdvancements {
 	}
 
 	public static void sendBookToast(Book book) {
-		ToastManager gui = Minecraft.getInstance().getToasts();
+		ToastManager gui = Minecraft.getInstance().getToastManager();
 		if (gui.getToast(LexiconToast.class, book) == null) {
 			gui.addToast(new LexiconToast(book));
 		}
