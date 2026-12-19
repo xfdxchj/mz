@@ -149,42 +149,9 @@ public class TFPortalBlock extends HalfTransparentBlock implements LiquidBlockCo
 		return Fluids.WATER.getFlowing(1, false); // 1 is minimum value. Minecraft wiki at time of this writing has the values backwards.
 	}
 
+	// Craftmine uses its own dimension-entry flow; do not consume a catalyst
+	// or create the legacy Twilight Forest portal.
 	public boolean tryToCreatePortal(Level level, BlockPos pos, ItemEntity catalyst, @Nullable Player player) {
-
-		BlockState state = level.getBlockState(pos);
-
-		if (this.canFormPortal(state) && level.getBlockState(pos.below()).isFaceSturdy(level, pos, Direction.UP)) {
-			Map<BlockPos, Boolean> blocksChecked = new HashMap<>();
-			blocksChecked.put(pos, true);
-
-			MutableInt size = new MutableInt(0);
-
-			if (recursivelyValidatePortal(level, pos, blocksChecked, size, state) && size.intValue() >= MIN_PORTAL_SIZE) {
-
-				if (!TFConfig.checkPortalPlacement) {
-					boolean checkProgression = LandmarkUtil.isProgressionEnforced(catalyst.level());
-					if (!TFTeleporter.isSafeAround(level, pos, catalyst, checkProgression)) {
-						// TODO: "failure" effect - particles?
-						if (player != null) {
-							player.displayClientMessage(Component.translatable("misc.twilightforest.portal_unsafe"), true);
-						}
-						return false;
-					}
-				}
-
-				catalyst.getItem().shrink(1);
-				causeLightning(level, pos, TFConfig.destructivePortalLightning);
-
-				for (Map.Entry<BlockPos, Boolean> checkedPos : blocksChecked.entrySet()) {
-					if (checkedPos.getValue()) {
-						level.setBlock(checkedPos.getKey(), TFBlocks.TWILIGHT_PORTAL.get().defaultBlockState(), Block.UPDATE_CLIENTS);
-					}
-				}
-
-				return true;
-			}
-		}
-
 		return false;
 	}
 
@@ -212,29 +179,7 @@ public class TFPortalBlock extends HalfTransparentBlock implements LiquidBlockCo
 
 	@Override
 	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-		if (state == this.defaultBlockState()) {
-			if (entity instanceof ServerPlayer player && !player.isCreative() && !player.isSpectator() && TFConfig.getPortalLockingAdvancement(player) != null) {
-				AdvancementHolder requirement = PlayerHelper.getAdvancement(player, Objects.requireNonNull(TFConfig.getPortalLockingAdvancement(player)));
-
-				if (requirement != null && !PlayerHelper.doesPlayerHaveRequiredAdvancement(player, requirement)) {
-					player.displayClientMessage(PORTAL_UNWORTHY, true);
-
-					if (!TFPortalBlock.isPlayerNotifiedOfRequirement(player)) {
-						// .doesPlayerHaveRequiredAdvancement null-checks already, so we can skip null-checking the `requirement`
-						DisplayInfo info = requirement.value().display().orElse(null);
-						PacketDistributor.sendToPlayer(player, info == null ? new MissingAdvancementToastPacket(Component.translatable("twilightforest.ui.advancement.no_title"), new ItemStack(TFBlocks.TWILIGHT_PORTAL_MINIATURE_STRUCTURE.get())) : new MissingAdvancementToastPacket(info.getTitle(), info.getIcon()));
-						TFPortalBlock.playerNotifiedOfRequirement(player);
-					}
-
-					return;
-				}
-			}
-
-			if (entity.canUsePortal(false)) {
-				entity.setAsInsidePortal(this, entity.blockPosition());
-				entity.getData(TFDataAttachments.TF_PORTAL_COOLDOWN).setInPortal(true);
-			}
-		}
+		// Legacy portals are disabled in the Craftmine port.
 	}
 
 	// Full [VanillaCopy] of NetherPortalBlock.animateTick
@@ -281,16 +226,6 @@ public class TFPortalBlock extends HalfTransparentBlock implements LiquidBlockCo
 	@Nullable
 	@Override
 	public DimensionTransition getPortalDestination(ServerLevel level, Entity entity, BlockPos pos) {
-		if (cachedOriginDimension == null) cachedOriginDimension = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(TFConfig.originDimension));
-		ResourceKey<Level> newDimension = !level.dimension().location().equals(TFDimension.DIMENSION) ? TFDimension.DIMENSION_KEY : cachedOriginDimension;
-		ServerLevel serverlevel = level.getServer().getLevel(newDimension);
-		if (serverlevel == null) {
-			return null;
-		} else {
-			WorldBorder worldborder = serverlevel.getWorldBorder();
-			double d0 = DimensionType.getTeleportationScale(level.dimensionType(), serverlevel.dimensionType());
-			BlockPos newPos = worldborder.clampToBounds(pos.getX() * d0, pos.getY(), pos.getZ() * d0);
-			return TFTeleporter.createTransition(entity, serverlevel, newPos, false);
-		}
+		return null;
 	}
 }
