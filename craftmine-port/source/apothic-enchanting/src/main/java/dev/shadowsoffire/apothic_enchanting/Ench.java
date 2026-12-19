@@ -248,7 +248,7 @@ public class Ench {
          * Used by the {@link EnderLeadItem} to record the name of the leashed entity.
          */
         public static final DataComponentType<Component> LEASHED_ENTITY_NAME = R.component("leashed_entity_name",
-            b -> b.persistent(ComponentSerialization.FLAT_CODEC).networkSynchronized(ComponentSerialization.STREAM_CODEC).cacheEncoding());
+            b -> b.persistent(ComponentSerialization.CODEC).networkSynchronized(ComponentSerialization.STREAM_CODEC).cacheEncoding());
 
         private static void bootstrap() {}
     }
