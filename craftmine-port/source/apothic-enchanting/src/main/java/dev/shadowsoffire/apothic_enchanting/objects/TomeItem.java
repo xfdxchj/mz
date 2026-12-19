@@ -10,9 +10,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BookItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,7 +21,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.Level;
 
-public class TomeItem extends BookItem implements EnchantableItem {
+public class TomeItem extends Item implements EnchantableItem {
 
     final ItemStack rep;
 
@@ -56,14 +55,14 @@ public class TomeItem extends BookItem implements EnchantableItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
+    public InteractionResult use(Level world, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.isEnchanted()) {
             ItemStack book = new ItemStack(Items.ENCHANTED_BOOK, stack.getCount());
             EnchantmentHelper.setEnchantments(book, EnchantmentHelper.getEnchantmentsForCrafting(stack));
-            return InteractionResultHolder.consume(book);
+            return InteractionResult.CONSUME.withHeldItem(book);
         }
-        return InteractionResultHolder.pass(stack);
+        return InteractionResult.PASS;
     }
 
     @Override
