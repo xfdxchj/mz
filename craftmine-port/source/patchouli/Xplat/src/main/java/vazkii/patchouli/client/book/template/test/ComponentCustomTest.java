@@ -25,7 +25,7 @@ public class ComponentCustomTest implements ICustomComponent {
 
 	@Override
 	public void render(GuiGraphics graphics, IComponentRenderContext context, float pticks, int mouseX, int mouseY) {
-		Component toRender = Component.literal(text).setStyle(context.getFont());
+		Component toRender = Component.literal(text);
 		graphics.drawString(Minecraft.getInstance().font, toRender, x, y, -1, true);
 	}
 
