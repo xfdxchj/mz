@@ -41,7 +41,7 @@ public class GatewayRecipeSerializer extends ShapedRecipe.Serializer {
     }
 
     public static DynamicHolder<Gateway> resolveGatewayHolder(ShapedRecipe recipe) {
-        ItemStack gateway = recipe.getResultItem(null);
+        ItemStack gateway = recipe.assemble(CraftingInput.EMPTY, RegistryAccess.EMPTY);
         return GatePearlItem.getGate(gateway);
     }
 }
