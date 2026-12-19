@@ -48,8 +48,7 @@ public class ComponentImage extends TemplateComponent {
 		graphics.pose().pushPose();
 		graphics.pose().translate(x, y, 0);
 		graphics.pose().scale(scale, scale, scale);
-		graphics.setColor(1F, 1F, 1F, 1F);
-		RenderSystem.enableBlend();
+
 		graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, resource, 0, 0, u, v, width, height, textureWidth, textureHeight);
 		graphics.pose().popPose();
 	}
