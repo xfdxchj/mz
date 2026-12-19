@@ -182,8 +182,8 @@ public interface Reward extends CodecProvider<Reward> {
                 for (int i = 0; i < this.rolls; i++) {
                     if (this.nbt != null) entity.load(this.nbt);
                     entity.moveTo(summoner.getX(), summoner.getY(), summoner.getZ(), 0, 0);
-                    DamageSource src = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC_KILL), summoner);
-                    entity.hurt(src, 1);
+                    DamageSource src = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC_KILL), summoner);
+                    entity.hurtServer(level, src, 1);
                     entity.captureDrops(items);
                     DROP_LOOT.invoke(entity, level.damageSources().playerAttack(summoner), true);
                 }
