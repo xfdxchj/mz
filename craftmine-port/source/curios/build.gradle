@@ -75,6 +75,11 @@ tasks.register('prepareCuriosSource') {
             sourceFile.setText(sourceText, 'UTF-8')
         }
 
+        // Craftmine makes Inventory.player private. Expose the original field
+        // through NeoForge's access transformer (there is no player() getter).
+        File accessTransformer = new File(destination, 'resources/META-INF/accesstransformer.cfg')
+        accessTransformer.append('\npublic net.minecraft.world.entity.player.Inventory player\n', 'UTF-8')
+
         patchSource('java/top/theillusivec4/curios/server/command/CuriosCommand.java', [
             'serverPlayer.drop(stack1, true, false);': 'serverPlayer.drop(stack1, true);',
             'serverPlayer.drop(stack2, true, false);': 'serverPlayer.drop(stack2, true);'
@@ -83,7 +88,6 @@ tasks.register('prepareCuriosSource') {
             'RenderType.entityGlint()': 'RenderType.entityGlint(net.minecraft.client.renderer.item.ItemStackRenderState.FoilType.STANDARD)'
         ])
         patchSource('java/top/theillusivec4/curios/common/inventory/container/CuriosMenu.java', [
-            'this.player = playerInventory.player;': 'this.player = playerInventory.player();',
             'this.addCraftingGridSlots(98, 18);': 'this.addCraftingGridSlots(this.player, 98, 18);',
             'serverlevel.getServer()\n          .getRecipeManager()': 'serverlevel.recipeAccess()',
             '  @Override\n  public int getGridWidth()': '  public int getGridWidth()',
