@@ -5,6 +5,8 @@ on:
     branches:
       - craftmine-port
     paths:
+      - "craftmine-port/source/**"
+      - "craftmine-port/gradle/**"
       - ".github/workflows/craftmine-port.yml"
   workflow_dispatch:
 
