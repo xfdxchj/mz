@@ -16,7 +16,16 @@
     "CommunityMineCraftingMenuMixin",
     "CommunityServerPlayerTickMixin",
     "CommunityServerLevelRespawnMixin",
-    "CommunityPetAngerMixin"
+    "CommunityPetAngerMixin",
+    "CommunityServerLevelMineCleanupMixin",
+    "CommunityResultSlotMixin",
+    "CommunityServerGamePacketListenerRespawnMixin",
+    "CommunityShieldItemMixin",
+    "CommunityWorldEffectsMixin",
+    "CommunityWorldEffectBuilderMixin",
+    "CommunityServerPlayerSoulLinkMixin",
+    "CommunityWardenMixin",
+    "CommunityPlayerUnlocksMixin"
   ],
   "client": [
     "ModelBlockRendererMixin",
