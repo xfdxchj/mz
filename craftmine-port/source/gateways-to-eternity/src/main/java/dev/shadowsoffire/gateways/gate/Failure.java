@@ -208,7 +208,7 @@ public interface Failure extends CodecProvider<Failure> {
         @Override
         public void onFailure(ServerLevel level, GatewayEntity gate, Player summoner, FailureReason reason) {
             String realCmd = this.command.replace("<summoner>", summoner.getGameProfile().getName());
-            level.theGame().commands().performPrefixedCommand(level.theGame().createCommandSourceStack(), realCmd);
+            level.theGame().getCommands().performPrefixedCommand(level.theGame().createCommandSourceStack(), realCmd);
         }
 
         @Override
