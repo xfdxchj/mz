@@ -42,6 +42,10 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -246,7 +250,9 @@ public class ApothicEnchanting {
 
     private static ItemStack createEnchantedBook(EnchantmentInstance instance) {
         ItemStack stack = new ItemStack(Items.ENCHANTED_BOOK);
-        EnchantmentHelper.updateEnchantments(stack, mutable -> mutable.set(instance.enchantment(), instance.level()));
+        ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+        mutable.set(instance.enchantment(), instance.level());
+        stack.set(DataComponents.STORED_ENCHANTMENTS, mutable.toImmutable());
         return stack;
     }
 }
