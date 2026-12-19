@@ -40,7 +40,7 @@ public record EnchantmentTableStats(float eterna, float quanta, float arcana, in
             ByteBufCodecs.FLOAT, EnchantmentTableStats::quanta,
             ByteBufCodecs.FLOAT, EnchantmentTableStats::arcana,
             ByteBufCodecs.INT, EnchantmentTableStats::clues,
-            ByteBufCodecs.collection(HashSet::new, ByteBufCodecs.holderRegistry(Registries.ENCHANTMENT)), EnchantmentTableStats::blacklist,
+            ByteBufCodecs.collection(HashSet::new, ByteBufCodecs.holderRegistry(Registries.ENCHANTMENT)).map(Set::copyOf, HashSet::new), EnchantmentTableStats::blacklist,
             ByteBufCodecs.BOOL, EnchantmentTableStats::treasure,
             ByteBufCodecs.BOOL, EnchantmentTableStats::stable,
             EnchantmentTableStats::new);
