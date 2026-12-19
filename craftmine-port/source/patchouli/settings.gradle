@@ -16,10 +16,5 @@ pluginManagement {
     }
 }
 
-plugins {
-    // Required for NeoGradle
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
-}
-
 rootProject.name = 'Patchouli'
 include("Xplat", "Fabric", "NeoForge")

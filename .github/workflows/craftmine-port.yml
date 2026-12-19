@@ -38,7 +38,7 @@ jobs:
         working-directory: craftmine-port/source/craftminecore
         run: |
           for attempt in 1 2 3; do
-            if gradle --no-daemon --stacktrace --console=plain clean compileJava jar; then
+            if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain clean compileJava jar; then
               exit 0
             fi
             if [ "$attempt" = 3 ]; then exit 1; fi

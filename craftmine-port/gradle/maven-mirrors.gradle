@@ -10,6 +10,8 @@ gradle.beforeSettings { settings ->
         centralMirrors.each { mirrorUrl ->
             maven { url = uri(mirrorUrl) }
         }
+        maven { url = uri("https://maven.neoforged.net/releases") }
+        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin/") }
         gradlePluginPortal()
         mavenCentral()
     }
