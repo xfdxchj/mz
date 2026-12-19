@@ -14,7 +14,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.BossEvent;
@@ -41,13 +40,6 @@ public class GatewaysClient {
 
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent e) {
-        e.enqueueWork(() -> {
-            ItemProperties.register(GatewayObjects.GATE_PEARL.value(), Gateways.loc("size"), (stack, level, entity, seed) -> {
-                DynamicHolder<Gateway> gate = GatePearlItem.getGate(stack);
-                if (gate.isBound()) return gate.get().size().ordinal();
-                return 2;
-            });
-        });
         NeoForge.EVENT_BUS.addListener(GatewaysClient::bossRenderPre);
         NeoForge.EVENT_BUS.addListener(GatewaysClient::renderPre);
     }
