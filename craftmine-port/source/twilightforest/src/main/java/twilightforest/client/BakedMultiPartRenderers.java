@@ -21,7 +21,7 @@ import java.util.Map;
 
 @SuppressWarnings("deprecation")
 public class BakedMultiPartRenderers {
-	private static final Map<ResourceLocation, LazyLoadedValue<EntityRenderer<?>>> renderers = new HashMap<>();
+	private static final Map<ResourceLocation, LazyLoadedValue<EntityRenderer<?, ?>>> renderers = new HashMap<>();
 
 	public static void bakeMultiPartRenderers(EntityRendererProvider.Context context) {
 		renderers.put(TFPart.RENDERER, new LazyLoadedValue<>(() -> new NoopRenderer<>(context)));
