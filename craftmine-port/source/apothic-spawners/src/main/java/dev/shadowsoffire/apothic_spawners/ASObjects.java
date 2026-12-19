@@ -3,11 +3,9 @@ package dev.shadowsoffire.apothic_spawners;
 import java.util.function.Supplier;
 
 import dev.shadowsoffire.apothic_spawners.advancements.ModifierTrigger;
-import dev.shadowsoffire.apothic_spawners.advancements.SpawnEggItemPredicate;
 import dev.shadowsoffire.apothic_spawners.modifiers.SpawnerModifier;
 import dev.shadowsoffire.apothic_spawners.stats.SpawnerStats;
 import dev.shadowsoffire.placebo.registry.DeferredHelper;
-import net.minecraft.advancements.critereon.ItemSubPredicate;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -38,9 +36,6 @@ public class ASObjects {
      */
     public static final ResourceKey<LootTable> UNSTABLE_SPAWNER_LOOT = ResourceKey.create(Registries.LOOT_TABLE, ApothicSpawners.loc("gameplay/unstable_spawner"));
 
-    static {
-        HELPER.custom("spawn_egg", Registries.ITEM_SUB_PREDICATE_TYPE, new ItemSubPredicate.Type<>(SpawnEggItemPredicate.CODEC));
-    }
 
     public static void bootstrap(IEventBus bus) {
         bus.register(HELPER);
