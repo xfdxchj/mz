@@ -182,7 +182,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                     double x = pos.getX() + 0.5 + (rand.nextDouble() - rand.nextDouble()) * 1.5;
                     double y = pos.getY() + (rand.nextDouble() - 0.5);
                     double z = pos.getZ() + 0.5 + (rand.nextDouble() - rand.nextDouble()) * 1.5;
-                    Entity entity = EntityType.loadEntityRecursive(entityTag, level, fresh -> {
+                    Entity entity = EntityType.loadEntityRecursive(entityTag, level, EntitySpawnReason.SPAWNER, fresh -> {
                         fresh.snapTo(x, y, z, rand.nextFloat() * 360.0F, 0.0F);
                         return fresh;
                     });
@@ -360,7 +360,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
                                 else if (!this.checkSpawnRules(spawnData, entityType, level, blockpos)) continue;
                             }
 
-                            Entity entity = EntityType.loadEntityRecursive(tag, level, freshEntity -> {
+                            Entity entity = EntityType.loadEntityRecursive(tag, level, EntitySpawnReason.SPAWNER, freshEntity -> {
                                 freshEntity.snapTo(x, y, z, freshEntity.getYRot(), freshEntity.getXRot());
                                 return freshEntity;
                             });
