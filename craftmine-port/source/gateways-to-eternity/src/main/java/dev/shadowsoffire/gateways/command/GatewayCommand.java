@@ -45,7 +45,7 @@ public class GatewayCommand {
                 return -1;
             }
             GatewayEntity entity = gate.get().createEntity(c.getSource().getLevel(), summoner);
-            entity.moveTo(pos);
+            entity.setPos(pos);
             c.getSource().getLevel().addFreshEntity(entity);
             entity.onGateCreated();
         }
