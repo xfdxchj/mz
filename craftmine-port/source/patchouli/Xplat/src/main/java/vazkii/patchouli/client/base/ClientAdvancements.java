@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.toasts.Toast;
-import net.minecraft.client.gui.components.toasts.ToastComponent;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -80,17 +79,15 @@ public class ClientAdvancements {
 
 		@NotNull
 		@Override
-		public Visibility render(GuiGraphics graphics, ToastComponent toastGui, long delta) {
-			graphics.blitSprite(BACKGROUND_SPRITE, 0, 0, width(), height());
+		public void render(GuiGraphics graphics, Font font, long delta) {
+			graphics.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, BACKGROUND_SPRITE, 0, 0, width(), height());
 
-			Font font = toastGui.getMinecraft().font;
 			graphics.drawString(font, Component.translatable(book.name), 30, 7, 0xfff000f0, false);
 			graphics.drawString(font, Component.translatable("patchouli.gui.lexicon.toast.info"), 30, 17, 0xffffffff, false);
 
 			graphics.renderItem(book.getBookItem(), 8, 8);
 			graphics.renderItemDecorations(font, book.getBookItem(), 8, 8);
 
-			return delta >= 5000L ? Toast.Visibility.HIDE : Toast.Visibility.SHOW;
 		}
 
 	}
