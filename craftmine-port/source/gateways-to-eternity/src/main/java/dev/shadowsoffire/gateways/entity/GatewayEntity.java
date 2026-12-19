@@ -410,8 +410,8 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        if (tag.contains("wave")) this.entityData.set(WAVE, tag.getInt("wave"));
-        if (tag.contains("gate")) this.gate = GatewayRegistry.INSTANCE.holder(ResourceLocation.tryParse(tag.getString("gate")));
+        if (tag.contains("wave")) this.entityData.set(WAVE, tag.getInt("wave").orElse(0));
+        if (tag.contains("gate")) this.gate = GatewayRegistry.INSTANCE.holder(ResourceLocation.tryParse(tag.getString("gate").orElse("")));
 
         if (!this.gate.isBound()) {
             Gateways.LOGGER.error("Invalid gateway at {} will be removed.", this.position());
@@ -422,18 +422,18 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
         if (tag.contains("wave_entities")) {
             this.currentWaveEntities.clear();
             this.unresolvedWaveEntities.clear();
-            long[] entities = tag.getLongArray("wave_entities");
-            for (int i = 0; i < entities.length; i += 2) {
+            long[] entities = tag.getLongArray("wave_entities").orElseGet(() -> new long[0]);
+            for (int i = 0; i + 1 < entities.length; i += 2) {
                 this.unresolvedWaveEntities.add(new UUID(entities[i], entities[i + 1]));
             }
         }
 
-        if (tag.contains("active")) this.entityData.set(WAVE_ACTIVE, tag.getBoolean("active"));
-        if (tag.contains("ticks_active")) this.entityData.set(TICKS_ACTIVE, tag.getInt("ticks_active"));
+        if (tag.contains("active")) this.entityData.set(WAVE_ACTIVE, tag.getBoolean("active").orElse(false));
+        if (tag.contains("ticks_active")) this.entityData.set(TICKS_ACTIVE, tag.getInt("ticks_active").orElse(0));
         if (tag.contains("summoner")) this.summonerId = tag.getUUID("summoner");
         if (tag.contains("queued_stacks")) {
             this.undroppedItems.clear();
-            ListTag stacks = tag.getList("queued_stacks", Tag.TAG_COMPOUND);
+            ListTag stacks = tag.getList("queued_stacks").orElseGet(ListTag::new);
             for (Tag inbt : stacks) {
                 ItemStack stack = ItemStack.parse(this.registryAccess(), (CompoundTag) inbt).orElse(ItemStack.EMPTY);
                 if (!stack.isEmpty()) {
@@ -441,8 +441,8 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
                 }
             }
         }
-        if (tag.contains("lives")) this.setRemainingLives(tag.getInt("lives"));
-        if (tag.contains("nearby_player_timer")) this.nearbyPlayerTimer = tag.getInt("nearby_player_timer");
+        if (tag.contains("lives")) this.setRemainingLives(tag.getInt("lives").orElse(0));
+        if (tag.contains("nearby_player_timer")) this.nearbyPlayerTimer = tag.getInt("nearby_player_timer").orElse(0);
 
         this.bossEvent = this.createBossEvent();
         this.refreshDimensions();
