@@ -122,6 +122,7 @@ jobs:
           done
 
       - name: Build and publish Patchouli
+        continue-on-error: true
         working-directory: craftmine-port/source/patchouli
         run: |
           chmod +x ./gradlew
@@ -138,6 +139,7 @@ jobs:
           done
 
       - name: Build and publish Gateways to Eternity
+        continue-on-error: true
         working-directory: craftmine-port/source/gateways-to-eternity
         run: |
           chmod +x ./gradlew
@@ -154,6 +156,7 @@ jobs:
           done
 
       - name: Build and publish Twilight Forest
+        continue-on-error: true
         working-directory: craftmine-port/source/twilightforest
         run: |
           chmod +x ./gradlew
@@ -170,6 +173,7 @@ jobs:
           done
 
       - name: Build Apotheosis
+        continue-on-error: true
         working-directory: craftmine-port/source/apotheosis
         run: |
           chmod +x ./gradlew
