@@ -37,7 +37,7 @@ jobs:
       - name: Compile craftminecore
         working-directory: craftmine-port/source/craftminecore
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --no-daemon --stacktrace --console=plain clean compileJava jar; then
               exit 0
             fi
@@ -64,7 +64,7 @@ jobs:
       - name: Compile craftminefixes
         working-directory: craftmine-port/source/craftminefixes
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --no-daemon --stacktrace --console=plain clean compileJava jar; then
               exit 0
             fi
@@ -91,7 +91,7 @@ jobs:
       - name: Build and publish Placebo
         working-directory: craftmine-port/source/placebo
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal > gradle-build.log 2>&1; then
               cat gradle-build.log
               break
@@ -106,7 +106,7 @@ jobs:
       - name: Build and publish Curios
         working-directory: craftmine-port/source/curios
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain compileJava jar apiJar publishToMavenLocal > gradle-build.log 2>&1; then
               cat gradle-build.log
               break
@@ -121,7 +121,7 @@ jobs:
       - name: Build and publish Apothic Attributes
         working-directory: craftmine-port/source/apothic-attributes
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal > gradle-build.log 2>&1; then
               cat gradle-build.log
               break
@@ -136,7 +136,7 @@ jobs:
       - name: Build and publish Apothic Spawners
         working-directory: craftmine-port/source/apothic-spawners
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal > gradle-build.log 2>&1; then
               cat gradle-build.log
               break
@@ -151,7 +151,7 @@ jobs:
       - name: Build and publish Apothic Enchanting
         working-directory: craftmine-port/source/apothic-enchanting
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal > gradle-build.log 2>&1; then
               cat gradle-build.log
               break
@@ -168,7 +168,7 @@ jobs:
         continue-on-error: true
         working-directory: craftmine-port/source/patchouli
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain :NeoForge:compileJava :NeoForge:jar :NeoForge:publishToMavenLocal :Xplat:publishToMavenLocal > gradle-build.log 2>&1; then
               cat gradle-build.log
               break
@@ -185,7 +185,7 @@ jobs:
         continue-on-error: true
         working-directory: craftmine-port/source/gateways-to-eternity
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain compileJava jar publishToMavenLocal > gradle-build.log 2>&1; then
               cat gradle-build.log
               break
@@ -202,7 +202,7 @@ jobs:
         continue-on-error: true
         working-directory: craftmine-port/source/twilightforest
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain compileJava jar shadowJar publishLocalMavenPublicationToMavenLocal > gradle-build.log 2>&1; then
               cat gradle-build.log
               break
@@ -219,7 +219,7 @@ jobs:
         continue-on-error: true
         working-directory: craftmine-port/source/apotheosis
         run: |
-                    for attempt in 1 2 3; do
+          for attempt in 1 2 3; do
             if gradle --init-script "$GITHUB_WORKSPACE/craftmine-port/gradle/maven-mirrors.gradle" --no-daemon --stacktrace --console=plain compileJava jar > gradle-build.log 2>&1; then
               cat gradle-build.log
               break
