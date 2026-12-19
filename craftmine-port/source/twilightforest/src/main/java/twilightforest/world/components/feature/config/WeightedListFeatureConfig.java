@@ -17,7 +17,7 @@ public class WeightedListFeatureConfig implements FeatureConfiguration {
 
 	private final WeightedList<Weighted<Holder<PlacedFeature>>> randomFeatures;
 
-	public WeightedListFeatureConfig(SimpleWeightedRandomList<Holder<PlacedFeature>> randomFeatures) {
+	public WeightedListFeatureConfig(WeightedList<Weighted<Holder<PlacedFeature>>> randomFeatures) {
 		this.randomFeatures = randomFeatures;
 	}
 
