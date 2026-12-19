@@ -65,7 +65,7 @@ public class Bighorn extends Sheep {
 
 	@Nullable
 	@Override
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor accessor, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata) {
+	public SpawnGroupData finalizeSpawn(ServerLevelAccessor accessor, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData livingdata) {
 		livingdata = super.finalizeSpawn(accessor, difficulty, reason, livingdata);
 		this.setColor(getRandomFleeceColor(accessor.getRandom()));
 		return livingdata;
