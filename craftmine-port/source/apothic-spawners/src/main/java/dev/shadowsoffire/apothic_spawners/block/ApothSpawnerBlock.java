@@ -146,9 +146,12 @@ public class ApothSpawnerBlock extends SpawnerBlock {
      * In the unstable state, the spawner will cause a larger explosion, spawn many of the contained entity, and spawn a loot table.
      */
     @Override
-    public void wasExploded(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos, Explosion explosion) {
+    protected void onExplosionHit(BlockState state, net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos, Explosion explosion, java.util.function.BiConsumer<ItemStack, net.minecraft.core.BlockPos> drops) {
         if (level.getBlockEntity(pos) instanceof ApothSpawnerTile tile && !tile.isUnstable()) {
             tile.beginInstability();
+        }
+        else {
+            super.onExplosionHit(state, level, pos, explosion, drops);
         }
     }
 
