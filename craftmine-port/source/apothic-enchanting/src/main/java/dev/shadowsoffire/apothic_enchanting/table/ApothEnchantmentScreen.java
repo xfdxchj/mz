@@ -217,7 +217,7 @@ public class ApothEnchantmentScreen extends EnchantmentScreen implements DrawsOn
         float f4 = Mth.clamp(Mth.frac(flip + 0.25F) * 1.6F - 0.3F, 0.0F, 1.0F);
         float f5 = Mth.clamp(Mth.frac(flip + 0.75F) * 1.6F - 0.3F, 0.0F, 1.0F);
         this.bookModel.setupAnim(0.0F, f4, f5, open);
-        VertexConsumer vc = gfx.bufferSource().getBuffer(this.bookModel.renderType(((ApothEnchantmentMenu) this.menu).getBookGuiTexture()));
+        VertexConsumer vc = this.minecraft.renderBuffers().bufferSource().getBuffer(this.bookModel.renderType(((ApothEnchantmentMenu) this.menu).getBookGuiTexture()));
         this.bookModel.renderToBuffer(gfx.pose(), vc, 15728880, OverlayTexture.NO_OVERLAY);
         gfx.flush();
         gfx.pose().popPose();
