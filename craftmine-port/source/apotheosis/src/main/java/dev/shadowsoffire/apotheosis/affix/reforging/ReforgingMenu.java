@@ -79,7 +79,7 @@ public class ReforgingMenu extends BlockEntityMenu<ReforgingTableTile> {
     }
 
     protected void updateSeed() {
-        int seed = this.player.getPersistentData().getInt(REFORGE_SEED);
+        int seed = this.player.getPersistentData().getInt(REFORGE_SEED).orElse(0);
         if (seed == 0) {
             seed = this.player.getRandom().nextInt();
             this.player.getPersistentData().putInt(REFORGE_SEED, seed);
