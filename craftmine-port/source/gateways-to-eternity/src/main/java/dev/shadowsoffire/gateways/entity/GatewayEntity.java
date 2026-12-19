@@ -599,7 +599,7 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
      */
     public void handleConversion(Entity entity, LivingEntity outcome) {
         entity.getPersistentData().remove("gateways.owner");
-        outcome.getPersistentData().putUUID("gateways.owner", this.getUUID());
+        outcome.getPersistentData().putString("gateways.owner", this.getUUID().toString());
 
         if (this.unresolvedWaveEntities.contains(entity.getUUID())) {
             this.unresolvedWaveEntities.remove(entity.getUUID());
@@ -663,7 +663,12 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
     @Nullable
     public static GatewayEntity getOwner(Entity entity) {
         if (entity.getPersistentData().contains("gateways.owner")) {
-            UUID id = entity.getPersistentData().getUUID("gateways.owner");
+            UUID id;
+            try {
+                id = UUID.fromString(entity.getPersistentData().getStringOr("gateways.owner", ""));
+            } catch (IllegalArgumentException invalid) {
+                return null;
+            }
             if (entity.level() instanceof ServerLevel sl && sl.getEntity(id) instanceof GatewayEntity gate && gate.isValid()) {
                 return gate;
             }
