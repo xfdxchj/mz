@@ -23,7 +23,7 @@ public abstract class CommunityServerPlayerTickMixin {
     private void craftminefixes$processCompletedMine(CallbackInfo ci) {
         ServerLevel level = this.serverLevel();
         if (level.isMineCompleted() && !this.isRevisiting()) {
-            level.handleCompletedMine();
+            ((CommunityServerLevelInvoker) (Object) level).craftminefixes$invokeHandleCompletedMine();
         }
     }
 }
