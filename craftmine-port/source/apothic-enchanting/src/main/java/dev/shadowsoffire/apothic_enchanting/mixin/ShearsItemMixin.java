@@ -21,7 +21,6 @@ public class ShearsItemMixin extends Item {
         return super.supportsEnchantment(stack, ench) || ench.is(Enchantments.UNBREAKING) || ench.is(Enchantments.EFFICIENCY) || ench.is(Enchantments.FORTUNE);
     }
 
-    @Override
     public int getEnchantmentValue() {
         return 15;
     }
