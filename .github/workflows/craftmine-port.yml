@@ -5,18 +5,6 @@ on:
     branches:
       - craftmine-port
     paths:
-      - "craftmine-port/source/placebo/**"
-      - "craftmine-port/source/curios/**"
-      - "craftmine-port/source/apothic-attributes/**"
-      - "craftmine-port/source/apothic-enchanting/**"
-      - "craftmine-port/source/apothic-spawners/**"
-      - "craftmine-port/source/patchouli/**"
-      - "craftmine-port/source/gateways-to-eternity/**"
-      - "craftmine-port/source/twilightforest/**"
-      - "craftmine-port/source/apotheosis/**"
-      - "craftmine-port/source/craftminecore/**"
-      - "craftmine-port/source/craftminefixes/**"
-      - "craftmine-port/gradle/**"
       - ".github/workflows/craftmine-port.yml"
   workflow_dispatch:
 
