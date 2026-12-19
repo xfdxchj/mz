@@ -255,7 +255,7 @@ public abstract class GuiBook extends Screen {
 	}
 
 	public static void drawFromTexture(GuiGraphics graphics, Book book, int x, int y, int u, int v, int w, int h) {
-		graphics.blit(book.bookTexture, x, y, u, v, w, h, 512, 256);
+		graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, book.bookTexture, x, y, u, v, w, h, 512, 256);
 	}
 
 	@Override
@@ -558,7 +558,7 @@ public abstract class GuiBook extends Screen {
 	public static void drawPageFiller(GuiGraphics graphics, Book book, int x, int y) {
 		RenderSystem.enableBlend();
 		graphics.setColor(1F, 1F, 1F, 1F);
-		graphics.blit(book.fillerTexture, x + PAGE_WIDTH / 2 - 64, y + PAGE_HEIGHT / 2 - 74, 0, 0, 128, 128, 128, 128);
+		graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, book.fillerTexture, x + PAGE_WIDTH / 2 - 64, y + PAGE_HEIGHT / 2 - 74, 0, 0, 128, 128, 128, 128);
 	}
 
 	public static void playBookFlipSound(Book book) {
