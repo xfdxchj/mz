@@ -14,6 +14,7 @@ on:
       - "craftmine-port/source/gateways-to-eternity/**"
       - "craftmine-port/source/twilightforest/**"
       - "craftmine-port/source/apotheosis/**"
+      - "craftmine-port/gradle/**"
       - ".github/workflows/craftmine-port.yml"
   workflow_dispatch:
 
