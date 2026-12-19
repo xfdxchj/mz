@@ -30,8 +30,8 @@ public abstract class PageSimpleProcessingRecipe<T extends Recipe<?>> extends Pa
 		graphics.blit(book.craftingTexture, recipeX, recipeY, 11, 71, 96, 24, 128, 256);
 		parent.drawCenteredStringNoShadow(graphics, getTitle(second).getVisualOrderText(), GuiBook.PAGE_WIDTH / 2, recipeY - 10, book.headerColor);
 
-		parent.renderIngredient(graphics, recipeX + 4, recipeY + 4, mouseX, mouseY, recipe.getIngredients().get(0));
-		parent.renderItemStack(graphics, recipeX + 40, recipeY + 4, mouseX, mouseY, recipe.getToastSymbol());
+		parent.renderIngredient(graphics, recipeX + 4, recipeY + 4, mouseX, mouseY, recipe.placementInfo().ingredients().get(0));
+		parent.renderItemStack(graphics, recipeX + 40, recipeY + 4, mouseX, mouseY, RecipeDisplayUtil.station(recipe, level));
 		parent.renderItemStack(graphics, recipeX + 76, recipeY + 4, mouseX, mouseY, RecipeDisplayUtil.output(recipe, level));
 	}
 
