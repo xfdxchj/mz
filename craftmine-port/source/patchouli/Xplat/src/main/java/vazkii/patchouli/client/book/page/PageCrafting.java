@@ -1,5 +1,7 @@
 package vazkii.patchouli.client.book.page;
 
+import vazkii.patchouli.client.book.page.RecipeDisplayUtil;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.Minecraft;
@@ -44,7 +46,7 @@ public class PageCrafting extends PageDoubleRecipeRegistry<Recipe<?>> {
 
 		parent.drawCenteredStringNoShadow(graphics, getTitle(second).getVisualOrderText(), GuiBook.PAGE_WIDTH / 2, recipeY - 10, book.headerColor);
 
-		parent.renderItemStack(graphics, recipeX + 79, recipeY + 22, mouseX, mouseY, recipe.getResultItem(level.registryAccess()));
+		parent.renderItemStack(graphics, recipeX + 79, recipeY + 22, mouseX, mouseY, RecipeDisplayUtil.output(recipe));
 
 		NonNullList<Ingredient> ingredients = recipe.getIngredients();
 		int wrap = 3;
@@ -70,7 +72,7 @@ public class PageCrafting extends PageDoubleRecipeRegistry<Recipe<?>> {
 			return ItemStack.EMPTY;
 		}
 
-		return recipe.getResultItem(level.registryAccess());
+		return RecipeDisplayUtil.output(recipe);
 	}
 
 }
