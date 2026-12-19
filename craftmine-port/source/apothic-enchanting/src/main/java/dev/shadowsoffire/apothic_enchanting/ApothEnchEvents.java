@@ -50,7 +50,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.util.ObfuscationReflectionHelper;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
@@ -298,14 +298,14 @@ public class ApothEnchEvents {
     }
 
     @SubscribeEvent
-    public void reload(AddReloadListenerEvent e) {
-        e.addListener(RunnableReloader.of(() -> {
+    public void reload(AddServerReloadListenersEvent e) {
+        e.addListener(ApothicEnchanting.loc("enchantment_info"), RunnableReloader.of(() -> {
             Configuration enchInfoConfig = new Configuration(ApothicAttributes.getConfigFile("enchantments"));
             enchInfoConfig.setTitle("Apotheosis Enchantment Information");
             enchInfoConfig.setComment("This file contains configurable data for each enchantment.\nThe names of each category correspond to the registry names of every loaded enchantment.");
             ApothicEnchanting.ENCHANTMENT_INFO.clear();
 
-            e.getServerResources().getRegistryLookup().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(ench -> {
+            e.getRegistryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(ench -> {
                 EnchantmentInfo info = EnchantmentInfo.load(ench, enchInfoConfig);
                 ApothicEnchanting.ENCHANTMENT_INFO.put(ench, info);
                 for (int i = 1; i <= info.getMaxLevel(); i++) {
