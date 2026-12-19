@@ -212,7 +212,7 @@ public interface WaveModifier extends CodecProvider<WaveModifier> {
         }
 
         public static LootTableModifier createEmpty() {
-            return create(BuiltInLootTables.EMPTY);
+            return create(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("empty")));
         }
     }
 }
