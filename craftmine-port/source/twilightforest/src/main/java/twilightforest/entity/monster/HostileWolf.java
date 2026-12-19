@@ -22,6 +22,9 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.animal.wolf.WolfVariant;
+import net.minecraft.world.entity.animal.wolf.WolfVariants;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -35,7 +38,7 @@ import twilightforest.util.landmarks.LegacyLandmarkPlacements;
 
 import java.util.Optional;
 
-public class HostileWolf extends Monster implements VariantHolder<Holder<WolfVariant>> {
+public class HostileWolf extends Monster  {
 
 	private static final EntityDataAccessor<Holder<WolfVariant>> VARIANT = SynchedEntityData.defineId(HostileWolf.class, EntityDataSerializers.WOLF_VARIANT);
 
@@ -73,12 +76,10 @@ public class HostileWolf extends Monster implements VariantHolder<Holder<WolfVar
 		return this.isAggressive() ? wolfvariant.angryTexture() : wolfvariant.wildTexture();
 	}
 
-	@Override
 	public Holder<WolfVariant> getVariant() {
 		return this.getEntityData().get(VARIANT);
 	}
 
-	@Override
 	public void setVariant(Holder<WolfVariant> variant) {
 		this.getEntityData().set(VARIANT, variant);
 	}
