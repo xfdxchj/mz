@@ -2,7 +2,6 @@ package dev.shadowsoffire.gateways.client;
 
 import java.util.List;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import dev.shadowsoffire.apothic_attributes.api.AttributeHelper;
@@ -133,7 +132,6 @@ public class NormalGateClient {
         PoseStack pose = gfx.pose();
         int color = gate.getGateway().color().getValue();
         int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
-        RenderSystem.setShaderColor(r / 255F, g / 255F, b / 255F, 1.0F);
 
         int wave = gate.getWave() + 1;
         int maxWave = gate.getGateway().getNumWaves();
@@ -165,7 +163,6 @@ public class NormalGateClient {
             if (i > 0) gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, y2, i, 5);
         }
 
-        RenderSystem.setShaderColor(1, 1, 1, 1);
         Font font = Minecraft.getInstance().font;
 
         Component component = Component.literal(gate.getCustomName().getString()).withStyle(ChatFormatting.GOLD);
