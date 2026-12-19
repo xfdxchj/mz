@@ -89,7 +89,7 @@ public class EnchantingInfoScreen extends Screen {
         PoseStack pose = gfx.pose();
         pose.pushPose();
         pose.translate(this.leftPos, this.topPos, 0);
-        gfx.blit(TEXTURES, 0, 0, 0, 0, this.imageWidth, this.imageHeight);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, 0, 0, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight, 256, 256);
         for (int i = 0; i < 3; i++) {
             Holder<Enchantment> clue = parent.enchIdMap.byId(this.clues[i]);
             int u = 199, v = 225;
@@ -100,12 +100,12 @@ public class EnchantingInfoScreen extends Screen {
             else if (this.selectedSlot == i || this.isHovering(8, 18 + 18 * i, 18, 16, pMouseX, pMouseY)) {
                 u += 38;
             }
-            gfx.blit(TEXTURES, 8, 18 + 19 * i, 224, u, 18, 19);
-            gfx.blit(TEXTURES, 9, 22 + 18 * i + i, 16 * i, v, 16, 16);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, 8, 18 + 19 * i, 224, u, 18, 19, 18, 19, 256, 256);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, 9, 22 + 18 * i + i, 16 * i, v, 16, 16, 16, 16, 256, 256);
         }
 
         int scrollbarPos = (int) (128F * this.scrollOffs);
-        gfx.blit(TEXTURES, 220, 18 + scrollbarPos, 244, 173 + (this.isScrollBarActive() ? 0 : 15), 12, 15);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, 220, 18 + scrollbarPos, 244, 173 + (this.isScrollBarActive() ? 0 : 15), 12, 15, 12, 15, 256, 256);
 
         EnchantmentDataWrapper hover = this.getHovered(pMouseX, pMouseY);
         for (int i = 0; i < 11; i++) {
@@ -114,7 +114,7 @@ public class EnchantingInfoScreen extends Screen {
             EnchantmentDataWrapper data = this.enchantments.get(this.startIndex + i);
             if (data.isBlacklisted) v += 26;
             else if (hover == this.enchantments.get(this.startIndex + i)) v += 13;
-            gfx.blit(TEXTURES, 89, 18 + 13 * i, 96, v, 128, 13);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, 89, 18 + 13 * i, 96, v, 128, 13, 128, 13, 256, 256);
         }
 
         for (int i = 0; i < 11; i++) {
