@@ -70,7 +70,7 @@ public class ApothEnchEvents {
 
     private static final MethodHandle dropFromLootTable;
     static {
-        Method m = ObfuscationReflectionHelper.findMethod(LivingEntity.class, "dropFromLootTable", DamageSource.class, boolean.class);
+        Method m = ObfuscationReflectionHelper.findMethod(LivingEntity.class, "dropFromLootTable", ServerLevel.class, DamageSource.class, boolean.class);
         try {
             m.setAccessible(true);
             dropFromLootTable = MethodHandles.lookup().unreflect(m);
@@ -130,7 +130,7 @@ public class ApothEnchEvents {
 
                 if (dropChance.floatValue() > 0 && p.level().random.nextFloat() <= dropChance.floatValue()) {
                     e.getEntity().captureDrops(new ArrayList<>());
-                    dropFromLootTable.invoke(e.getEntity(), e.getSource(), true);
+                    dropFromLootTable.invoke(e.getEntity(), (ServerLevel) p.level(), e.getSource(), true);
                     e.getDrops().addAll(e.getEntity().captureDrops(null));
                 }
             }
