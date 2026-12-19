@@ -1,26 +1,34 @@
 # Community Craftmine patch port — NeoForge
 
 Source project: https://github.com/zly2006/25w14craftmine-Bug-Fixes
-Source snapshot: master, reviewed from the community patch mirror in this repository.
 Target: `source/craftminefixes` (NeoForge 25w14craftmine).
 
-## Ported into the NeoForge module
+## Ported fixes
 
-- `CommunityMineCraftingMenuMixin`: cancels THROW clicks in MineCraftingMenu to prevent the reported freeze/invalid menu state.
-- `CommunityServerPlayerTickMixin`: processes completed mines during player ticks when the player is not revisiting.
-- `CommunityServerLevelRespawnMixin`: removes the `one_hp` max-health modifier when respawning into the hub.
-- `CommunityPetAngerMixin`: prevents PetWolf/PetBee from treating all players as hostile under Universal Anger.
+The following fixes have been adapted into the NeoForge module and registered in `craftminefixes.mixins.json`:
 
-These are adapted mixins, not a binary/Fabric mod copy. The adapted files carry attribution and the source project's LGPL-3.0-or-later licensing notice.
+1. `CommunityMineCraftingMenuMixin` — blocks THROW clicks in MineCraftingMenu.
+2. `CommunityServerPlayerTickMixin` — processes completed mines during player ticks when the player is not revisiting.
+3. `CommunityServerLevelRespawnMixin` — removes the temporary `one_hp` max-health modifier on hub respawn.
+4. `CommunityPetAngerMixin` — prevents PetWolf/PetBee from treating all players as hostile under Universal Anger.
+5. `CommunityItemStackIterator` + `CommunityServerLevelMineCleanupMixin` — traverses nested bundle/container item stacks during mine cleanup, and uses `isMineCompleted` for the second respawn cleanup condition.
+6. `CommunityResultSlotMixin` — refreshes the Artisan Crafting result after taking a result.
+7. `CommunityServerGamePacketListenerRespawnMixin` — clamps mine respawn Y coordinates to the world bounds.
+8. `CommunityShieldItemMixin` — restores the normal Item.use result path for shield use.
+9. `CommunityWorldEffectsMixin` — corrects the Rabbit spawn effect and Wither Skeleton spawn-egg icon.
+10. `CommunityWorldEffectBuilderMixin` — fixes the builder's tick callback wiring and multiplayerOnly behavior.
+11. `CommunityServerPlayerSoulLinkMixin` — prevents recursive magic-damage re-entry in Soul Link.
+12. `CommunityWardenMixin` — redirects the mob-head timer write to the rocket timer.
+13. `CommunityPlayerUnlocksMixin` — restores the Dragon Fire unlock condition.
 
-## Not ported yet
+Adapted source retains attribution to the community project. The original project is LGPL-3.0-or-later; the full license text is included at `source/craftminefixes/src/main/resources/LICENSE-LGPL-3.0-or-later.txt`.
 
-The remaining source patch set is not safe to copy verbatim:
-- Dimension generation/tag generation uses Fabric-side data-generation setup and MixinExtras local capture; it needs a NeoForge-native data/resource generation port and validation of the generated mine-dimension tags.
-- Some mixins target intermediary-looking method names (for example `method_69247` and `method_69980`), so their target methods must be resolved against this exact NeoForge/Mojang-mapped game build before porting.
-- Several patches depend on MixinExtras wrappers or direct access to fields that may differ in the NeoForge runtime.
-- The community patch does not contain a demonstrated fix for underwater oxygen consumption.
+## Deferred pending NeoForge-specific implementation
 
-## Validation status
+- `MixinDimensionGenerator` and `BiomeTagsProvider`: the original patch injects into dimension generation with MixinExtras local capture and writes generated tag JSON using Fabric-era assumptions. This needs a deliberate NeoForge resource/data-generation implementation and validation of all generated mine-biome tags and structure placement. It has not been represented as ported.
+- Fabric metadata/access-widener and Fabric loader setup are not copied into the NeoForge runtime.
+- The community patch does not contain a demonstrated underwater oxygen-consumption fix.
 
-Source changes are committed, but this is not yet a verified runtime fix. A full Gradle compile and in-game tests are still required. Test separately: menu THROW, completed-mine reconnect/return, One HP hub respawn, and pet behavior during Universal Anger.
+## Validation
+
+The first CI attempt did not reach Java compilation: this module's `gradle.properties` contained a developer-local proxy at `127.0.0.1:7890`, which is unavailable on GitHub-hosted runners. Those machine-local proxy settings have now been removed from this module. A new CI attempt is triggered by the latest commits. Compilation and in-game behavior must still be checked before merging.
