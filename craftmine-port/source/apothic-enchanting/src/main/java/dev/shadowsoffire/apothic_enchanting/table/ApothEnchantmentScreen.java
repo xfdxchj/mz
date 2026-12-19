@@ -175,10 +175,6 @@ public class ApothEnchantmentScreen extends EnchantmentScreen implements DrawsOn
                 gfx.drawString(this.font, s, k1 + 86 - this.font.width(s), yCenter + 16 + 19 * slot + 7, color);
             }
         }
-
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.setShaderTexture(0, TEXTURES);
         if (this.eterna > 0) {
             gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, xCenter + 59, yCenter + 75, 0, 197, getBarLength(this.eterna), 5, getBarLength(this.eterna), 5, 256, 256);
         }
