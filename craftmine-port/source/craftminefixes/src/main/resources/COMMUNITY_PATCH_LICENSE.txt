@@ -1,0 +1,13 @@
+GNU LESSER GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+This file is the license notice for source code adapted from:
+https://github.com/zly2006/25w14craftmine-Bug-Fixes
+
+The adapted Community*Mixin source files in this directory are distributed
+under the GNU Lesser General Public License, version 3 or (at your option)
+any later version. The complete license text is available at:
+https://www.gnu.org/licenses/lgpl-3.0.txt
+
+Copyright and attribution remain with the original authors for their
+contributions. The ported code has been adapted for the NeoForge module.
