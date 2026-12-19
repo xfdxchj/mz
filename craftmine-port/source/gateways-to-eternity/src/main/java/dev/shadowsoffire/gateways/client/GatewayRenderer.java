@@ -41,7 +41,6 @@ public class GatewayRenderer extends EntityRenderer<GatewayEntity, GatewayRender
         state.gateway = entity;
     }
 
-    @Override
     public ResourceLocation getTextureLocation(GatewayRenderState state) {
         return TEXTURE;
     }
@@ -93,7 +92,7 @@ public class GatewayRenderer extends EntityRenderer<GatewayEntity, GatewayRender
         }
 
         matrix.scale(scale, scale, 1);
-        VertexConsumer builder = buf.getBuffer(RenderType.entityCutout(Minecraft.getInstance().getTextureManager().getTexture(TEXTURE).getTexture()));
+        VertexConsumer builder = buf.getBuffer(RenderType.entityCutout(TEXTURE));
         int color = gate.getGateway().color().getValue();
         int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
         float frameHeight = 1 / 9F;
