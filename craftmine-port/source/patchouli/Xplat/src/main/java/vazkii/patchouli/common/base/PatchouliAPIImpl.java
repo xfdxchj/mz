@@ -249,7 +249,7 @@ public class PatchouliAPIImpl implements IPatchouliAPI {
 			@NotNull
 			@Override
 			public BlockState getDisplayedState(long ticks) {
-				var blocks = BuiltInRegistries.BLOCK.getTagOrEmpty(tag);
+				var blocks = java.util.stream.StreamSupport.stream(BuiltInRegistries.BLOCK.getTagOrEmpty(tag).spliterator(), false).toList();
 				if (blocks.size() == 0) return Blocks.BEDROCK.defaultBlockState();
 				int idx = (int) ((ticks / 20) % blocks.size());
 				return blocks.get(idx).value().defaultBlockState();
