@@ -12,7 +12,12 @@
     "TheGameDebugMixin",
     "ServerGamePacketListenerImplMixin",
     "ServerHibernateConfigPacketListenerImplMixin",
-    "ServerLessCommonPacketListenerImplAccessor"
+    "ServerLessCommonPacketListenerImplAccessor",
+    "CommunityMineCraftingMenuMixin",
+    "CommunityPetsMixin",
+    "CommunityOneHpRespawnMixin",
+    "CommunityCompletedMineMixin",
+    "CommunityShieldItemMixin"
   ],
   "client": [
     "ModelBlockRendererMixin",
