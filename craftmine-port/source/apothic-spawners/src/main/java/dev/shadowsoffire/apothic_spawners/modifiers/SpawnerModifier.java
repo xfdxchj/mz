@@ -33,7 +33,7 @@ public class SpawnerModifier implements Recipe<RecipeInput> {
 
     public static final MapCodec<SpawnerModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
         .group(
-            Ingredient.CODEC_NONEMPTY.fieldOf("mainhand").forGetter(SpawnerModifier::getMainhandInput),
+            Ingredient.CODEC.fieldOf("mainhand").forGetter(SpawnerModifier::getMainhandInput),
             Ingredient.CODEC.optionalFieldOf("offhand", Ingredient.EMPTY).forGetter(SpawnerModifier::getOffhandInput),
             Codec.BOOL.optionalFieldOf("consumes_offhand", false).forGetter(SpawnerModifier::consumesOffhand),
             StatModifier.CODEC.listOf().fieldOf("stat_changes").forGetter(SpawnerModifier::getStatModifiers))
@@ -110,15 +110,13 @@ public class SpawnerModifier implements Recipe<RecipeInput> {
     }
 
     @Override
-    @Deprecated
-    public boolean canCraftInDimensions(int pWidth, int pHeight) {
-        return false;
+    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
+        return net.minecraft.world.item.crafting.PlacementInfo.create(this.mainHand);
     }
 
     @Override
-    @Deprecated
-    public ItemStack getResultItem(HolderLookup.Provider regs) {
-        return ItemStack.EMPTY;
+    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
+        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
     }
 
     @Override
