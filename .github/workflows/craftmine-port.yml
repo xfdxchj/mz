@@ -204,7 +204,8 @@ jobs:
         run: |
           failed=0
           for module in PATCHOULI GATEWAYS TWILIGHT APOTHEOSIS; do
-            outcome="${!module}_OUTCOME"
+            variable="${module}_OUTCOME"
+            outcome="${!variable}"
             printf '%s: %s\\n' "$module" "$outcome"
             if [ "$outcome" != "success" ]; then
               failed=1
