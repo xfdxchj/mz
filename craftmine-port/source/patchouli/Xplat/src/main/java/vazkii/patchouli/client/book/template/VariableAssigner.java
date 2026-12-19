@@ -170,7 +170,10 @@ public class VariableAssigner {
 	}
 
 	private static IVariable stacks(IVariable arg, HolderLookup.Provider registries) {
-		return IVariable.from(arg.as(Ingredient.class).getItems(), registries);
+		var level = net.minecraft.client.Minecraft.getInstance().level;
+		if (level == null) return IVariable.from(new ItemStack[0], registries);
+		var stacks = arg.as(Ingredient.class).display().resolveForStacks(net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level));
+		return IVariable.from(stacks.toArray(ItemStack[]::new), registries);
 	}
 
 	private static String ename(String arg) {
