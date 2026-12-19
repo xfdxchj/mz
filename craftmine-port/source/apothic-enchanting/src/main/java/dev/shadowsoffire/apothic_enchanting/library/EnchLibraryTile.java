@@ -127,24 +127,24 @@ public abstract class EnchLibraryTile extends BlockEntity {
     }
 
     public void loadEnchData(CompoundTag tag, RegistryLookup<Enchantment> lookup) {
-        CompoundTag points = tag.getCompound("points");
-        for (String s : points.getAllKeys()) {
+        CompoundTag points = tag.getCompound("points").orElseGet(CompoundTag::new);
+        for (String s : points.keySet()) {
             Optional<Holder.Reference<Enchantment>> ench = lookup.get(ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.tryParse(s)));
             if (ench.isEmpty()) {
                 continue;
             }
 
-            this.points.put(ench.get(), points.getInt(s));
+            this.points.put(ench.get(), points.getInt(s).orElse(0));
         }
 
-        CompoundTag levels = tag.getCompound("levels");
-        for (String s : levels.getAllKeys()) {
+        CompoundTag levels = tag.getCompound("levels").orElseGet(CompoundTag::new);
+        for (String s : levels.keySet()) {
             Optional<Holder.Reference<Enchantment>> ench = lookup.get(ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.tryParse(s)));
             if (ench.isEmpty()) {
                 continue;
             }
 
-            this.maxLevels.put(ench.get(), levels.getInt(s));
+            this.maxLevels.put(ench.get(), levels.getInt(s).orElse(0));
         }
     }
 
