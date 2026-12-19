@@ -8,7 +8,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.Weighted;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,11 +44,10 @@ public record RuinedFoundationConfig(RuinedFoundationDimensions dimensions, Ruin
 		).apply(inst, RuinedFoundationDimensions::new));
 
 		public static RuinedFoundationDimensions makeDefault() {
-			WeightedListInt basementHeights = new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder()
+			WeightedListInt basementHeights = new WeightedListInt(WeightedList.of(
 				// 50% basement chance!
-				.add(ConstantInt.of(3), 1)
-				.add(ConstantInt.of(0), 1)
-				.build()
+				new Weighted<>(ConstantInt.of(3), 1),
+				new Weighted<>(ConstantInt.of(0), 1))
 			);
 
 			return new RuinedFoundationDimensions(UniformInt.of(5, 9), UniformInt.of(1, 5), basementHeights, UniformFloat.of(-2, 1));
