@@ -4,7 +4,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import twilightforest.TwilightForestMod;
@@ -130,7 +130,7 @@ public class TFEntities {
 
 	private static <E extends Entity> DeferredHolder<EntityType<?>, EntityType<E>> buildNoEgg(ResourceLocation id, EntityType.Builder<E> builder, boolean fireproof) {
 		if (fireproof) builder.fireImmune();
-		return ENTITIES.register(id.getPath(), () -> builder.build(id.toString()));
+		return ENTITIES.register(id.getPath(), () -> builder.build(net.minecraft.resources.ResourceKey.create(Registries.ENTITY_TYPE, id)));
 	}
 
 	@SuppressWarnings("unchecked")
@@ -138,7 +138,7 @@ public class TFEntities {
 		if (fireproof) builder.fireImmune();
 		DeferredHolder<EntityType<?>, EntityType<E>> ret = ENTITIES.register(id.getPath(), () -> builder.build(id.toString()));
 		if (primary != 0 && secondary != 0) {
-			SPAWN_EGGS.register(id.getPath() + "_spawn_egg", () -> new DeferredSpawnEggItem(() -> (EntityType<? extends Mob>) ret.get(), primary, secondary, new Item.Properties()));
+			SPAWN_EGGS.register(id.getPath() + "_spawn_egg", () -> new SpawnEggItem((EntityType<? extends Mob>) ret.get(), primary, secondary, new Item.Properties()));
 		}
 		return ret;
 	}
