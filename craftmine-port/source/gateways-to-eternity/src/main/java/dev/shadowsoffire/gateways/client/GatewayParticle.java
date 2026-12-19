@@ -1,43 +1,19 @@
 package dev.shadowsoffire.gateways.client;
 
-import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
-import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.util.Mth;
 
 @SuppressWarnings("deprecation")
 public class GatewayParticle extends TextureSheetParticle {
 
-    static final ParticleRenderType RENDER_TYPE = new ParticleRenderType(){
-        @Override
-        public BufferBuilder begin(Tesselator tess, TextureManager manager) {
-            RenderSystem.depthMask(false);
-            RenderSystem.disableDepthTest();
-            RenderSystem.enableBlend();
-            RenderSystem.disableCull();
-            RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE, SourceFactor.ONE, DestFactor.ZERO);
-            RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
-            Minecraft.getInstance().gameRenderer.lightTexture().turnOnLightLayer();
-            return tess.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
-        }
-
-        @Override
-        public String toString() {
-            return "GatewayParticleType";
-        }
-    };
+    static final ParticleRenderType RENDER_TYPE = new ParticleRenderType("GatewayParticleType", RenderType.translucentParticle(TextureAtlas.LOCATION_PARTICLES));
 
     public GatewayParticle(GatewayParticleData data, ClientLevel level, double x, double y, double z, double velX, double velY, double velZ) {
         super(level, x, y, z, velX, velY, velZ);
