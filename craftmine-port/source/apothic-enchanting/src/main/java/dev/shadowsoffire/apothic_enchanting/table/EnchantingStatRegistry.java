@@ -161,7 +161,7 @@ public class EnchantingStatRegistry extends DynamicRegistry<BlockStats> {
                 this.blocks.addAll(blocks);
             }
             if (tag.isPresent()) {
-                this.blocks.addAll(EnchantingStatRegistry.INSTANCE.getContext().getTag(tag.get()).stream().map(Holder::value).toList());
+                this.blocks.addAll(BuiltInRegistries.BLOCK.get(tag.get()).stream().flatMap(set -> set.stream()).map(Holder::value).toList());
             }
             if (block.isPresent()) {
                 this.blocks.add(block.get());
