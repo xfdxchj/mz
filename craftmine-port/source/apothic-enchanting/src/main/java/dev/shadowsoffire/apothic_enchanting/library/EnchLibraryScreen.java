@@ -135,9 +135,9 @@ public class EnchLibraryScreen extends AbstractContainerScreen<EnchLibraryContai
     protected void renderBg(GuiGraphics gfx, float partial, int mouseX, int mouseY) {
         int left = this.leftPos;
         int top = this.topPos;
-        gfx.blit(TEXTURES, left, top, 0, 0, this.imageWidth, this.imageHeight, 307, 256);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, left, top, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight, 307, 256);
         int scrollbarPos = (int) (90F * this.scrollOffs);
-        gfx.blit(TEXTURES, left + 13, top + 29 + scrollbarPos, 303, 40 + (this.isScrollBarActive() ? 0 : 12), 4, 12, 307, 256);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, left + 13, top + 29 + scrollbarPos, 303, 40 + (this.isScrollBarActive() ? 0 : 12), 4, 12, 4, 12, 307, 256);
         int idx = this.startIndex;
         while (idx < this.startIndex + MAX_ENTRIES && idx < this.data.size()) {
             this.renderEntry(gfx, this.data.get(idx), this.leftPos + 20, this.topPos + 30 + ENTRY_HEIGHT * (idx - this.startIndex), mouseX, mouseY);
@@ -147,9 +147,9 @@ public class EnchLibraryScreen extends AbstractContainerScreen<EnchLibraryContai
 
     private void renderEntry(GuiGraphics gfx, LibrarySlot data, int x, int y, int mouseX, int mouseY) {
         LibrarySlot hover = this.getHoveredSlot(mouseX, mouseY);
-        gfx.blit(TEXTURES, x, y, 194, data == hover ? ENTRY_HEIGHT : 0, ENTRY_WIDTH, ENTRY_HEIGHT, 307, 256);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, x, y, 194, data == hover ? ENTRY_HEIGHT : 0, ENTRY_WIDTH, ENTRY_HEIGHT, ENTRY_WIDTH, ENTRY_HEIGHT, 307, 256);
         int progress = (int) Math.round(85 * Math.sqrt(data.points) / (float) Math.sqrt(this.menu.getPointCap()));
-        gfx.blit(TEXTURES, x + 3, y + 14, 197, 42, progress, 3, 307, 256);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURES, x + 3, y + 14, 197, 42, progress, 3, progress, 3, 307, 256);
         PoseStack stack = gfx.pose();
         stack.pushPose();
         Component txt = data.ench().value().description().plainCopy();
