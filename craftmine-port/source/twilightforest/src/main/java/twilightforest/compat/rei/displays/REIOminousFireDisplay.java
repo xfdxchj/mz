@@ -10,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+
 import org.jetbrains.annotations.Nullable;
 import twilightforest.compat.RecipeViewerConstants;
 import twilightforest.compat.rei.TFREIClientPlugin;
@@ -39,7 +39,7 @@ public class REIOminousFireDisplay extends BasicDisplay {
 
 		getEntity(recipe.input(), Minecraft.getInstance().level).ifPresent(entity -> {
 			inputs.add(EntryIngredients.of(TFREIClientPlugin.ENTITY_DEFINITION, List.of(entity)));
-			SpawnEggItem inputEgg = DeferredSpawnEggItem.byId(entity.getType());
+			SpawnEggItem inputEgg = SpawnEggItem.byId(entity.getType());
 			if (inputEgg != null) {
 				inputs.add(EntryIngredients.of(inputEgg));
 			}

@@ -29,7 +29,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+
 import org.jetbrains.annotations.Nullable;
 import twilightforest.TwilightForestMod;
 import twilightforest.client.UncraftingScreen;
@@ -188,7 +188,7 @@ public class TFREIClientPlugin implements REIClientPlugin {
 			if (entity instanceof ItemEntity itemEntity) {
 				stack = itemEntity.getItem();
 			} else if (entity != null) {
-				Item spawnEggItem = DeferredSpawnEggItem.byId(entity.getType());
+				Item spawnEggItem = SpawnEggItem.byId(entity.getType());
 
 				if (spawnEggItem != null) stack = spawnEggItem.getDefaultInstance();
 			}
