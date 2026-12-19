@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  * BookContentLoader similar to {@link BookContentResourceDirectLoader}, but it
  * pre-caches the JSONs at during resource load to avoid I/O during book reloads.
  */
-public class BookContentResourceListenerLoader extends SimpleJsonResourceReloadListener
+public class BookContentResourceListenerLoader extends SimpleJsonResourceReloadListener<JsonElement>
 		implements BookContentLoader {
 	public static final BookContentResourceListenerLoader INSTANCE = new BookContentResourceListenerLoader();
 	private static final Pattern ID_READER = Pattern.compile(
@@ -38,7 +38,7 @@ public class BookContentResourceListenerLoader extends SimpleJsonResourceReloadL
 	private BookContentResourceListenerLoader() {
 		super(com.mojang.serialization.Codec.PASSTHROUGH.xmap(
 				d -> d.convert(com.mojang.serialization.JsonOps.INSTANCE).getValue(),
-				j -> new com.mojang.serialization.Dynamic<>(com.mojang.serialization.JsonOps.INSTANCE, j)), "patchouli_books");
+				j -> new com.mojang.serialization.Dynamic<>(com.mojang.serialization.JsonOps.INSTANCE, j)), net.minecraft.resources.FileToIdConverter.json("patchouli_books"));
 	}
 
 	@Override
