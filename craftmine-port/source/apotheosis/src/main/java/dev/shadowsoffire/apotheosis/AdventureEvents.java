@@ -130,7 +130,7 @@ public class AdventureEvents {
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void fireProjectile(EntityJoinLevelEvent e) {
-        if (e.getEntity() instanceof Projectile proj && !proj.getPersistentData().getBoolean("apoth.generated")) {
+        if (e.getEntity() instanceof Projectile proj && !proj.getPersistentData().getBoolean("apoth.generated").orElse(false)) {
             if (proj.getOwner() instanceof LivingEntity user) {
                 ItemStack weapon = user.getUseItem();
                 if (weapon.isEmpty()) {
@@ -322,7 +322,7 @@ public class AdventureEvents {
      */
     @SubscribeEvent
     public void despawn(MobDespawnEvent e) {
-        if (e.getEntity() instanceof AbstractGolem g && g.tickCount > 12000 && g.getPersistentData().getBoolean("apoth.boss")) {
+        if (e.getEntity() instanceof AbstractGolem g && g.tickCount > 12000 && g.getPersistentData().getBoolean("apoth.boss").orElse(false)) {
             Entity player = g.level().getNearestPlayer(g, -1.0D);
             if (player != null) {
                 double dist = player.distanceToSqr(g);
@@ -340,7 +340,7 @@ public class AdventureEvents {
      */
     @SubscribeEvent
     public void clone(PlayerEvent.Clone e) {
-        int oldSeed = e.getOriginal().getPersistentData().getInt(ReforgingMenu.REFORGE_SEED);
+        int oldSeed = e.getOriginal().getPersistentData().getInt(ReforgingMenu.REFORGE_SEED).orElse(0);
         e.getEntity().getPersistentData().putInt(ReforgingMenu.REFORGE_SEED, oldSeed);
     }
 
@@ -426,7 +426,7 @@ public class AdventureEvents {
 
     @SubscribeEvent(receiveCanceled = true)
     public void removeCloudsOnDeath(LivingDeathEvent e) {
-        if (e.getEntity().getPersistentData().getBoolean(Elite.MINIBOSS_KEY)) {
+        if (e.getEntity().getPersistentData().getBoolean(Elite.MINIBOSS_KEY).orElse(false)) {
             for (Entity passenger : e.getEntity().getPassengers()) {
                 if (passenger instanceof AreaEffectCloud cloud) {
                     cloud.discard();
