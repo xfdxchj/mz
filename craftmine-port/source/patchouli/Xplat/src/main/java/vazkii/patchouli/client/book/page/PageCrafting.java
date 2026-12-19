@@ -6,10 +6,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
@@ -48,17 +46,23 @@ public class PageCrafting extends PageDoubleRecipeRegistry<Recipe<?>> {
 
 		parent.renderItemStack(graphics, recipeX + 79, recipeY + 22, mouseX, mouseY, RecipeDisplayUtil.output(recipe, level));
 
-		NonNullList<Ingredient> ingredients = recipe.getIngredients();
-		int wrap = 3;
-		if (shaped) {
-			wrap = ((ShapedRecipe) recipe).getWidth();
+		var display = recipe.display().stream().findFirst().orElse(null);
+		if (display instanceof net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay shapedDisplay) {
+			var slots = shapedDisplay.ingredients();
+			int wrap = shapedDisplay.width();
+			for (int i = 0; i < slots.size(); i++) {
+				ItemStack stack = slots.get(i).resolveForFirstStack(net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level));
+				parent.renderItemStack(graphics, recipeX + (i % wrap) * 19 + 3, recipeY + (i / wrap) * 19 + 3, mouseX, mouseY, stack);
+			}
+		} else if (display instanceof net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay shapelessDisplay) {
+			var slots = shapelessDisplay.ingredients();
+			for (int i = 0; i < slots.size(); i++) {
+				ItemStack stack = slots.get(i).resolveForFirstStack(net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level));
+				parent.renderItemStack(graphics, recipeX + (i % 3) * 19 + 3, recipeY + (i / 3) * 19 + 3, mouseX, mouseY, stack);
+			}
 		}
 
-		for (int i = 0; i < ingredients.size(); i++) {
-			parent.renderIngredient(graphics, recipeX + (i % wrap) * 19 + 3, recipeY + (i / wrap) * 19 + 3, mouseX, mouseY, ingredients.get(i));
-		}
-
-		parent.renderItemStack(graphics, recipeX + 79, recipeY + 41, mouseX, mouseY, recipe.getToastSymbol());
+		parent.renderItemStack(graphics, recipeX + 79, recipeY + 41, mouseX, mouseY, RecipeDisplayUtil.station(recipe, level));
 	}
 
 	@Override
