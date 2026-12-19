@@ -20,7 +20,6 @@ public class ApothSpawnerItem extends BlockItem {
         super(block, props);
     }
 
-    @Override
     public String getCreatorModId(ItemStack itemStack) {
         return ApothicSpawners.MODID;
     }
