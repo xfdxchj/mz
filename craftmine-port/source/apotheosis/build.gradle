@@ -440,3 +440,5 @@ task publishAll() {
     dependsOn 'publish'
     dependsOn 'publishMods'
 }
+// Jade is optional; no matching Craftmine API is available in this port.
+sourceSets.main.java.exclude '**/compat/AdventureHwylaPlugin.java'
