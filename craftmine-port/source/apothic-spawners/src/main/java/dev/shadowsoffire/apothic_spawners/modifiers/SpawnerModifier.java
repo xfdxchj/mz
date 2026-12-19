@@ -131,7 +131,8 @@ public class SpawnerModifier implements Recipe<RecipeInput> {
 
     @Nullable
     public static SpawnerModifier findMatch(ApothSpawnerTile tile, ItemStack mainhand, ItemStack offhand) {
-        return ((net.minecraft.world.item.crafting.RecipeManager) tile.getLevel().recipeAccess()).getRecipes()
+        if (!(tile.getLevel() instanceof net.minecraft.server.level.ServerLevel server)) return null;
+        return server.theGame().getRecipeManager().getRecipes()
             .stream()
             .map(RecipeHolder::value)
             .filter(SpawnerModifier.class::isInstance)
