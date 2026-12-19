@@ -21,6 +21,7 @@ The following fixes have been adapted into the NeoForge module and registered in
 12. `CommunityWardenMixin` — redirects the mob-head timer write to the rocket timer.
 13. `CommunityPlayerUnlocksMixin` — restores the Dragon Fire unlock condition.
 14. `CommunityDimensionGeneratorMixin` + `BiomeTagsProvider` — writes the missing biome tags for generated mine dimensions, which are required by structure placement.
+15. `CommunityMineCraftingMenuSoulLinkMixin` — hides Soul Link in true single-player sessions while retaining it for LAN sessions.
 
 Adapted source retains attribution to the community project. The original project is LGPL-3.0-or-later; the full license text is included at `source/craftminefixes/src/main/resources/LICENSE-LGPL-3.0-or-later.txt`.
 
