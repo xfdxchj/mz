@@ -57,7 +57,7 @@ public class EnchLibraryContainer extends BlockEntityMenu<EnchLibraryTile> imple
                     EnchLibraryContainer.this.tile.depositBook(this.getItem());
                 }
                 if (!this.getItem().isEmpty() && EnchLibraryContainer.this.level.isClientSide)
-                    inv.player.level().playSound(inv.player, EnchLibraryContainer.this.pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.NEUTRAL, 0.5F, 0.7F);
+                    inv.getPlayer().level().playSound(inv.getPlayer(), EnchLibraryContainer.this.pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.NEUTRAL, 0.5F, 0.7F);
                 EnchLibraryContainer.this.ioInv.setItem(0, ItemStack.EMPTY);
             }
         });
