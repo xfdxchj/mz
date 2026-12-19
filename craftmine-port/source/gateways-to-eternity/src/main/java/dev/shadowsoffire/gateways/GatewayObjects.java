@@ -39,14 +39,14 @@ public class GatewayObjects {
         .setTrackingRange(5)
         .setUpdateInterval(20)
         .sized(2F, 3F)
-        .build("gateway"));
+        .build(net.minecraft.resources.ResourceKey.create(Registries.ENTITY_TYPE, Gateways.loc("normal_gateway"))));
 
     public static final Supplier<EntityType<EndlessGatewayEntity>> ENDLESS_GATEWAY = R.entity("endless_gateway", () -> EntityType.Builder
         .<EndlessGatewayEntity>of(EndlessGatewayEntity::new, MobCategory.MISC)
         .setTrackingRange(5)
         .setUpdateInterval(20)
         .sized(2F, 3F)
-        .build("gateway"));
+        .build(net.minecraft.resources.ResourceKey.create(Registries.ENTITY_TYPE, Gateways.loc("endless_gateway"))));
 
     public static final Holder<Item> GATE_PEARL = R.item("gate_pearl", () -> new GatePearlItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
