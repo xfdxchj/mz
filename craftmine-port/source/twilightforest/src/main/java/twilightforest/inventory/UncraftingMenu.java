@@ -38,7 +38,7 @@ import twilightforest.util.TFItemStackUtils;
 
 import java.util.*;
 
-public class UncraftingMenu extends RecipeBookMenu<RecipeInput, Recipe<RecipeInput>> {
+public class UncraftingMenu extends RecipeBookMenu {
 
 	private static final String TAG_MARKER = "TwilightForestMarker";
 
