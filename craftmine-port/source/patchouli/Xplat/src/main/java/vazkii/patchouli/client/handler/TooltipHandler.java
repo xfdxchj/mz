@@ -1,11 +1,5 @@
 package vazkii.patchouli.client.handler;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.ChatFormatting;
@@ -16,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-import org.lwjgl.opengl.GL11;
 
 import vazkii.patchouli.client.base.ClientTicker;
 import vazkii.patchouli.client.book.BookEntry;
@@ -58,7 +51,6 @@ public class TooltipHandler {
 
 			if (lexSlot > -1) {
 				int x = tooltipX - 34;
-				RenderSystem.disableDepthTest();
 
 				graphics.fill(x - 4, tooltipY - 4, x + 20, tooltipY + 26, 0x44000000);
 				graphics.fill(x - 6, tooltipY - 6, x + 22, tooltipY + 28, 0x44000000);
@@ -66,29 +58,12 @@ public class TooltipHandler {
 				if (PatchouliConfig.get().useShiftForQuickLookup() ? Screen.hasShiftDown() : Screen.hasControlDown()) {
 					lexiconLookupTime += ClientTicker.delta;
 
-					int cx = x + 8;
-					int cy = tooltipY + 8;
-					float r = 12;
-					float requiredTime = PatchouliConfig.get().quickLookupTime();
-					float angles = lexiconLookupTime / requiredTime * 360F;
 
-					RenderSystem.enableBlend();
-					RenderSystem.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 
-					BufferBuilder buf = Tesselator.getInstance().begin(Mode.TRIANGLE_FAN, DefaultVertexFormat.POSITION_COLOR);
 
-					float a = 0.5F + 0.2F * ((float) Math.cos(ClientTicker.total / 10) * 0.5F + 0.5F);
-					buf.addVertex(cx, cy, 0).setColor(0F, 0.5F, 0F, a);
 
-					for (float i = angles; i > 0; i--) {
-						double rad = (i - 90) / 180F * Math.PI;
-						buf.addVertex((float) (cx + Math.cos(rad) * r), (float) (cy + Math.sin(rad) * r), 0).setColor(0F, 1F, 0F, 1F);
-					}
 
-					buf.addVertex(cx, cy, 0).setColor(0F, 1F, 0F, 0F);
-					BufferUploader.drawWithShader(buf.buildOrThrow());
 
-					RenderSystem.disableBlend();
 
 					if (lexiconLookupTime >= requiredTime) {
 						mc.player.getInventory().selected = lexSlot;
@@ -116,7 +91,6 @@ public class TooltipHandler {
 				graphics.drawString(mc.font, key, (x + 10) * 2 - 16, (tooltipY + 8) * 2 + 20, 0xFFFFFFFF, true);
 				graphics.pose().popPose();
 
-				RenderSystem.enableDepthTest();
 			} else {
 				lexiconLookupTime = 0F;
 			}
