@@ -26,7 +26,7 @@ public abstract class PageDoubleRecipeRegistry<T extends Recipe<?>> extends Page
 	private T getRecipe(Level level, ResourceLocation id) {
 		var server = net.minecraft.client.Minecraft.getInstance().getSingleplayerServer();
 		if (server == null) return null;
-		var serverLevel = server.getAllLevels().stream().filter(candidate -> candidate.dimension() == Level.OVERWORLD).findFirst().orElseThrow();
+		var serverLevel = server.getLevel(Level.OVERWORLD);
 		var manager = (RecipeManager) serverLevel.recipeAccess();
 		var recipeHolder = manager.byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, id)).filter(recipe -> recipe.value().getType() == recipeType).orElse(null);
 		return recipeHolder != null ? (T) recipeHolder.value() : null;

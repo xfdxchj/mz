@@ -11,5 +11,5 @@ public class TFItemSubPredicates {
 
 	public static final DeferredRegister<DataComponentPredicate.Type<?>> TYPES = DeferredRegister.create(Registries.DATA_COMPONENT_PREDICATE_TYPE, TwilightForestMod.ID);
 
-	public static final DeferredHolder<ItemSubPredicate.Type<?>, DataComponentPredicate.Type<ItemColorPredicate>> COLOR = TYPES.register("color", () -> new DataComponentPredicate.Type<>(ItemColorPredicate.CODEC));
+	public static final DeferredHolder<DataComponentPredicate.Type<?>, DataComponentPredicate.Type<ItemColorPredicate>> COLOR = TYPES.register("color", () -> new DataComponentPredicate.Type<>(ItemColorPredicate.CODEC));
 }
