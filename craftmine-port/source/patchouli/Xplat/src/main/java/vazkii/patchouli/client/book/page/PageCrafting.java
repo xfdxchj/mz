@@ -46,7 +46,7 @@ public class PageCrafting extends PageDoubleRecipeRegistry<Recipe<?>> {
 
 		parent.drawCenteredStringNoShadow(graphics, getTitle(second).getVisualOrderText(), GuiBook.PAGE_WIDTH / 2, recipeY - 10, book.headerColor);
 
-		parent.renderItemStack(graphics, recipeX + 79, recipeY + 22, mouseX, mouseY, RecipeDisplayUtil.output(recipe));
+		parent.renderItemStack(graphics, recipeX + 79, recipeY + 22, mouseX, mouseY, RecipeDisplayUtil.output(recipe, level));
 
 		NonNullList<Ingredient> ingredients = recipe.getIngredients();
 		int wrap = 3;
@@ -72,7 +72,7 @@ public class PageCrafting extends PageDoubleRecipeRegistry<Recipe<?>> {
 			return ItemStack.EMPTY;
 		}
 
-		return RecipeDisplayUtil.output(recipe);
+		return RecipeDisplayUtil.output(recipe, level);
 	}
 
 }
