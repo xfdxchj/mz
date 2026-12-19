@@ -161,7 +161,7 @@ public abstract class AbstractMultiblock implements IMultiblock, BlockAndTintGet
 
 	@Override
 	public int getBlockTint(BlockPos pos, ColorResolver color) {
-		var plains = world.registryAccess().registryOrThrow(Registries.BIOME)
+		var plains = world.registryAccess().lookupOrThrow(Registries.BIOME)
 				.getOrThrow(Biomes.PLAINS);
 		return color.getColor(plains, pos.getX(), pos.getZ());
 	}
