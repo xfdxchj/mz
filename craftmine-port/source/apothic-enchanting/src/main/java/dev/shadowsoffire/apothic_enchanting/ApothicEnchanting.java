@@ -14,12 +14,6 @@ import com.mojang.datafixers.util.Pair;
 import dev.shadowsoffire.apothic_attributes.ApothicAttributes;
 import dev.shadowsoffire.apothic_enchanting.PowerFunction.DefaultMinPowerFunction;
 import dev.shadowsoffire.apothic_enchanting.asm.EnchHooks;
-import dev.shadowsoffire.apothic_enchanting.data.ApothEnchantmentProvider;
-import dev.shadowsoffire.apothic_enchanting.data.EnchItemTagsProvider;
-import dev.shadowsoffire.apothic_enchanting.data.EnchRecipeProvider;
-import dev.shadowsoffire.apothic_enchanting.data.EnchTagsProvider;
-import dev.shadowsoffire.apothic_enchanting.data.LootProvider;
-import dev.shadowsoffire.apothic_enchanting.data.SongProvider;
 import dev.shadowsoffire.apothic_enchanting.library.EnchLibraryTile;
 import dev.shadowsoffire.apothic_enchanting.objects.TomeItem;
 import dev.shadowsoffire.apothic_enchanting.payloads.CluePayload;
@@ -164,19 +158,6 @@ public class ApothicEnchanting {
         e.modify(BlockEntityType.ENCHANTING_TABLE,
             Ench.Blocks.APOTHIC_ENCHANTING_TABLE.value(),
             Ench.Blocks.RAVEN_ENCHANTING_TABLE.value());
-    }
-
-    @SubscribeEvent
-    public void data(GatherDataEvent event) {
-        DataProvider.INDENT_WIDTH.set(4);
-        DataGenBuilder.create(MODID, "minecraft")
-            .registry(Registries.ENCHANTMENT, ApothEnchantmentProvider::bootstrap)
-            .registry(Registries.JUKEBOX_SONG, SongProvider::bootstrap)
-            .provider(LootProvider::create)
-            .provider(EnchTagsProvider::new)
-            .provider(EnchItemTagsProvider::new)
-            .provider(EnchRecipeProvider::new)
-            .build(event);
     }
 
     public void reload(ResourceReloadEvent e) {
