@@ -84,7 +84,7 @@ public class WorldTierTutorialScreen extends Screen {
         int imgTop = (this.height - WorldTierSelectScreen.IMAGE_HEIGHT) / 2;
 
         RenderSystem.enableBlend();
-        gfx.blit(stage.overlay, imgLeft, imgTop, 0, 0, WorldTierSelectScreen.IMAGE_WIDTH, WorldTierSelectScreen.IMAGE_HEIGHT, WorldTierSelectScreen.IMAGE_WIDTH, WorldTierSelectScreen.IMAGE_HEIGHT);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, stage.overlay, imgLeft, imgTop, 0, 0, WorldTierSelectScreen.IMAGE_WIDTH, WorldTierSelectScreen.IMAGE_HEIGHT, WorldTierSelectScreen.IMAGE_WIDTH, WorldTierSelectScreen.IMAGE_HEIGHT, WorldTierSelectScreen.IMAGE_WIDTH, WorldTierSelectScreen.IMAGE_HEIGHT);
     }
 
     @Override

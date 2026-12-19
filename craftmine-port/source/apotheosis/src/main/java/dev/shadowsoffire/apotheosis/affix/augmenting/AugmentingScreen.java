@@ -109,7 +109,7 @@ public class AugmentingScreen extends AdventureContainerScreen<AugmentingMenu> {
         int top = this.getGuiTop();
         int xCenter = (this.width - this.imageWidth) / 2;
         int yCenter = (this.height - this.imageHeight) / 2;
-        gfx.blit(TEXTURE, xCenter, yCenter, 0, 0, this.imageWidth, this.imageHeight, 256, 307);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, xCenter, yCenter, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight, 256, 307);
 
         int selected = this.getSelectedAffix();
 
@@ -317,7 +317,7 @@ public class AugmentingScreen extends AdventureContainerScreen<AugmentingMenu> {
             gfx.pose().translate(0, 0, 100);
 
             if (this.entries.isEmpty()) {
-                gfx.blit(TEXTURE, this.getX(), this.getY(), 0, 267, this.width, this.baseHeight, 256, 307);
+                gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, this.getX(), this.getY(), 0, 267, this.width, this.baseHeight, this.width, this.baseHeight, 256, 307);
             }
 
             super.renderWidget(gfx, mouseX, mouseY, partialTick);
@@ -332,7 +332,7 @@ public class AugmentingScreen extends AdventureContainerScreen<AugmentingMenu> {
                 AugmentingScreen.this.drawOnLeft(gfx, list, AugmentingScreen.this.getGuiTop() + 33, 150);
             }
 
-            gfx.blit(TEXTURE, this.getX() + this.width - 15, this.getY(), 123 + (this.isOpen ? 15 : 0), 239, 15, 14, 256, 307);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, this.getX() + this.width - 15, this.getY(), 123 + (this.isOpen ? 15 : 0), 239, 15, 14, 15, 14, 256, 307);
             gfx.pose().popPose();
         }
 
@@ -341,7 +341,7 @@ public class AugmentingScreen extends AdventureContainerScreen<AugmentingMenu> {
             int hovered = this.getHoveredSlot(mouseX, mouseY);
             int idx = this.entries.indexOf(entry);
             // blit(ResourceLocation pAtlasLocation, int pX, int pY, float pUOffset, float pVOffset, int pWidth, int pHeight, int pTextureWidth, int pTextureHeight)
-            gfx.blit(TEXTURE, x, y, 0, 239 + (hovered == idx ? this.baseHeight : 0), this.width, this.baseHeight, 256, 307);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, x, y, 0, 239 + (hovered == idx ? this.baseHeight : 0), this.width, this.baseHeight, this.width, this.baseHeight, 256, 307);
             Component name = entry.getName(true);
             if (!AugmentingMenu.canAugment(entry)) {
                 name = ApothMiscUtil.starPrefix(name);
@@ -374,7 +374,7 @@ public class AugmentingScreen extends AdventureContainerScreen<AugmentingMenu> {
 
             RenderSystem.enableDepthTest();
             RenderSystem.enableBlend();
-            gfx.blit(this.texture.orThrow(), this.getX() - 2, this.getY() - 2, this.xTexStart - 2, yTex, this.width + 4, this.height + 4, this.textureWidth, this.textureHeight);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, this.texture.orThrow(), this.getX() - 2, this.getY() - 2, this.xTexStart - 2, yTex, this.width + 4, this.height + 4, this.width + 4, this.height + 4, this.textureWidth, this.textureHeight);
             if (this.isHovered()) {
                 this.renderToolTip(gfx, pMouseX, pMouseY);
             }

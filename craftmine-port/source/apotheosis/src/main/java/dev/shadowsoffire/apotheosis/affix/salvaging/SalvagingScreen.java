@@ -177,7 +177,7 @@ public class SalvagingScreen extends AdventureContainerScreen<SalvagingMenu> {
 
     @Override
     protected void renderBg(GuiGraphics gfx, float pPartialTick, int pX, int pY) {
-        gfx.blit(TEXTURE, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.imageWidth, this.imageHeight);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, this.getGuiLeft(), this.getGuiTop(), 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight, 256, 256);
     }
 
     @Override

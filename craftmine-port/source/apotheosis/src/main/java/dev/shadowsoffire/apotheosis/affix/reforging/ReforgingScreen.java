@@ -95,11 +95,11 @@ public class ReforgingScreen extends AdventureContainerScreen<ReforgingMenu> {
         int top = this.getGuiTop();
         int xCenter = (this.width - this.imageWidth) / 2;
         int yCenter = (this.height - this.imageHeight) / 2;
-        gfx.blit(TEXTURE, xCenter, yCenter, 0, 0, this.imageWidth, this.imageHeight, 256, 384);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, xCenter, yCenter, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight, 256, 384);
 
         for (int idx = 0; idx < 3; idx++) {
             if (this.maxSlot >= idx && this.animationTick == 0) {
-                gfx.blit(TEXTURE, left + 20 + 46 * idx, top + 129, 20 + 46 * idx, 273, 46, 35, 256, 384);
+                gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, left + 20 + 46 * idx, top + 129, 20 + 46 * idx, 273, 46, 35, 46, 35, 256, 384);
             }
         }
 
@@ -114,7 +114,7 @@ public class ReforgingScreen extends AdventureContainerScreen<ReforgingMenu> {
         if (this.hasMainItem) {
             float delta = Mth.clamp((MAX_ANIMATION_TIME - (float) this.animationTick) / MAX_ANIMATION_TIME, 0, 1);
             int frame = Mth.lerpInt(delta, 0, 19);
-            gfx.blit(ANIMATED_TEXTURE, left + 26, top + 15, 127, 112, 0, frame * 112, 127, 112, 127, 2240);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, ANIMATED_TEXTURE, left + 26, top + 15, 127, 112, 0, frame * 112, 127, 112, 127, 2240);
         }
 
         int sigils = this.menu.getSigilCount();

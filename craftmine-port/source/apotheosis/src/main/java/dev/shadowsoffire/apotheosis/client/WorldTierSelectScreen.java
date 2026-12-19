@@ -116,7 +116,7 @@ public class WorldTierSelectScreen extends Screen {
         int imgLeft = (this.width - IMAGE_WIDTH) / 2;
         int imgTop = (this.height - IMAGE_HEIGHT) / 2;
 
-        gfx.blit(TEXTURE, imgLeft, imgTop, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT, IMAGE_WIDTH, IMAGE_HEIGHT);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, imgLeft, imgTop, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT, IMAGE_WIDTH, IMAGE_HEIGHT, IMAGE_WIDTH, IMAGE_HEIGHT);
 
         PoseStack pose = gfx.pose();
         pose.pushPose();
@@ -300,7 +300,7 @@ public class WorldTierSelectScreen extends Screen {
                 return;
             }
             RenderSystem.enableBlend();
-            gfx.blit(texture, left + x, top + y, 0, (frame + 1F) * frameHeight, this.width, frameHeight, this.width, this.height);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, texture, left + x, top + y, 0, (frame + 1F) * frameHeight, this.width, frameHeight, this.width, frameHeight, this.width, this.height);
         }
 
     }

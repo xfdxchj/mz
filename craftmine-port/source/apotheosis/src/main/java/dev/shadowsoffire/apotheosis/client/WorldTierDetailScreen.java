@@ -67,7 +67,7 @@ public class WorldTierDetailScreen extends Screen {
         float effectiveLuck = Screen.hasShiftDown() ? 0 : player.getLuck(); // Show default values on shift, "real" values otherwise.
 
         for (int i = 0; i < 3; i++) {
-            gfx.blit(TEXTURE, leftPos + i * (BOX_WIDTH + 16), topPos, 0, 0, BOX_WIDTH, BOX_HEIGHT, BOX_WIDTH, BOX_HEIGHT);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, TEXTURE, leftPos + i * (BOX_WIDTH + 16), topPos, 0, 0, BOX_WIDTH, BOX_HEIGHT, BOX_WIDTH, BOX_HEIGHT, BOX_WIDTH, BOX_HEIGHT);
 
             if (i == 2) {
                 int x = leftPos + i * (BOX_WIDTH + 16);
