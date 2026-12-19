@@ -1,6 +1,6 @@
 package twilightforest.init;
 
-import net.minecraft.advancements.critereon.ItemSubPredicate;
+import net.minecraft.core.component.predicates.DataComponentPredicate;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -9,7 +9,7 @@ import twilightforest.advancements.predicate.ItemColorPredicate;
 
 public class TFItemSubPredicates {
 
-	public static final DeferredRegister<ItemSubPredicate.Type<?>> TYPES = DeferredRegister.create(Registries.ITEM_SUB_PREDICATE_TYPE, TwilightForestMod.ID);
+	public static final DeferredRegister<DataComponentPredicate.Type<?>> TYPES = DeferredRegister.create(Registries.DATA_COMPONENT_PREDICATE_TYPE, TwilightForestMod.ID);
 
-	public static final DeferredHolder<ItemSubPredicate.Type<?>, ItemSubPredicate.Type<ItemColorPredicate>> COLOR = TYPES.register("color", () -> new ItemSubPredicate.Type<>(ItemColorPredicate.CODEC));
+	public static final DeferredHolder<ItemSubPredicate.Type<?>, DataComponentPredicate.Type<ItemColorPredicate>> COLOR = TYPES.register("color", () -> new DataComponentPredicate.Type<>(ItemColorPredicate.CODEC));
 }
