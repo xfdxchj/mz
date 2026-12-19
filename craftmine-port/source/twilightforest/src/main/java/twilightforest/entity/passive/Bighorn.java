@@ -78,7 +78,7 @@ public class Bighorn extends Sheep {
 			return null;
 		}
 
-		Bighorn babySheep = TFEntities.BIGHORN_SHEEP.get().create(world);
+		Bighorn babySheep = TFEntities.BIGHORN_SHEEP.get().create(world, EntitySpawnReason.BREEDING);
 		if (babySheep != null) {
 			babySheep.setColor(this.getOffspringColor(this, otherParent));
 		}
