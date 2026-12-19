@@ -30,12 +30,12 @@ public class ExtractionTomeItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
         if (stack.isEnchanted()) {
             return;
         }
-        tooltip.add(TooltipUtil.lang("info", "extraction_tome").withStyle(ChatFormatting.GRAY));
-        tooltip.add(TooltipUtil.lang("info", "extraction_tome2").withStyle(ChatFormatting.GRAY));
+        tooltip.accept(TooltipUtil.lang("info", "extraction_tome").withStyle(ChatFormatting.GRAY));
+        tooltip.accept(TooltipUtil.lang("info", "extraction_tome2").withStyle(ChatFormatting.GRAY));
     }
 
     @Override
