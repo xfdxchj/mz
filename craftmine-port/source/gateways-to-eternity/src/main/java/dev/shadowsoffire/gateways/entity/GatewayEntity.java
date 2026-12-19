@@ -612,6 +612,11 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
     }
 
     @Override
+    public boolean hurtServer(ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return false;
+    }
+
+    @Override
     public boolean canBeCollidedWith() {
         return false;
     }
@@ -639,7 +644,7 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
     }
 
     public static void spawnLightningOn(Entity entity, boolean effectOnly) {
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(entity.level());
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(entity.level(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
         bolt.setPos(entity.getX(), entity.getY(), entity.getZ());
         bolt.setVisualOnly(effectOnly);
         entity.level().addFreshEntity(bolt);
