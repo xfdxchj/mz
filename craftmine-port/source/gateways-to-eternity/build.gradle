@@ -411,3 +411,6 @@ task publishAll() {
     dependsOn 'publish'
     dependsOn 'publishMods'
 }
+// Jade is optional and has no Craftmine-compatible API in this port.
+// Keep the integration source for restoration when a matching dependency exists.
+sourceSets.main.java.exclude '**/compat/GatewayJadePlugin.java'
