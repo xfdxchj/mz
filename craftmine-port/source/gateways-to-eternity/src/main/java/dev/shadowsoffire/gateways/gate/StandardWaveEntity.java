@@ -38,7 +38,7 @@ public record StandardWaveEntity(EntityType<?> type, Optional<String> desc, Opti
     public LivingEntity createEntity(ServerLevel level, GatewayEntity gate) {
         CompoundTag data = tag.orElse(new CompoundTag());
         data.putString("id", EntityType.getKey(type).toString());
-        Entity ent = EntityType.loadEntityRecursive(data, level, Function.identity());
+        Entity ent = EntityType.loadEntityRecursive(data, level, net.minecraft.world.entity.EntitySpawnReason.EVENT, Function.identity());
         if (ent == null) {
             Gateways.logSpawnDebug(gate, this, "Entity deserialization returned null");
             return null;
