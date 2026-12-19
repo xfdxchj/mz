@@ -184,7 +184,7 @@ public class ApothEnchantmentMenu extends EnchantmentMenu {
                 ItemStack toEnchant = inventoryIn.getItem(0);
                 this.gatherStats();
                 InfusionRecipe match = InfusionRecipe.findItemMatch(world, toEnchant);
-                if (toEnchant.getCount() == 1 && (match != null || toEnchant.getItem().isEnchantable(toEnchant) && isEnchantableEnough(toEnchant))) {
+                if (toEnchant.getCount() == 1 && (match != null || toEnchant.isEnchantable() && isEnchantableEnough(toEnchant))) {
                     float eterna = this.stats.eterna(this.player);
                     if (eterna < 1.5) eterna = 1.5F; // Allow for enchanting with no bookshelves as vanilla does
                     this.random.setSeed(this.enchantmentSeed.get());
