@@ -10,6 +10,8 @@ gradle.beforeSettings { settings ->
         centralMirrors.each { mirrorUrl ->
             maven { url = uri(mirrorUrl) }
         }
+        gradlePluginPortal()
+        mavenCentral()
     }
     settings.dependencyResolutionManagement.repositories {
         centralMirrors.each { mirrorUrl ->
