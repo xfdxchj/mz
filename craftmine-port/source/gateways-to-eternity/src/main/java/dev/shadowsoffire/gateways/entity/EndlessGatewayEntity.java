@@ -179,10 +179,10 @@ public class EndlessGatewayEntity extends GatewayEntity {
     protected void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("max_enemies")) {
-            this.entityData.set(MAX_ENEMIES, tag.getInt("max_enemies"));
+            this.entityData.set(MAX_ENEMIES, tag.getInt("max_enemies").orElse(0));
         }
         if (tag.contains("modifiers_applied")) {
-            this.entityData.set(MODIFIERS, tag.getInt("modifiers_applied"));
+            this.entityData.set(MODIFIERS, tag.getInt("modifiers_applied").orElse(0));
         }
         this.entityData.set(MAX_WAVE_TIME, this.getCurrentWave().maxWaveTime());
         this.entityData.set(SETUP_TIME, this.getCurrentWave().setupTime());
