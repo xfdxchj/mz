@@ -28,7 +28,7 @@ public class KeepNBTInfusionRecipe extends InfusionRecipe {
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<KeepNBTInfusionRecipe> getSerializer() {
         return KeepNBTInfusionRecipe.SERIALIZER;
     }
 
