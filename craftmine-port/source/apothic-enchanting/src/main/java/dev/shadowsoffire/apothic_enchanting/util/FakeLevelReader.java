@@ -39,7 +39,7 @@ public record FakeLevelReader(BlockState state) implements LevelReader {
     }
 
     @Override
-    public int getMinBuildHeight() {
+    public int getMinY() {
         return 0;
     }
 
