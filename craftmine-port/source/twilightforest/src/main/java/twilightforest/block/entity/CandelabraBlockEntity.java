@@ -104,7 +104,7 @@ public class CandelabraBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	protected void applyImplicitComponents(BlockEntity.DataComponentInput componentInput) {
+	protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter componentInput) {
 		super.applyImplicitComponents(componentInput);
 		this.data = componentInput.getOrDefault(TFDataComponents.CANDELABRA_DATA, CandelabraData.EMPTY);
 	}

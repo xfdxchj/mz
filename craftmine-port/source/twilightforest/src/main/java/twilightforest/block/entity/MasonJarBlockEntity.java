@@ -105,7 +105,7 @@ public class MasonJarBlockEntity extends JarBlockEntity {
 	}
 
 	@Override
-	protected void applyImplicitComponents(DataComponentInput input) {
+	protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter input) {
 		super.applyImplicitComponents(input);
 		this.item.setItem(input.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyOne());
 	}

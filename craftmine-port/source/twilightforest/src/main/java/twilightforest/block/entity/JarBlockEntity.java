@@ -94,7 +94,7 @@ public class JarBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	protected void applyImplicitComponents(DataComponentInput input) {
+	protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter input) {
 		super.applyImplicitComponents(input);
 		this.lid = input.getOrDefault(TFDataComponents.JAR_LID, new JarLid(TFBlocks.TWILIGHT_OAK_LOG.asItem())).lid();
 	}
