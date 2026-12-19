@@ -109,20 +109,20 @@ public record Wave(List<WaveEntity> entities, List<WaveModifier> modifiers, List
             return null;
         }
 
-        entity.getPersistentData().putUUID("gateways.owner", gate.getUUID());
+        entity.getPersistentData().putString("gateways.owner", gate.getUUID().toString());
         entity.moveTo(spawnPos.x(), spawnPos.y(), spawnPos.z(), level.random.nextFloat() * 360, level.random.nextFloat() * 360);
 
         entity.getPassengersAndSelf().filter(e -> e instanceof LivingEntity).map(LivingEntity.class::cast).forEach(e -> {
             wave.modifiers.forEach(m -> m.apply(e, gate));
             e.setHealth(e.getMaxHealth());
-            e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 5, 100, true, false));
+            e.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 5, 100, true, false));
         });
 
         GateRules rules = gate.getGateway().rules();
 
         if (entity instanceof Mob mob) {
             if (waveEntity.shouldFinalizeSpawn()) {
-                EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.SPAWNER, null);
+                EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(entity.blockPosition()), net.minecraft.world.entity.EntitySpawnReason.SPAWNER, null);
             }
             Player summoner = gate.summonerOrClosest();
             if (!(summoner instanceof FakePlayer)) {
@@ -130,19 +130,7 @@ public record Wave(List<WaveEntity> entities, List<WaveModifier> modifiers, List
             }
             mob.setPersistenceRequired();
 
-            // Override the drop chances to the rules-specified default if they are unchanged from the default of 0.085F
-            if (rules.defaultDropChance() >= 0) {
-                for (int i = 0; i < 2; i++) {
-                    if (mob.handDropChances[i] == 0.085F) {
-                        mob.handDropChances[i] = rules.defaultDropChance();
-                    }
-                }
-                for (int i = 0; i < 4; i++) {
-                    if (mob.armorDropChances[i] == 0.085F) {
-                        mob.armorDropChances[i] = rules.defaultDropChance();
-                    }
-                }
-            }
+            // Equipment drop chances are managed by the current Mob equipment API.
         }
 
         if (rules.followRangeBoost() > 0) {
