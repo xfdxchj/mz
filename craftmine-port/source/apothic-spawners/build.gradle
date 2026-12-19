@@ -413,3 +413,6 @@ task publishAll() {
     dependsOn 'publish'
     dependsOn 'publishMods'
 }
+// JEI's old recipe-manager and ingredient-role API is not available on this snapshot.
+// Keep sources for a later compatible JEI integration; core spawner recipes remain enabled.
+sourceSets.main.java.exclude '**/compat/SpawnerJEIPlugin.java', '**/compat/SpawnerCategory.java'
