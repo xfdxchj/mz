@@ -10,9 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.util.random.Weight;
-import net.minecraft.util.random.WeightedEntry;
-import net.minecraft.util.random.WeightedRandomList;
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.util.random.Weighted;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -28,7 +27,7 @@ import java.util.stream.Collectors;
 public final class StructureTemplateDefinitions extends CodecResourceReloadListener<StructureTemplateDefinition> {
 
 	private final Map<ResourceLocation, Map<ResourceLocation, TemplatePoolInstance>> rawTemplatePools = new HashMap<>();
-	private final Map<ResourceLocation, WeightedRandomList<TemplatePoolEntry>> templatePools = new HashMap<>();
+	private final Map<ResourceLocation, WeightedList<TemplatePoolEntry>> templatePools = new HashMap<>();
 
 	public static final String DIRECTORY = "twilight/template_definition";
 
@@ -68,7 +67,7 @@ public final class StructureTemplateDefinitions extends CodecResourceReloadListe
 			}
 
 			ResourceLocation templatePoolId = rawTemplatePool.getKey();
-			this.templatePools.put(templatePoolId, WeightedRandomList.create(poolBuilder));
+			this.templatePools.put(templatePoolId, WeightedList.of(poolBuilder.stream().map(e -> new Weighted<>(e, e.instance().weight())).toList()));
 		}
 
 		this.rawTemplatePools.clear();
@@ -87,7 +86,7 @@ public final class StructureTemplateDefinitions extends CodecResourceReloadListe
 	}
 
 	private Optional<TemplatePoolEntry> getRandomEntry(RandomSource random, ResourceLocation templatePoolId) {
-		WeightedRandomList<TemplatePoolEntry> templatePool = this.templatePools.get(templatePoolId);
+		WeightedList<TemplatePoolEntry> templatePool = this.templatePools.get(templatePoolId);
 		return templatePool == null ? Optional.empty() : templatePool.getRandom(random);
 	}
 
@@ -98,15 +97,16 @@ public final class StructureTemplateDefinitions extends CodecResourceReloadListe
 
 	// https://en.wikipedia.org/wiki/Reservoir_sampling
 	public Iterable<ResourceLocation> getShuffledSequence(RandomSource random, ResourceLocation templatePoolId) {
-		WeightedRandomList<TemplatePoolEntry> templatePool = this.templatePools.get(templatePoolId);
+		WeightedList<TemplatePoolEntry> templatePool = this.templatePools.get(templatePoolId);
 
 		if (templatePool == null)
 			return Collections.emptyList();
 
 		Map<ResourceLocation, Double> reservoirSampled = new HashMap<>();
-		for (TemplatePoolEntry entry : templatePool.unwrap()) {
+		for (Weighted<TemplatePoolEntry> weighted : templatePool.unwrap()) {
+			TemplatePoolEntry entry = weighted.value();
 			double rand = random.nextDouble();
-			reservoirSampled.put(entry.templateId(), -Math.log(rand) / entry.getWeight().asInt());
+			reservoirSampled.put(entry.templateId(), -Math.log(rand) / weighted.weight());
 		}
 
 		return reservoirSampled.entrySet().stream().sorted(Map.Entry.comparingByValue()).map(Map.Entry::getKey).collect(Collectors.toList());
@@ -146,10 +146,6 @@ public final class StructureTemplateDefinitions extends CodecResourceReloadListe
 		return TwilightJigsawPiece.defaultForTemplate(genDepth, generationContext.structureTemplateManager(), templateEntry.templateId, templateEntry.instance.adjustContextForTerrain(placeContext, generationContext, parentProjectsTerrain), templateEntry.instance, templateEntry.instance.chooseRandomProcessors(random));
 	}
 
-	private record TemplatePoolEntry(ResourceLocation templateId, TemplatePoolInstance instance) implements WeightedEntry {
-		@Override
-		public Weight getWeight() {
-			return this.instance.getWeight();
-		}
+	private record TemplatePoolEntry(ResourceLocation templateId, TemplatePoolInstance instance) {
 	}
 }

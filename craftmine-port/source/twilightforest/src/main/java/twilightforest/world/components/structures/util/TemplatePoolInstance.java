@@ -9,9 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.SimpleWeightedRandomList;
-import net.minecraft.util.random.Weight;
-import net.minecraft.util.random.WeightedEntry;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -25,9 +23,9 @@ import twilightforest.util.jigsaw.JigsawPlaceContext;
 
 import java.util.*;
 
-public record TemplatePoolInstance(Weight weight, Optional<Holder<StructureProcessorList>> processors, StructureTemplatePool.Projection projection, TerrainAdjustment terrainAdjustment, Optional<HeightAdjustment> beardifierGroundDelta, boolean ignoreWorldWaterlog, Optional<Holder<TemplateMarkerHandlerList>> markerHandlers, Optional<ChooseRandomProcessors> randomizedProcessors, Map<String, String> poolAliases) implements WeightedEntry {
+public record TemplatePoolInstance(int weight, Optional<Holder<StructureProcessorList>> processors, StructureTemplatePool.Projection projection, TerrainAdjustment terrainAdjustment, Optional<HeightAdjustment> beardifierGroundDelta, boolean ignoreWorldWaterlog, Optional<Holder<TemplateMarkerHandlerList>> markerHandlers, Optional<ChooseRandomProcessors> randomizedProcessors, Map<String, String> poolAliases) {
 	private static final Codec<TemplatePoolInstance> CODEC_DIRECT = Codec.withAlternative(RecordCodecBuilder.create(instance -> instance.group(
-		Weight.CODEC.fieldOf("weight").forGetter(TemplatePoolInstance::weight),
+		Codec.intRange(1, Integer.MAX_VALUE).fieldOf("weight").forGetter(TemplatePoolInstance::weight),
 		StructureProcessorType.LIST_CODEC.optionalFieldOf("processors").forGetter(TemplatePoolInstance::processors),
 		StructureTemplatePool.Projection.CODEC.optionalFieldOf("projection", StructureTemplatePool.Projection.RIGID).forGetter(TemplatePoolInstance::projection),
 		TerrainAdjustment.CODEC.optionalFieldOf("terrain_adaptation", TerrainAdjustment.NONE).forGetter(TemplatePoolInstance::terrainAdjustment),
@@ -42,7 +40,7 @@ public record TemplatePoolInstance(Weight weight, Optional<Holder<StructureProce
 
 	public static TemplatePoolInstance defaultsWithWeight(int weight) {
 		return new TemplatePoolInstance(
-			Weight.of(weight),
+			weight,
 			Optional.empty(),
 			StructureTemplatePool.Projection.RIGID,
 			TerrainAdjustment.NONE,
@@ -54,10 +52,6 @@ public record TemplatePoolInstance(Weight weight, Optional<Holder<StructureProce
 		);
 	}
 
-	@Override
-	public Weight getWeight() {
-		return this.weight;
-	}
 
 	@SuppressWarnings("OptionalIsPresent")
 	public JigsawPlaceContext adjustContextForTerrain(JigsawPlaceContext placeContext, Structure.GenerationContext generationContext, boolean parentProjectsTerrain) {
@@ -148,7 +142,7 @@ public record TemplatePoolInstance(Weight weight, Optional<Holder<StructureProce
 	private static class TemplatePoolInstanceCodec implements Codec<TemplatePoolInstance> {
 		@Override
 		public <T> DataResult<T> encode(TemplatePoolInstance input, DynamicOps<T> ops, T prefix) {
-			int weight = input.weight.asInt();
+			int weight = input.weight;
 			if (input.equals(TemplatePoolInstance.defaultsWithWeight(weight))) {
 				return DataResult.success(ops.createInt(weight));
 			}
@@ -168,14 +162,14 @@ public record TemplatePoolInstance(Weight weight, Optional<Holder<StructureProce
 		}
 	}
 
-	public record ChooseRandomProcessors(List<SimpleWeightedRandomList<StructureProcessor>> processors) {
-		public static final Codec<ChooseRandomProcessors> CODEC = SimpleWeightedRandomList.wrappedCodec(StructureProcessorType.SINGLE_CODEC).listOf().xmap(ChooseRandomProcessors::new, ChooseRandomProcessors::processors);
+	public record ChooseRandomProcessors(List<WeightedList<StructureProcessor>> processors) {
+		public static final Codec<ChooseRandomProcessors> CODEC = WeightedList.nonEmptyCodec(StructureProcessorType.SINGLE_CODEC).listOf().xmap(ChooseRandomProcessors::new, ChooseRandomProcessors::processors);
 
 		public StructureProcessorList chooseRandomProcessors(RandomSource random) {
 			List<StructureProcessor> chosenProcessors = new ArrayList<>();
 
-			for (SimpleWeightedRandomList<StructureProcessor> list : this.processors) {
-				list.getRandomValue(random).ifPresent(chosenProcessors::add);
+			for (WeightedList<StructureProcessor> list : this.processors) {
+				list.getRandom(random).ifPresent(chosenProcessors::add);
 			}
 
 			return new StructureProcessorList(Collections.unmodifiableList(chosenProcessors));
