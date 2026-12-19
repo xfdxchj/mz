@@ -29,7 +29,6 @@ public class PageCrafting extends PageDoubleRecipeRegistry<Recipe<?>> {
 			return;
 		}
 
-		RenderSystem.enableBlend();
 		graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, book.craftingTexture, recipeX - 2, recipeY - 2, 0, 0, 100, 62, 128, 256);
 
 		boolean shaped = recipe instanceof ShapedRecipe;
