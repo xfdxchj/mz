@@ -19,7 +19,7 @@ public class RecipeTestProcessor implements IComponentProcessor {
 	public void setup(Level level, IVariableProvider variables) {
 		// TODO probably add a recipe serializer?
 		String recipeId = variables.get("recipe", level.registryAccess()).asString();
-		RecipeManager manager = net.minecraft.client.Minecraft.getInstance().getConnection().getRecipeManager();
+		var manager = level.recipeAccess();
 		recipe = manager.byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, ResourceLocation.tryParse(recipeId))).orElseThrow(IllegalArgumentException::new).value();
 	}
 
