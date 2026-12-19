@@ -92,7 +92,7 @@ public class InfusionRecipe implements Recipe<RecipeInput> {
 
         public static final MapCodec<InfusionRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
             ItemStack.CODEC.fieldOf("result").forGetter(InfusionRecipe::getOutput),
-            Ingredient.CODEC_NONEMPTY.fieldOf("input").forGetter(InfusionRecipe::getInput),
+            Ingredient.CODEC.fieldOf("input").forGetter(InfusionRecipe::getInput),
             Stats.CODEC.fieldOf("requirements").forGetter(InfusionRecipe::getRequirements),
             Stats.CODEC.optionalFieldOf("max_requirements", NO_MAX).forGetter(InfusionRecipe::getMaxRequirements))
             .apply(inst, InfusionRecipe::new));
