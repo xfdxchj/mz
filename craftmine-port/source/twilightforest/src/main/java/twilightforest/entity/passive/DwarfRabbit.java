@@ -17,6 +17,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -33,7 +34,7 @@ import twilightforest.init.custom.DwarfRabbitVariants;
 
 import java.util.Optional;
 
-public class DwarfRabbit extends Animal implements VariantHolder<Holder<DwarfRabbitVariant>> {
+public class DwarfRabbit extends Animal  {
 
 	private static final EntityDataAccessor<Holder<DwarfRabbitVariant>> VARIANT = SynchedEntityData.defineId(DwarfRabbit.class, TFDataSerializers.DWARF_RABBIT_VARIANT.get());
 
@@ -112,12 +113,10 @@ public class DwarfRabbit extends Animal implements VariantHolder<Holder<DwarfRab
 		return data;
 	}
 
-	@Override
 	public Holder<DwarfRabbitVariant> getVariant() {
 		return this.getEntityData().get(VARIANT);
 	}
 
-	@Override
 	public void setVariant(Holder<DwarfRabbitVariant> variant) {
 		this.getEntityData().set(VARIANT, variant);
 	}
