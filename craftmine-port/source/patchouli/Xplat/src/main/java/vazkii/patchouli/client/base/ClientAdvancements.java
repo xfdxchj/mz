@@ -58,7 +58,7 @@ public class ClientAdvancements {
 	}
 
 	public static void sendBookToast(Book book) {
-		ToastComponent gui = Minecraft.getInstance().getToasts();
+		ToastManager gui = Minecraft.getInstance().getToasts();
 		if (gui.getToast(LexiconToast.class, book) == null) {
 			gui.addToast(new LexiconToast(book));
 		}
@@ -89,7 +89,6 @@ public class ClientAdvancements {
 			return book;
 		}
 
-		@NotNull
 		@Override
 		public void render(GuiGraphics graphics, Font font, long delta) {
 			graphics.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, BACKGROUND_SPRITE, 0, 0, width(), height());
