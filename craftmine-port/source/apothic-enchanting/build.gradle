@@ -411,3 +411,6 @@ task publishAll() {
     dependsOn 'publish'
     dependsOn 'publishMods'
 }
+// Optional Jade integration is unavailable on the Craftmine snapshot.
+// Restore this source when a compatible Jade API is available.
+sourceSets.main.java.exclude '**/compat/EnchJadePlugin.java'
