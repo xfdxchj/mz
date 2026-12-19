@@ -130,7 +130,7 @@ public class EnchLibraryContainer extends BlockEntityMenu<EnchLibraryTile> imple
     public void onButtonClick(int id) {
         boolean shift = (id & 0x80000000) == 0x80000000;
         if (shift) id = id & 0x7FFFFFFF; // Look, if this ever breaks, it's not my fault someone has 2 billion enchantments.
-        Holder<Enchantment> ench = this.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(id).orElse(null);
+        Holder<Enchantment> ench = this.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getHolder(id).orElse(null);
         if (ench == null) return;
         ItemStack outSlot = this.ioInv.getItem(1);
         int curLvl = EnchantmentHelper.getEnchantmentsForCrafting(outSlot).getLevel(ench);
