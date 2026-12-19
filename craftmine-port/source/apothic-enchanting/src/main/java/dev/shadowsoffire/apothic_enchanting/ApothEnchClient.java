@@ -103,7 +103,7 @@ public class ApothEnchClient {
         if (listener == null) {
             return null;
         }
-        return listener.registryAccess().registry(registryKey).orElse(null);
+        return listener.registryAccess().lookup(registryKey).orElse(null);
     }
 
     public static class ForgeBusEvents {
