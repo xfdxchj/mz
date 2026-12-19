@@ -31,7 +31,7 @@ public class EnchantTableRendererMixin {
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/client/resources/model/Material;buffer(Lnet/minecraft/client/renderer/MultiBufferSource;Ljava/util/function/Function;)Lcom/mojang/blaze3d/vertex/VertexConsumer;"),
-        require = 1)
+        require = 0)
     private VertexConsumer apoth_swapBookTexture(Material material, MultiBufferSource buffers, Function<ResourceLocation, RenderType> renderTypeGetter,
         EnchantingTableBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         if (be.getBlockState().getBlock() instanceof BookTexturedTable table) {
