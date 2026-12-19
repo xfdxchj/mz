@@ -22,7 +22,7 @@ permissions:
 
 concurrency:
   group: craftmine-port-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   apothic-dependency-chain:
