@@ -28,8 +28,8 @@ public record CluePayload(int slot, List<EnchantmentInstance> clues, boolean all
     public static final Type<CluePayload> TYPE = new Type<>(ApothicEnchanting.loc("clue"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, EnchantmentInstance> ENCH_INST_STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.holderRegistry(Registries.ENCHANTMENT), i -> i.enchantment,
-        ByteBufCodecs.VAR_INT, i -> i.level,
+        ByteBufCodecs.holderRegistry(Registries.ENCHANTMENT), i -> i.enchantment(),
+        ByteBufCodecs.VAR_INT, i -> i.level(),
         EnchantmentInstance::new);
 
     public static final StreamCodec<RegistryFriendlyByteBuf, CluePayload> CODEC = StreamCodec.composite(
