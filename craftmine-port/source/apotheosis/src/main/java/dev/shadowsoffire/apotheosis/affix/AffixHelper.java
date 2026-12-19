@@ -61,7 +61,7 @@ public class AffixHelper {
     public static final float FINAL_MALICE_CHANCE = 0.033F;
 
     /**
-     * Adds this specific affix to the Item's NBT tag.
+     * Adds this specific affix to the item's data components.
      */
     public static void applyAffix(ItemStack stack, AffixInstance inst) {
         ItemAffixes.Builder builder = stack.getOrDefault(Components.AFFIXES, ItemAffixes.EMPTY).toBuilder();
