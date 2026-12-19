@@ -45,8 +45,10 @@ public class PageSpotlight extends PageWithText {
 		Component toDraw;
 		if (title != null && !title.isEmpty()) {
 			toDraw = i18nText(title);
-		} else {
+		} else if (stacks.length > 0) {
 			toDraw = stacks[0].getHoverName();
+		} else {
+			toDraw = Component.empty();
 		}
 
 		parent.drawCenteredStringNoShadow(graphics, toDraw.getVisualOrderText(), GuiBook.PAGE_WIDTH / 2, 0, book.headerColor);
