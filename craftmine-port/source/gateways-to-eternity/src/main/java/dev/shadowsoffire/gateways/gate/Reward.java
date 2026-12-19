@@ -181,7 +181,7 @@ public interface Reward extends CodecProvider<Reward> {
                 entity.getPersistentData().putBoolean("apoth.no_pinata", true);
                 for (int i = 0; i < this.rolls; i++) {
                     if (this.nbt != null) entity.load(this.nbt);
-                    entity.moveTo(summoner.getX(), summoner.getY(), summoner.getZ(), 0, 0);
+                    entity.setPos(summoner.getX(), summoner.getY(), summoner.getZ());
                     DamageSource src = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC_KILL), summoner);
                     entity.hurtServer(level, src, 1);
                     entity.captureDrops(items);
