@@ -218,7 +218,7 @@ public class MiscUtil {
     public static <T> Holder<T> findHolderFromServer(ResourceKey<? extends Registry<T>> registryKey, T obj) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server != null) {
-            Registry<T> registry = server.registryAccess().lookup(registryKey).orElse(null);
+            Registry<T> registry = server.theGame().registryAccess().lookup(registryKey).orElse(null);
             if (registry != null) {
                 Holder<T> holder = registry.wrapAsHolder(obj);
                 if (holder.kind() == Kind.REFERENCE) {
