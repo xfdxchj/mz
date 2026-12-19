@@ -228,7 +228,7 @@ public class GuiBookEntry extends GuiBook implements IComponentRenderContext {
 	}
 
 	@Override
-	public Style getFont() {
+	public Style getBookFont() {
 		return book.getFontStyle();
 	}
 
