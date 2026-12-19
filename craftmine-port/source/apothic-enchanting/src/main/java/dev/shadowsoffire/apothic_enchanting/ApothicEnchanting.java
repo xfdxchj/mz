@@ -46,7 +46,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
-import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -238,9 +237,9 @@ public class ApothicEnchanting {
             }
 
             int maxLevel = EnchHooks.getMaxLevel(ench.value());
-            event.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(ench, maxLevel)), TabVisibility.PARENT_TAB_ONLY);
+            event.accept(createEnchantedBook(new EnchantmentInstance(ench, maxLevel)), TabVisibility.PARENT_TAB_ONLY);
             for (int level = 1; level <= maxLevel; level++) {
-                event.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(ench, level)), TabVisibility.SEARCH_TAB_ONLY);
+                event.accept(createEnchantedBook(new EnchantmentInstance(ench, level)), TabVisibility.SEARCH_TAB_ONLY);
             }
         };
     }
@@ -262,5 +261,11 @@ public class ApothicEnchanting {
 
     public static String langKey(String type, String path) {
         return type + "." + MODID + "." + path;
+    }
+
+    private static ItemStack createEnchantedBook(EnchantmentInstance instance) {
+        ItemStack stack = new ItemStack(Items.ENCHANTED_BOOK);
+        EnchantmentHelper.updateEnchantments(stack, mutable -> mutable.set(instance.enchantment(), instance.level()));
+        return stack;
     }
 }
