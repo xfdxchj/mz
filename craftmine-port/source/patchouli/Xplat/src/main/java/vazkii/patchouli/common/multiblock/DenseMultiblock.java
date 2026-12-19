@@ -192,7 +192,7 @@ public class DenseMultiblock extends AbstractMultiblock {
 	}
 
 	@Override
-	public int getMinBuildHeight() {
+	public int getMinY() {
 		return 0;
 	}
 }
