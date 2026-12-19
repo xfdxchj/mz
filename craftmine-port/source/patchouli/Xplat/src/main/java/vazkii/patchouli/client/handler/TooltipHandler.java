@@ -57,14 +57,8 @@ public class TooltipHandler {
 
 				if (PatchouliConfig.get().useShiftForQuickLookup() ? Screen.hasShiftDown() : Screen.hasControlDown()) {
 					lexiconLookupTime += ClientTicker.delta;
-
-
-
-
-
-
-
-
+					float requiredTime = PatchouliConfig.get().quickLookupTime();
+					graphics.fill(x + 2, tooltipY + 20, x + 2 + (int) (16 * Math.min(1F, lexiconLookupTime / requiredTime)), tooltipY + 22, 0xFF00FF00);
 					if (lexiconLookupTime >= requiredTime) {
 						mc.player.getInventory().selected = lexSlot;
 						int spread = lexiconEntry.getSecond();
