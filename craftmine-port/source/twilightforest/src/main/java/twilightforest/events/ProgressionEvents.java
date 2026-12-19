@@ -176,15 +176,6 @@ public class ProgressionEvents {
 		if (!(eventPlayer instanceof ServerPlayer player)) return;
 		if (!(player.level() instanceof ServerLevel world)) return;
 
-		// check for portal creation, at least if it's not disabled
-		if (!TFConfig.disablePortalCreation && player.tickCount % (!TFConfig.checkPortalPlacement ? 100 : 20) == 0) {
-			// skip non admin players when the option is on
-			if (world.getServer().getProfilePermissions(player.getGameProfile()) >= TFConfig.portalCreationPermission) {
-				// reduce range to 4.0 if config is set to admins/owners only
-				checkForPortalCreation(player, world, TFConfig.portalCreationPermission >= Commands.LEVEL_ADMINS ? 4.0F : 32.0F);
-			}
-		}
-
 		// check the player for being in a forbidden progression area, only every 20 ticks
 		if (player.tickCount % 20 == 0 && LandmarkUtil.isProgressionEnforced(world) && !player.isCreative() && !player.isSpectator()) {
 			Enforcement.enforceBiomeProgression(player, world);
@@ -216,58 +207,6 @@ public class ProgressionEvents {
 			sendAllClearPacket(player);
 			return false;
 		}).orElse(false);
-	}
-
-	private static void checkForPortalCreation(ServerPlayer player, Level world, float rangeToCheck) {
-		if (world.dimension().location().equals(ResourceLocation.parse(TFConfig.originDimension))
-			|| TFDimension.isTwilightPortalDestination(world)
-			|| TFConfig.allowPortalsInOtherDimensions) {
-
-			List<ItemEntity> itemList = world.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(rangeToCheck));
-			ItemEntity qualified = null;
-
-			for (ItemEntity entityItem : itemList) {
-				if (entityItem.getItem().is(ItemTagGenerator.PORTAL_ACTIVATOR) &&
-					TFBlocks.TWILIGHT_PORTAL.get().canFormPortal(world.getBlockState(entityItem.blockPosition())) &&
-					Objects.equals(entityItem.getOwner(), player)) {
-
-					qualified = entityItem;
-					break;
-				}
-			}
-
-			if (qualified == null) return;
-
-			if (!player.isCreative() && !player.isSpectator() && TFConfig.getPortalLockingAdvancement(player) != null) {
-				AdvancementHolder requirement = PlayerHelper.getAdvancement(player, Objects.requireNonNull(TFConfig.getPortalLockingAdvancement(player)));
-				if (requirement != null && !PlayerHelper.doesPlayerHaveRequiredAdvancement(player, requirement)) {
-					player.displayClientMessage(TFPortalBlock.PORTAL_UNWORTHY, true);
-
-					if (!TFPortalBlock.isPlayerNotifiedOfRequirement(player)) {
-						// .doesPlayerHaveRequiredAdvancement null-checks already, so we can skip null-checking the `requirement`
-						DisplayInfo info = requirement.value().display().orElse(null);
-						PacketDistributor.sendToPlayer(player, info == null ? new MissingAdvancementToastPacket(net.minecraft.network.chat.Component.translatable("twilightforest.ui.advancement.no_title"), new ItemStack(TFBlocks.TWILIGHT_PORTAL_MINIATURE_STRUCTURE.get())) : new MissingAdvancementToastPacket(info.getTitle(), info.getIcon()));
-
-						TFPortalBlock.playerNotifiedOfRequirement(player);
-					}
-
-					return; // Item qualifies, but the player doesn't
-				}
-			}
-
-			Random rand = new Random();
-			for (int i = 0; i < 2; i++) {
-				double vx = rand.nextGaussian() * 0.02D;
-				double vy = rand.nextGaussian() * 0.02D;
-				double vz = rand.nextGaussian() * 0.02D;
-
-				world.addParticle(ParticleTypes.EFFECT, qualified.getX(), qualified.getY() + 0.2, qualified.getZ(), vx, vy, vz);
-			}
-
-			if (TFBlocks.TWILIGHT_PORTAL.get().tryToCreatePortal(world, qualified.blockPosition(), qualified, player))
-				TFAdvancements.MADE_TF_PORTAL.get().trigger(player);
-
-		}
 	}
 
 	private static boolean isPieceProtected(StructurePiece piece) {
