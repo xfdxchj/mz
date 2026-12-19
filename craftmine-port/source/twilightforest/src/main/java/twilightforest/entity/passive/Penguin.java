@@ -75,11 +75,11 @@ public class Penguin extends Bird {
 	}
 
 	@Override
-	public boolean checkSpawnRules(LevelAccessor accessor, MobSpawnType type) {
+	public boolean checkSpawnRules(LevelAccessor accessor, EntitySpawnReason type) {
 		return true;
 	}
 
-	public static boolean canSpawn(EntityType<? extends Penguin> type, LevelAccessor accessor, MobSpawnType reason, BlockPos pos, RandomSource rand) {
+	public static boolean canSpawn(EntityType<? extends Penguin> type, LevelAccessor accessor, EntitySpawnReason reason, BlockPos pos, RandomSource rand) {
 		return accessor.getBlockState(pos.below()).is(BlockTagGenerator.PENGUINS_SPAWNABLE_ON);
 	}
 }
