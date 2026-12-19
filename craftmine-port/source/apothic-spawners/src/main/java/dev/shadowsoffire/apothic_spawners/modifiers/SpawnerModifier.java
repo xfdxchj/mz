@@ -34,10 +34,10 @@ public class SpawnerModifier implements Recipe<RecipeInput> {
     public static final MapCodec<SpawnerModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
         .group(
             Ingredient.CODEC.fieldOf("mainhand").forGetter(SpawnerModifier::getMainhandInput),
-            Ingredient.CODEC.optionalFieldOf("offhand", Ingredient.EMPTY).forGetter(SpawnerModifier::getOffhandInput),
+            Ingredient.CODEC.optionalFieldOf("offhand").forGetter(m -> java.util.Optional.ofNullable(m.offHand)),
             Codec.BOOL.optionalFieldOf("consumes_offhand", false).forGetter(SpawnerModifier::consumesOffhand),
             StatModifier.CODEC.listOf().fieldOf("stat_changes").forGetter(SpawnerModifier::getStatModifiers))
-        .apply(inst, SpawnerModifier::new));
+        .apply(inst, (main, off, consumes, stats) -> new SpawnerModifier(main, off.orElse(null), consumes, stats)));
 
     public static final Serializer SERIALIZER = new Serializer();
 
@@ -59,7 +59,7 @@ public class SpawnerModifier implements Recipe<RecipeInput> {
      */
     public boolean matches(ApothSpawnerTile tile, ItemStack mainhand, ItemStack offhand) {
         if (this.mainHand.test(mainhand)) {
-            if (this.offHand == Ingredient.EMPTY) return true;
+            if (this.offHand == null) return true;
             return this.offHand.test(offhand);
         }
         return false;
@@ -120,21 +120,23 @@ public class SpawnerModifier implements Recipe<RecipeInput> {
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<SpawnerModifier> getSerializer() {
         return SpawnerModifier.SERIALIZER;
     }
 
     @Override
-    public RecipeType<?> getType() {
+    public RecipeType<SpawnerModifier> getType() {
         return ASObjects.SPAWNER_MODIFIER.get();
     }
 
     @Nullable
     public static SpawnerModifier findMatch(ApothSpawnerTile tile, ItemStack mainhand, ItemStack offhand) {
-        return tile.getLevel().recipeAccess().getAllRecipesFor(ASObjects.SPAWNER_MODIFIER.get())
+        return ((net.minecraft.world.item.crafting.RecipeManager) tile.getLevel().recipeAccess()).getRecipes()
             .stream()
             .map(RecipeHolder::value)
-            .sorted((r1, r2) -> r1.offHand == Ingredient.EMPTY ? r2.offHand == Ingredient.EMPTY ? 0 : 1 : -1)
+            .filter(SpawnerModifier.class::isInstance)
+            .map(SpawnerModifier.class::cast)
+            .sorted((r1, r2) -> r1.offHand == null ? r2.offHand == null ? 0 : 1 : -1)
             .filter(r -> r.matches(tile, mainhand, offhand))
             .findFirst()
             .orElse(null);
@@ -157,7 +159,7 @@ public class SpawnerModifier implements Recipe<RecipeInput> {
         @SuppressWarnings({ "rawtypes", "unchecked" })
         public static SpawnerModifier read(RegistryFriendlyByteBuf buf) {
             Ingredient mainhand = Ingredient.CONTENTS_STREAM_CODEC.decode(buf);
-            Ingredient offhand = Ingredient.CONTENTS_STREAM_CODEC.decode(buf);
+            Ingredient offhand = buf.readBoolean() ? Ingredient.CONTENTS_STREAM_CODEC.decode(buf) : null;
             boolean consumesOffhand = buf.readBoolean();
             List<StatModifier<?>> statChanges = new ArrayList<>();
             int size = buf.readByte();
@@ -169,7 +171,8 @@ public class SpawnerModifier implements Recipe<RecipeInput> {
 
         public static void write(RegistryFriendlyByteBuf buf, SpawnerModifier recipe) {
             Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.mainHand);
-            Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.offHand);
+            buf.writeBoolean(recipe.offHand != null);
+            if (recipe.offHand != null) Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.offHand);
             buf.writeBoolean(recipe.consumesOffhand);
             buf.writeByte(recipe.statChanges.size());
             recipe.statChanges.forEach(m -> m.write(buf));
