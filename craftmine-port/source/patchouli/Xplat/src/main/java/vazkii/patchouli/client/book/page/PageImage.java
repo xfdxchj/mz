@@ -34,8 +34,7 @@ public class PageImage extends PageWithText {
 
 		int x = GuiBook.PAGE_WIDTH / 2 - 53;
 		int y = 7;
-		graphics.setColor(1F, 1F, 1F, 1F);
-		RenderSystem.enableBlend();
+
 		graphics.pose().scale(0.5F, 0.5F, 0.5F);
 		graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, images[index], x * 2 + 6, y * 2 + 6, 0, 0, 200, 200);
 		graphics.pose().scale(2F, 2F, 2F);
