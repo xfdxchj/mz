@@ -113,7 +113,7 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         CompoundTag stats = tag.getCompound("stats").orElseGet(CompoundTag::new);
         for (String key : stats.keySet()) {
-            SpawnerStat<?> stat = SpawnerStats.REGISTRY.get(ResourceLocation.tryParse(key));
+            SpawnerStat<?> stat = SpawnerStats.REGISTRY.getValue(ResourceLocation.tryParse(key));
             if (stat != null) {
                 Tag value = stats.get(key);
                 try {
