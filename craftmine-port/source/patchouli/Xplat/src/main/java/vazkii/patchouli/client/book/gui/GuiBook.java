@@ -1,7 +1,6 @@
 package vazkii.patchouli.client.book.gui;
 
 import com.mojang.blaze3d.platform.Window;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.ChatFormatting;
@@ -137,7 +136,7 @@ public abstract class GuiBook extends Screen {
 
 		graphics.pose().pushPose();
 		graphics.pose().translate(bookLeft, bookTop, 0);
-		graphics.setColor(1F, 1F, 1F, 1F);
+
 		drawBackgroundElements(graphics, mouseX, mouseY, partialTicks);
 		drawForegroundElements(graphics, mouseX, mouseY, partialTicks);
 		graphics.pose().popPose();
@@ -527,10 +526,8 @@ public abstract class GuiBook extends Screen {
 		int h = 3;
 		int rx = x + PAGE_WIDTH / 2 - w / 2;
 
-		RenderSystem.enableBlend();
-		graphics.setColor(1F, 1F, 1F, 0.8F);
 		drawFromTexture(graphics, book, rx, y, 140, 180, w, h);
-		graphics.setColor(1F, 1F, 1F, 1F);
+
 	}
 
 	public static void drawLock(GuiGraphics graphics, Book book, int x, int y) {
@@ -542,13 +539,12 @@ public abstract class GuiBook extends Screen {
 			return;
 		}
 
-		RenderSystem.enableBlend();
 		//RenderSystem.disableAlphaTest();
 		float alpha = state.hasAnimation ? ((float) Math.sin(ClientTicker.total * 0.2F) * 0.3F + 0.7F) : 1F;
-		RenderSystem.setShaderColor(1F, 1F, 1F, alpha);
+
 		drawFromTexture(graphics, book, x, y, state.u, 197, 8, 8);
 		//RenderSystem.enableAlphaTest();
-		RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+
 	}
 
 	public static void drawPageFiller(GuiGraphics graphics, Book book) {
@@ -556,8 +552,7 @@ public abstract class GuiBook extends Screen {
 	}
 
 	public static void drawPageFiller(GuiGraphics graphics, Book book, int x, int y) {
-		RenderSystem.enableBlend();
-		graphics.setColor(1F, 1F, 1F, 1F);
+
 		graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, book.fillerTexture, x + PAGE_WIDTH / 2 - 64, y + PAGE_HEIGHT / 2 - 74, 0, 0, 128, 128, 128, 128);
 	}
 
