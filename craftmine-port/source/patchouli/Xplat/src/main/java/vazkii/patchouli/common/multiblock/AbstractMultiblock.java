@@ -183,7 +183,7 @@ public abstract class AbstractMultiblock implements IMultiblock, BlockAndTintGet
 	}
 
 	@Override
-	public int getMinBuildHeight() {
+	public int getMinY() {
 		return 0;
 	}
 }
