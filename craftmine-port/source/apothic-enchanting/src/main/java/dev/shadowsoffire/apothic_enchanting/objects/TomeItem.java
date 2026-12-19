@@ -60,7 +60,8 @@ public class TomeItem extends Item implements EnchantableItem {
         if (stack.isEnchanted()) {
             ItemStack book = new ItemStack(Items.ENCHANTED_BOOK, stack.getCount());
             EnchantmentHelper.setEnchantments(book, EnchantmentHelper.getEnchantmentsForCrafting(stack));
-            return InteractionResult.CONSUME.withHeldItem(book);
+            player.setItemInHand(hand, book);
+            return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;
     }
