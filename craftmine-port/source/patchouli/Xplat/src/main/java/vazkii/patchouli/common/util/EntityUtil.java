@@ -23,7 +23,7 @@ public final class EntityUtil {
 
 	public static String getEntityName(String entityId) {
 		Pair<String, String> nameAndNbt = splitNameAndNBT(entityId);
-		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.tryParse(nameAndNbt.getLeft()));
+		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(ResourceLocation.tryParse(nameAndNbt.getLeft()));
 
 		return type.getDescriptionId();
 	}
@@ -36,14 +36,14 @@ public final class EntityUtil {
 
 		if (!nbtStr.isEmpty()) {
 			try {
-				nbt = TagParser.parseTag(nbtStr);
+				nbt = TagParser.parseCompoundFully(nbtStr);
 			} catch (CommandSyntaxException e) {
 				PatchouliAPI.LOGGER.error("Failed to load entity data", e);
 			}
 		}
 
 		ResourceLocation key = ResourceLocation.tryParse(entityId);
-		Optional<EntityType<?>> maybeType = BuiltInRegistries.ENTITY_TYPE.getOptional(key);
+		Optional<EntityType<?>> maybeType = Optional.ofNullable(BuiltInRegistries.ENTITY_TYPE.getValue(key));
 		if (maybeType.isEmpty()) {
 			throw new RuntimeException("Unknown entity id: " + entityId);
 		}
@@ -53,7 +53,7 @@ public final class EntityUtil {
 		return (world) -> {
 			Entity entity;
 			try {
-				entity = type.create(world);
+				entity = type.create(world, net.minecraft.world.entity.EntitySpawnReason.LOAD);
 				if (useNbt != null) {
 					entity.load(useNbt);
 				}
