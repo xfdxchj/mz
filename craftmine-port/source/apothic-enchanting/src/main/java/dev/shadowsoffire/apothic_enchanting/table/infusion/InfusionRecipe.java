@@ -128,8 +128,11 @@ public class InfusionRecipe implements Recipe<RecipeInput> {
 
     @Nullable
     public static InfusionRecipe findMatch(Level level, ItemStack input, float eterna, float quanta, float arcana) {
-        return level.getRecipeManager().getAllRecipesFor(Ench.RecipeTypes.INFUSION).stream()
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return null;
+        return server.theGame().getRecipeManager().getRecipes().stream()
             .map(RecipeHolder::value)
+            .filter(InfusionRecipe.class::isInstance)
+            .map(InfusionRecipe.class::cast)
             .sorted((r1, r2) -> -Float.compare(r1.requirements.eterna(), r2.requirements.eterna()))
             .filter(r -> r.matches(input, eterna, quanta, arcana))
             .findFirst().orElse(null);
@@ -137,8 +140,11 @@ public class InfusionRecipe implements Recipe<RecipeInput> {
 
     @Nullable
     public static InfusionRecipe findItemMatch(Level level, ItemStack toEnchant) {
-        return level.getRecipeManager().getAllRecipesFor(Ench.RecipeTypes.INFUSION).stream()
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return null;
+        return server.theGame().getRecipeManager().getRecipes().stream()
             .map(RecipeHolder::value)
+            .filter(InfusionRecipe.class::isInstance)
+            .map(InfusionRecipe.class::cast)
             .filter(r -> r.getInput().test(toEnchant))
             .findFirst().orElse(null);
     }
