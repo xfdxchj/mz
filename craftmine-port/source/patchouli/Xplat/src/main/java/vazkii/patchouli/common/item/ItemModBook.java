@@ -117,7 +117,7 @@ public class ItemModBook extends Item {
 				tooltip.accept(Component.translatable("item.patchouli.guide_book.undefined")
 						.withStyle(ChatFormatting.DARK_GRAY));
 			} else {
-				tooltip.add(Component.translatable("item.patchouli.guide_book.invalid", rl)
+				tooltip.accept(Component.translatable("item.patchouli.guide_book.invalid", rl)
 						.withStyle(ChatFormatting.DARK_GRAY));
 			}
 		}
