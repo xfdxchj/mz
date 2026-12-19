@@ -32,7 +32,7 @@ public class WardenLootModifier extends LootModifier {
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext ctx) {
         if (WARDEN_TABLE_ID.equals(ctx.getQueriedLootTableId())) {
             int amount = 1;
-            ItemStack tool = ctx.hasParam(LootContextParams.TOOL) ? ctx.getParam(LootContextParams.TOOL) : ItemStack.EMPTY;
+            ItemStack tool = java.util.Optional.ofNullable(ctx.getOptionalParameter(LootContextParams.TOOL)).orElse(ItemStack.EMPTY);
             if (ctx.getRandom().nextFloat() <= 0.10F + tool.getEnchantmentLevel(ctx.getLevel().holderOrThrow(Enchantments.LOOTING)) * 0.10F) {
                 amount++;
             }
