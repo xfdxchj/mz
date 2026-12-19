@@ -214,7 +214,7 @@ public class ApothEnchantmentMenu extends EnchantmentMenu {
 
                             if (list != null && !list.isEmpty()) {
                                 EnchantmentInstance enchantmentdata = list.remove(this.random.nextInt(list.size()));
-                                this.enchantClue[slot] = this.player.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getId(enchantmentdata.enchantment().value());
+                                this.enchantClue[slot] = this.player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getId(enchantmentdata.enchantment().value());
                                 this.levelClue[slot] = enchantmentdata.level();
                                 int clues = this.stats.clues();
                                 List<EnchantmentInstance> clueList = new ArrayList<>();
