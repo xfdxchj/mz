@@ -186,8 +186,8 @@ public class EndlessGateClient {
 
         pose.pushPose();
         pose.translate(0, 0, 0.01);
-        gfx.blitSprite(GatewaysClient.WHITE_BACKGROUND, x, yBar1, 182, 5);
-        gfx.blitSprite(GatewaysClient.WHITE_BACKGROUND, x, yBar2, 182, 5);
+        gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_BACKGROUND, x, yBar1, 182, 5);
+        gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_BACKGROUND, x, yBar2, 182, 5);
         pose.popPose();
 
         int barWidth = 183;
@@ -196,20 +196,20 @@ public class EndlessGateClient {
         if (gate.isWaveActive()) {
             barWidth = (int) (183.0F * enemies / maxEnemies);
             if (barWidth > 0) {
-                gfx.blitSprite(GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, yBar1, barWidth, 5);
+                gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, yBar1, barWidth, 5);
             }
 
             barWidth = (int) ((maxTime - gate.getTicksActive()) / maxTime * 183.0F);
             if (barWidth > 0) {
-                gfx.blitSprite(GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, yBar2, barWidth, 5);
+                gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, yBar2, barWidth, 5);
             }
         }
         else {
             maxTime = gate.getSetupTime();
             barWidth = (int) (gate.getTicksActive() / maxTime * 183.0F);
             if (barWidth > 0) {
-                gfx.blitSprite(GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, yBar1, barWidth, 5);
-                gfx.blitSprite(GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, yBar2, barWidth, 5);
+                gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, yBar1, barWidth, 5);
+                gfx.blitSprite(RenderType::guiTextured, GatewaysClient.WHITE_PROGRESS, 182, 5, 0, 0, x, yBar2, barWidth, 5);
             }
         }
 
