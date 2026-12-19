@@ -110,7 +110,7 @@ public record Wave(List<WaveEntity> entities, List<WaveModifier> modifiers, List
         }
 
         entity.getPersistentData().putString("gateways.owner", gate.getUUID().toString());
-        entity.moveTo(spawnPos.x(), spawnPos.y(), spawnPos.z(), level.random.nextFloat() * 360, level.random.nextFloat() * 360);
+        entity.snapTo(spawnPos.x(), spawnPos.y(), spawnPos.z(), level.random.nextFloat() * 360, level.random.nextFloat() * 360);
 
         entity.getPassengersAndSelf().filter(e -> e instanceof LivingEntity).map(LivingEntity.class::cast).forEach(e -> {
             wave.modifiers.forEach(m -> m.apply(e, gate));
