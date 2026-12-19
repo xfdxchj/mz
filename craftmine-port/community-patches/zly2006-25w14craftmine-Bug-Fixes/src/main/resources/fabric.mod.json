@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "craftmine-fixes",
+  "version": "${version}",
+  "name": "craftmine-fixes",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "LGPL-3.0-only",
+  "icon": "assets/craftminefixes/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.github.zly2006.craftminefixes.CraftmineFixes"
+    ],
+    "preLaunch": [
+      "com.github.zly2006.craftminefixes.PreLaunch"
+    ]
+  },
+  "mixins": [
+    "craftmine_fixes.mixins.json"
+  ],
+  "accessWidener": "craftmine-fixes.accesswidener",
+  "depends": {
+    "minecraft": "1.21.6-alpha.25.14.craftmine",
+    "fabric-api": "*"
+  }
+}
