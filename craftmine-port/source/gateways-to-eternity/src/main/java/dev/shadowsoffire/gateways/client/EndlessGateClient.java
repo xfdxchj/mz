@@ -2,7 +2,6 @@ package dev.shadowsoffire.gateways.client;
 
 import java.util.List;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import dev.shadowsoffire.apothic_attributes.api.AttributeHelper;
@@ -173,7 +172,6 @@ public class EndlessGateClient {
         PoseStack pose = gfx.pose();
         int color = gate.getGateway().color().getValue();
         int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
-        RenderSystem.setShaderColor(r / 255F, g / 255F, b / 255F, 1.0F);
 
         int wave = gate.getWave() + 1;
         int enemies = gate.getActiveEnemies();
@@ -214,7 +212,6 @@ public class EndlessGateClient {
             }
         }
 
-        RenderSystem.setShaderColor(1, 1, 1, 1);
         Font font = Minecraft.getInstance().font;
 
         Component component = Component.literal(gate.getCustomName().getString()).withStyle(ChatFormatting.GOLD, ChatFormatting.UNDERLINE);
