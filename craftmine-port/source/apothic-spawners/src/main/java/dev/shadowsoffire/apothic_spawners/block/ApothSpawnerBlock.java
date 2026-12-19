@@ -50,11 +50,11 @@ public class ApothSpawnerBlock extends SpawnerBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         ItemStack s = new ItemStack(this);
         BlockEntity te = level.getBlockEntity(pos);
-        if (te != null) {
-            te.saveToItem(s, level.registryAccess());
+        if (includeData && te != null) {
+            s.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(te.saveWithId(level.registryAccess())));
         }
         return s;
     }
@@ -88,7 +88,7 @@ public class ApothSpawnerBlock extends SpawnerBlock {
     @Override
     @Deprecated
     public List<ItemStack> getDrops(BlockState state, Builder params) {
-        ItemStack tool = params.getParameter(LootContextParams.TOOL);
+        ItemStack tool = java.util.Optional.ofNullable(params.getOptionalParameter(LootContextParams.TOOL)).orElse(ItemStack.EMPTY);
         Optional<Reference<Enchantment>> silkTouch = params.getLevel().holder(Enchantments.SILK_TOUCH);
 
         if (silkTouch.isPresent() && ASConfig.spawnerSilkLevel != -1 && tool.getEnchantmentLevel(silkTouch.get()) >= ASConfig.spawnerSilkLevel) {
@@ -101,7 +101,7 @@ public class ApothSpawnerBlock extends SpawnerBlock {
                     spawner.getSpawner().nextSpawnData = null;
                     spawner.getSpawner().spawnDelay = 0;
                 }
-                te.saveToItem(s, params.getLevel().registryAccess());
+                s.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(te.saveWithId(params.getLevel().registryAccess())));
             }
             return List.of(s);
         }
@@ -137,16 +137,16 @@ public class ApothSpawnerBlock extends SpawnerBlock {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
         if (stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
             if (Screen.hasShiftDown()) {
                 CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
                 ApothSpawnerTile tooltipTile = new ApothSpawnerTile(BlockPos.ZERO, Blocks.SPAWNER.defaultBlockState());
                 data.loadInto(tooltipTile, context.registries());
-                SpawnerStats.generateTooltip(tooltipTile, tooltip::add);
+                SpawnerStats.generateTooltip(tooltipTile, tooltip);
             }
             else {
-                tooltip.add(ApothicSpawners.lang("misc", "shift_stats").withStyle(ChatFormatting.GRAY));
+                tooltip.accept(ApothicSpawners.lang("misc", "shift_stats").withStyle(ChatFormatting.GRAY));
             }
         }
     }
