@@ -31,7 +31,7 @@ public class BakedMultiPartRenderers {
 		renderers.put(NagaSegment.RENDERER, new LazyLoadedValue<>(() -> new NagaSegmentRenderer<>(context, new NagaModel<>(context.bakeLayer(TFModelLayers.NAGA_BODY)))));
 	}
 
-	public static EntityRenderer<?> lookup(ResourceLocation location) {
+	public static EntityRenderer<?, ?> lookup(ResourceLocation location) {
 		return renderers.get(location).get();
 	}
 }
