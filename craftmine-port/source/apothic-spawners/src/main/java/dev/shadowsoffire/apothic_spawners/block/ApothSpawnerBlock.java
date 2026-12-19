@@ -137,21 +137,6 @@ public class ApothSpawnerBlock extends SpawnerBlock {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
-        if (stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
-            if (Screen.hasShiftDown()) {
-                CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
-                ApothSpawnerTile tooltipTile = new ApothSpawnerTile(BlockPos.ZERO, Blocks.SPAWNER.defaultBlockState());
-                data.loadInto(tooltipTile, context.registries());
-                SpawnerStats.generateTooltip(tooltipTile, tooltip);
-            }
-            else {
-                tooltip.accept(ApothicSpawners.lang("misc", "shift_stats").withStyle(ChatFormatting.GRAY));
-            }
-        }
-    }
-
-    @Override
     public Item asItem() {
         return Items.SPAWNER;
     }
@@ -161,7 +146,7 @@ public class ApothSpawnerBlock extends SpawnerBlock {
      * In the unstable state, the spawner will cause a larger explosion, spawn many of the contained entity, and spawn a loot table.
      */
     @Override
-    public void onBlockExploded(BlockState state, Level level, BlockPos pos, Explosion explosion) {
+    public void wasExploded(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos, Explosion explosion) {
         if (level.getBlockEntity(pos) instanceof ApothSpawnerTile tile && !tile.isUnstable()) {
             tile.beginInstability();
         }
