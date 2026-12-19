@@ -111,8 +111,8 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
 
     @Override
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        CompoundTag stats = tag.getCompound("stats");
-        for (String key : stats.getAllKeys()) {
+        CompoundTag stats = tag.getCompound("stats").orElseGet(CompoundTag::new);
+        for (String key : stats.keySet()) {
             SpawnerStat<?> stat = SpawnerStats.REGISTRY.get(ResourceLocation.tryParse(key));
             if (stat != null) {
                 Tag value = stats.get(key);
@@ -127,9 +127,9 @@ public class ApothSpawnerTile extends SpawnerBlockEntity {
         }
 
         if (tag.contains("modified")) {
-            this.hasBeenModified = tag.getBoolean("modified");
+            this.hasBeenModified = tag.getBoolean("modified").orElse(false);
         }
-        this.unstableTicks = tag.contains("unstable_ticks") ? tag.getInt("unstable_ticks") : -1;
+        this.unstableTicks = tag.contains("unstable_ticks") ? tag.getInt("unstable_ticks").orElse(-1) : -1;
         this.capturedSpawnData = tag.contains("captured_spawn_data")
             ? SpawnData.CODEC.parse(NbtOps.INSTANCE, tag.get("captured_spawn_data"))
                 .resultOrPartial(msg -> ApothicSpawners.LOGGER.warn("Invalid captured_spawn_data: {}", msg))
