@@ -125,8 +125,8 @@ public class FilteringShelfBlock extends ChiseledBookShelfBlock implements Encha
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
-        tooltip.add(TooltipUtil.lang("info", "filtering_shelf").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
+        tooltip.accept(TooltipUtil.lang("info", "filtering_shelf").withStyle(ChatFormatting.GRAY));
     }
 
     public static boolean canInsert(ItemStack stack) {
