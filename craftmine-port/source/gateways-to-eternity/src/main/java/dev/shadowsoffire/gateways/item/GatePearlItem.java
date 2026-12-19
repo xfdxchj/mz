@@ -116,7 +116,9 @@ public class GatePearlItem extends Item implements ITabFiller, SpecialTooltipIte
             tooltip.accept(Gateways.lang("text", "errored_gate_pearl", holder.getId().toString()));
         }
         else if (FMLEnvironment.dist.isClient()) {
-            holder.get().appendPearlTooltip(ctx, tooltip, flag);
+            java.util.List<Component> lines = new java.util.ArrayList<>();
+            holder.get().appendPearlTooltip(ctx, lines, flag);
+            lines.forEach(tooltip);
         }
     }
 
