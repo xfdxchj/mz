@@ -86,7 +86,7 @@ public class ASEvents {
 
     @SubscribeEvent
     public void handleEchoing(LivingDropsEvent e) throws Throwable {
-        int echoes = e.getEntity().getPersistentData().getInt(SpawnerStats.ECHOING.getId().toString());
+        int echoes = e.getEntity().getPersistentData().getInt(SpawnerStats.ECHOING.getId().toString()).orElse(0);
         if (echoes > 0) {
             e.getEntity().captureDrops(new ArrayList<>());
             for (int i = 0; i < echoes; i++) {
@@ -98,7 +98,7 @@ public class ASEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void handleEchoingXp(LivingExperienceDropEvent e) {
-        int echoes = e.getEntity().getPersistentData().getInt(SpawnerStats.ECHOING.getId().toString());
+        int echoes = e.getEntity().getPersistentData().getInt(SpawnerStats.ECHOING.getId().toString()).orElse(0);
         if (echoes > 0) {
             e.setDroppedExperience(e.getDroppedExperience() * (1 + echoes));
         }
@@ -131,7 +131,7 @@ public class ASEvents {
     @SubscribeEvent
     public void tickDumbMobs(EntityTickEvent.Pre e) {
         if (e.getEntity() instanceof Mob mob) {
-            if (!mob.level().isClientSide && mob.isNoAi() && mob.getPersistentData().getBoolean("apotheosis:movable")) {
+            if (!mob.level().isClientSide && mob.isNoAi() && mob.getPersistentData().getBoolean("apotheosis:movable").orElse(false)) {
                 mob.setNoAi(false);
                 mob.travel(new Vec3(mob.xxa, mob.zza, mob.yya));
                 mob.setNoAi(true);
@@ -141,7 +141,7 @@ public class ASEvents {
 
     @SubscribeEvent
     public void dumbMobsCantTeleport(EntityTeleportEvent e) {
-        if (e.getEntity().getPersistentData().getBoolean("apotheosis:movable")) {
+        if (e.getEntity().getPersistentData().getBoolean("apotheosis:movable").orElse(false)) {
             e.setCanceled(true);
         }
     }
@@ -166,7 +166,7 @@ public class ASEvents {
     @SubscribeEvent
     public void split(MobSplitEvent e) {
         if (e.getParent().isNoAi()) {
-            boolean isMoveable = e.getParent().getPersistentData().getBoolean("apotheosis:movable");
+            boolean isMoveable = e.getParent().getPersistentData().getBoolean("apotheosis:movable").orElse(false);
             if (isMoveable) {
                 e.getChildren().forEach(mob -> mob.getPersistentData().putBoolean("apotheosis:movable", true));
             }
