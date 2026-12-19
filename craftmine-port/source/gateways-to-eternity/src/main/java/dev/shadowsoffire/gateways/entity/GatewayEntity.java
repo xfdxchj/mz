@@ -564,7 +564,6 @@ public abstract class GatewayEntity extends Entity implements IEntityWithComplex
         GatewayTickableSound.startGatewaySound(this);
     }
 
-    @Override
     protected int getPermissionLevel() {
         return 2;
     }
