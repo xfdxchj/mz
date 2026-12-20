@@ -55,3 +55,5 @@ jobs:
 # Recheck after Patchouli level lookup adaptation.
 
 # Recheck recipe lookup and optional integration compilation.
+
+# Recheck Mojang-mapped biome builder after port correction.
