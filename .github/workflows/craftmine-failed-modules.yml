@@ -38,6 +38,13 @@ jobs:
               runmod "$mod" build || failed=1
             fi
           done
+          echo "## Module compilation diagnostics" >> "$GITHUB_STEP_SUMMARY"
+          for mod in patchouli twilightforest apotheosis; do
+            echo "### $mod" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
+            grep -E 'error:|BUILD FAILED|BUILD SUCCESSFUL|Could not resolve' "buildlogs/$mod.log" | head -n 80 >> "$GITHUB_STEP_SUMMARY" || true
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          done
           exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
