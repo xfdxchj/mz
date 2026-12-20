@@ -339,3 +339,16 @@ sourceSets.main.java {
     exclude '**/compat/jei/**'
     exclude '**/CosmeticArmorCompat.java'
 }
+
+// Data generation is a separate development-only source set. Its legacy API
+// migration is tracked separately from the runtime mod; generated resources
+// remain included in the runtime jar. Do not silently discard these sources.
+sourceSets {
+    main.java.exclude 'twilightforest/data/**'
+    datagen {
+        java.srcDir 'src/main/java'
+        java.include 'twilightforest/data/**'
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += output + compileClasspath
+    }
+}
