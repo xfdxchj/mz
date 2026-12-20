@@ -5,7 +5,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.InteractionHand;
 
 import net.minecraft.world.effect.MobEffectInstance;
@@ -55,7 +55,7 @@ public class BrittleFlaskItem extends Item {
 
 	@Override
 	public int getBarColor(ItemStack stack) {
-		return FastColor.ARGB32.opaque(stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY).potion().getColor());
+		return ARGB.opaque(stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY).potion().getColor());
 	}
 
 	@Override
