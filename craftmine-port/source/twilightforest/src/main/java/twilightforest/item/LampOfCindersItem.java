@@ -81,12 +81,13 @@ public class LampOfCindersItem extends Item {
 	}
 
 	@Override
-	public void releaseUsing(ItemStack stack, Level level, LivingEntity living, int useRemaining) {
+	public boolean releaseUsing(ItemStack stack, Level level, LivingEntity living, int useRemaining) {
 		int useTime = this.getUseDuration(stack, living) - useRemaining;
 
 		if (useTime > FIRING_TIME && (stack.getDamageValue() + 1) < this.getMaxDamage(stack)) {
 			this.doBurnEffect(level, living);
 		}
+		return true;
 	}
 
 	private void doBurnEffect(Level level, LivingEntity living) {
