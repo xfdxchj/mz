@@ -10,7 +10,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
@@ -72,13 +71,8 @@ public class NeoForgeClientInitializer {
 		}
 	}
 
-	@SubscribeEvent
-	public static void modelRegistry(ModelEvent.RegisterAdditional e) {
-		getBookModels()
-				.stream()
-				
-				.forEach(e::register);
-	}
+	// Legacy RegisterAdditional no longer exists. Custom per-book models require
+	// migration to the new item-model system; the default item definition remains available.
 
 	@SubscribeEvent
 	public static void registerReloadListeners(AddClientReloadListenersEvent e) {
