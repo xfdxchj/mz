@@ -22,4 +22,5 @@ plugins {
 }
 
 rootProject.name = 'Patchouli'
-include("Xplat", "Fabric", "NeoForge")
+// This port targets NeoForge; the Fabric implementation uses a different API.
+include("Xplat", "NeoForge")
