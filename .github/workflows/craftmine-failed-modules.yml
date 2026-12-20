@@ -94,3 +94,5 @@ jobs:
 # Recheck Twilight Forest item interaction result migration.
 
 # Recheck Twilight item interaction, tooltip and release API changes.
+
+# Validate server inventory tick API migration.
