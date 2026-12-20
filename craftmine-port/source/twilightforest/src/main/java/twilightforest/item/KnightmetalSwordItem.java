@@ -3,14 +3,14 @@ package twilightforest.item;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 
-public class KnightmetalSwordItem extends SwordItem {
+public class KnightmetalSwordItem extends Item {
 
-	public KnightmetalSwordItem(Tier material, Properties properties) {
-		super(material, properties);
+	public KnightmetalSwordItem(ToolMaterial material, Properties properties) {
+		super(properties);
 	}
 
 	@Override
