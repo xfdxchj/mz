@@ -1,11 +1,6 @@
 name: Community Craftmine NeoForge Patch Build
 
 on:
-  push:
-    branches: [craftmine-community-patches-port]
-    paths:
-      - "craftmine-port/source/**"
-      - ".github/workflows/community-patch-port.yml"
   workflow_dispatch:
 
 permissions:
