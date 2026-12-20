@@ -1,5 +1,7 @@
 package twilightforest.item;
 
+import net.minecraft.world.InteractionResult;
+
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
