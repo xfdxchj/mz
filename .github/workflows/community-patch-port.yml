@@ -35,10 +35,10 @@ jobs:
             echo "===== $mod: $* ====="
             (cd "craftmine-port/source/$mod" && gradle --no-daemon --console=plain "$@") 2>&1 | tee "buildlogs/$mod.log"
           }
+          runmod patchouli :NeoForge:publishToMavenLocal || failed=1
           for mod in placebo curios apothic-attributes apothic-spawners apothic-enchanting gateways-to-eternity; do
             runmod "$mod" publishToMavenLocal || failed=1
           done
-          runmod patchouli :NeoForge:publishToMavenLocal || failed=1
           runmod twilightforest publishToMavenLocal || failed=1
           runmod apotheosis compileJava jar || failed=1
           runmod craftminecore compileJava jar || failed=1
