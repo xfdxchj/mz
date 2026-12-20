@@ -5,7 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -36,12 +36,12 @@ public class ZombieWandItem extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 
 		ItemStack stack = player.getItemInHand(hand);
 
 		if (stack.getDamageValue() == stack.getMaxDamage() && !player.getAbilities().instabuild) {
-			return InteractionResultHolder.fail(stack);
+			return InteractionResult.FAIL;
 		}
 
 		if (!level.isClientSide()) {
@@ -52,7 +52,7 @@ public class ZombieWandItem extends Item {
 				LoyalZombie zombie = TFEntities.LOYAL_ZOMBIE.get().create(level);
 				zombie.moveTo(result.getLocation());
 				if (!level.noCollision(zombie, zombie.getBoundingBox())) {
-					return InteractionResultHolder.pass(stack);
+					return InteractionResult.PASS;
 				}
 				zombie.spawnAnim();
 				zombie.setTame(true, false);
@@ -71,7 +71,7 @@ public class ZombieWandItem extends Item {
 			}
 		}
 
-		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 
