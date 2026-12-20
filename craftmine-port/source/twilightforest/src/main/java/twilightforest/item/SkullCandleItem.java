@@ -6,10 +6,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Equipable;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.TooltipFlag;
@@ -22,19 +22,19 @@ import twilightforest.block.AbstractSkullCandleBlock;
 
 import java.util.List;
 
-public class SkullCandleItem extends StandingAndWallBlockItem implements Equipable {
+public class SkullCandleItem extends StandingAndWallBlockItem {
 
 	public SkullCandleItem(AbstractSkullCandleBlock floor, AbstractSkullCandleBlock wall, Properties properties) {
 		super(floor, wall, properties, Direction.DOWN);
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, java.util.function.Consumer<Component> tooltip, net.minecraft.world.item.component.TooltipDisplay display, TooltipFlag flag) {
 		CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
 		if (data != null && !data.isEmpty()) {
 			CompoundTag tag = data.copyTag();
 			if (tag.contains("CandleColor") && tag.contains("CandleAmount")) {
-				tooltip.add(
+				tooltip.accept(
 					Component.translatable(tag.getInt("CandleAmount") > 1 ?
 								"item.twilightforest.skull_candle.desc.multiple" :
 								"item.twilightforest.skull_candle.desc",
@@ -46,14 +46,13 @@ public class SkullCandleItem extends StandingAndWallBlockItem implements Equipab
 		}
 	}
 
-	@Override
 	public EquipmentSlot getEquipmentSlot() {
 		return EquipmentSlot.HEAD;
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-		return this.swapWithEquipmentSlot(this, level, player, hand);
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
+		return super.use(level, player, hand);
 	}
 
 	@Override

@@ -5,7 +5,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -93,7 +92,7 @@ public class ChainBlockItem extends Item {
 		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
 		if (server != null) {
 			int destruction = stack.getEnchantmentLevel(server.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(TFEnchantments.DESTRUCTION));
-			if (destruction > 0) return this.getHarvestLevel(destruction).incorrectBlocksForDrops().isForBlock(state.getBlock());
+			if (destruction > 0) return !state.is(this.getHarvestLevel(destruction).incorrectBlocksForDrops());
 		}
 		return false;
 	}
