@@ -37,7 +37,7 @@ public class ParticleGenerator extends ParticleDescriptionProvider {
 
 			@Override
 			public ResourceLocation next() {
-				ResourceLocation texture = ResourceLocation.withDefaultNamespace("sga_" + Character.toString('a' + this.counter));
+				ResourceLocation texture = ResourceLocation.withDefaultNamespace("sga_" + Character.toString((char) ('a' + this.counter)));
 				this.counter++;
 				return texture;
 			}
