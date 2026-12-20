@@ -134,7 +134,6 @@ public class TFMagicMapData extends MapItemSavedData {
 			} else if (!conquered) {
 				this.conqueredStructures.remove(conqueredID);
 			}
-		}
 	}
 
 	public record DecorationHolder(String id, MapDecoration decoration) {
