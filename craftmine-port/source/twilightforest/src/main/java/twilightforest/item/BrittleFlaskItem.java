@@ -1,5 +1,7 @@
 package twilightforest.item;
 
+import net.minecraft.world.InteractionResult;
+
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
