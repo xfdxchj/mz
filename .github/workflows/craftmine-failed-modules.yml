@@ -45,6 +45,10 @@ jobs:
             fi
           done
           echo "===== Craftmine mapped API diagnostics ====="
+          find "$HOME/.gradle/caches" -type f -name '*.jar' | grep -E '(neoforge|neoform|minecraft-merged)' > buildlogs/model-classpath.txt || true
+          while IFS= read -r jar; do
+            jar tf "$jar" 2>/dev/null | grep -E '(^net/neoforged/neoforge/client/model/.*(Model|Geometry|Quad).*class$|^net/minecraft/client/(renderer/block/model|resources/model)/.*(Model|Quad).*class$|^net/minecraft/world/entity/animal/sheep/Sheep.class$)' | sed "s|^|$jar:|" >> buildlogs/model-api-inventory.txt || true
+          done < buildlogs/model-classpath.txt
           find "$HOME/.gradle/caches" -type f -name '*25w14craftmine*.jar' -print | head -n 30
           mapped_jar="$(find "$HOME/.gradle/caches" -type f -name 'minecraft-merged-25w14craftmine-loom*.jar' -print -quit)"
           if [ -n "$mapped_jar" ]; then
