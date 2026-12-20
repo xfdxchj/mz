@@ -53,3 +53,5 @@ jobs:
           path: buildlogs/
 
 # Recheck after Patchouli level lookup adaptation.
+
+# Recheck recipe lookup and optional integration compilation.
