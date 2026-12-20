@@ -1,5 +1,7 @@
 package twilightforest.item;
 
+import net.minecraft.world.InteractionResult;
+
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,7 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
@@ -34,11 +36,11 @@ public class HugeLilyPadItem extends PlaceOnWaterBlockItem {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		ItemStack itemstack = player.getItemInHand(hand);
 		BlockHitResult raytraceresult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
 		if (raytraceresult.getType() == HitResult.Type.MISS) {
-			return InteractionResultHolder.pass(itemstack);
+			return InteractionResult.PASS;
 		} else {
 			if (raytraceresult.getType() == HitResult.Type.BLOCK) {
 				BlockPos blockpos = raytraceresult.getBlockPos();
@@ -49,7 +51,7 @@ public class HugeLilyPadItem extends PlaceOnWaterBlockItem {
 					|| !level.mayInteract(player, blockpos.south()) || !player.mayUseItemAt(blockpos.relative(direction).south(), direction, itemstack)
 					|| !level.mayInteract(player, blockpos.east().south()) || !player.mayUseItemAt(blockpos.relative(direction).east().south(), direction, itemstack)
 				) {
-					return InteractionResultHolder.fail(itemstack);
+					return InteractionResult.FAIL;
 				}
 
 				BlockPos blockpos1 = blockpos.above();
@@ -79,11 +81,11 @@ public class HugeLilyPadItem extends PlaceOnWaterBlockItem {
 
 					player.awardStat(Stats.ITEM_USED.get(this));
 					level.playSound(player, blockpos, SoundEvents.LILY_PAD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
-					return InteractionResultHolder.success(itemstack);
+					return InteractionResult.SUCCESS;
 				}
 			}
 
-			return InteractionResultHolder.fail(itemstack);
+			return InteractionResult.FAIL;
 		}
 	}
 }

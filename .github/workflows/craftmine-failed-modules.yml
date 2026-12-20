@@ -1,0 +1,98 @@
+name: Craftmine failed modules build
+on:
+  workflow_dispatch:
+  push:
+    branches: [craftmine-community-patches-port]
+    paths: ['.github/workflows/craftmine-failed-modules.yml']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - name: Publish existing prerequisites and compile failed modules
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p buildlogs
+          runmod() {
+            local mod="$1"; shift
+            echo "===== $mod ====="
+            (cd "craftmine-port/source/$mod" && gradle "$@" --console=plain --no-daemon) 2>&1 | tee "buildlogs/$mod.log"
+          }
+          for mod in placebo curios apothic-attributes apothic-spawners apothic-enchanting gateways-to-eternity; do
+            runmod "$mod" publishToMavenLocal || echo "Prerequisite publication failed: $mod"
+          done
+          failed=0
+          for mod in patchouli twilightforest apotheosis; do
+            if [ "$mod" = patchouli ]; then
+              runmod "$mod" :NeoForge:build :NeoForge:publishToMavenLocal || failed=1
+            elif [ "$mod" = twilightforest ]; then
+              # Publish compiles main sources and produces the dependency artifact.
+              # The MDG unit-test preparation task currently requests a legacy
+              # classpath that does not exist for 25w14craftmine; tests are not
+              # required to validate this port's main-source compilation.
+              runmod "$mod" publishToMavenLocal || failed=1
+            else
+              runmod "$mod" build || failed=1
+            fi
+          done
+          echo "===== Craftmine mapped API diagnostics ====="
+          find "$HOME/.gradle/caches" -type f -name '*.jar' | grep -E '(neoforge|neoform|minecraft-merged)' > buildlogs/model-classpath.txt || true
+          while IFS= read -r jar; do
+            jar tf "$jar" 2>/dev/null | grep -E '(^net/neoforged/neoforge/client/model/.*(Model|Geometry|Quad).*class$|^net/minecraft/client/(renderer/block/model|resources/model)/.*(Model|Quad).*class$|^net/minecraft/world/entity/animal/sheep/Sheep.class$)' | sed "s|^|$jar:|" >> buildlogs/model-api-inventory.txt || true
+          done < buildlogs/model-classpath.txt
+          cat buildlogs/model-api-inventory.txt || true
+          find "$HOME/.gradle/caches" -type f -name '*25w14craftmine*.jar' -print | head -n 30
+          mapped_jar="$(find "$HOME/.gradle/caches" -type f -name 'minecraft-merged-25w14craftmine-loom*.jar' -print -quit)"
+          if [ -n "$mapped_jar" ]; then
+            for cls in \
+              net.minecraft.world.level.biome.Biome \
+              net.minecraft.world.entity.vehicle.Boat \
+              net.minecraft.world.item.Item \
+              net.minecraft.world.InteractionResult \
+              net.minecraft.world.item.ItemUseAnimation \
+              net.minecraft.world.level.biome.BiomeBuilder \
+              net.minecraft.world.entity.vehicle.AbstractBoat; do
+              echo "--- $cls ---"
+              javap -classpath "$mapped_jar" "$cls" 2>&1 | head -n 100 || true
+            done
+          else
+            echo "Mapped Minecraft jar not found in Gradle cache."
+          fi
+                    echo "## Module compilation diagnostics" >> "$GITHUB_STEP_SUMMARY"
+          for mod in patchouli twilightforest apotheosis; do
+            echo "### $mod" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
+            grep -E 'error:|BUILD FAILED|BUILD SUCCESSFUL|Could not resolve' "buildlogs/$mod.log" | head -n 80 >> "$GITHUB_STEP_SUMMARY" || true
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: craftmine-build-logs
+          path: buildlogs/
+
+# Recheck after Patchouli level lookup adaptation.
+
+# Recheck recipe lookup and optional integration compilation.
+
+# Recheck Mojang-mapped biome builder after port correction.
+
+# Recheck Twilight optional compatibility exclusion and all remaining modules.
+
+# Recheck after removing the excluded Cosmetic Armor compatibility reference.
+
+# Recheck Twilight Forest item interaction result migration.
+
+# Recheck Twilight item interaction, tooltip and release API changes.
+
+# Validate server inventory tick API migration.

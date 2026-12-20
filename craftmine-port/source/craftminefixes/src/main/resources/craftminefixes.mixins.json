@@ -12,7 +12,22 @@
     "TheGameDebugMixin",
     "ServerGamePacketListenerImplMixin",
     "ServerHibernateConfigPacketListenerImplMixin",
-    "ServerLessCommonPacketListenerImplAccessor"
+    "ServerLessCommonPacketListenerImplAccessor",
+    "CommunityMineCraftingMenuMixin",
+    "CommunityServerPlayerTickMixin",
+    "CommunityServerLevelRespawnMixin",
+    "CommunityPetAngerMixin",
+    "CommunityServerLevelMineCleanupMixin",
+    "CommunityResultSlotMixin",
+    "CommunityServerGamePacketListenerRespawnMixin",
+    "CommunityShieldItemMixin",
+    "CommunityWorldEffectsMixin",
+    "CommunityWorldEffectBuilderMixin",
+    "CommunityServerPlayerSoulLinkMixin",
+    "CommunityWardenMixin",
+    "CommunityPlayerUnlocksMixin",
+    "CommunityDimensionGeneratorMixin",
+    "CommunityMineCraftingMenuSoulLinkMixin"
   ],
   "client": [
     "ModelBlockRendererMixin",

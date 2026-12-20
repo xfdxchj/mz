@@ -1,7 +1,7 @@
 package twilightforest.item;
 
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -14,7 +14,7 @@ public class EssenceBerryItem extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+	public InteractionResult use(Level level, Player player, InteractionHand usedHand) {
 		ItemStack stack = player.getItemInHand(usedHand);
 		stack.consume(1, player);
 		if (!level.isClientSide) {
@@ -22,6 +22,6 @@ public class EssenceBerryItem extends Item {
 			level.addFreshEntity(orb);
 		}
 
-		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+		return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER);
 	}
 }

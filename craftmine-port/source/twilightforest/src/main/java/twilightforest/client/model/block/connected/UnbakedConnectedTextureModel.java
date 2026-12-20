@@ -75,10 +75,10 @@ public class UnbakedConnectedTextureModel extends AbstractUnbakedModel {
 		boolean cull = switch (direction) {
 			case DOWN -> from.y() == 0.0F;
 			case UP -> to.y() == 16.0F;
-			case NORTH -> from.x() == 0.0F;
-			case SOUTH -> to.x() == 16.0F;
-			case WEST -> from.z() == 0.0F;
-			case EAST -> to.z() == 16.0F;
+			case NORTH -> from.z() == 0.0F;
+			case SOUTH -> to.z() == 16.0F;
+			case WEST -> from.x() == 0.0F;
+			case EAST -> to.x() == 16.0F;
 		};
 
 		return cull ? direction : null;

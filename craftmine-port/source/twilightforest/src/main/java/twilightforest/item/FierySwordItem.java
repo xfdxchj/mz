@@ -5,25 +5,25 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 import java.util.List;
 
-public class FierySwordItem extends SwordItem {
+public class FierySwordItem extends Item {
 
-	public FierySwordItem(Tier toolMaterial, Properties properties) {
-		super(toolMaterial, properties);
+	public FierySwordItem(ToolMaterial toolMaterial, Properties properties) {
+		super(properties);
 	}
 
 	@Override
-	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-		boolean result = super.hurtEnemy(stack, target, attacker);
+	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		super.hurtEnemy(stack, target, attacker);
 
-		if (result && !target.level().isClientSide() && !target.fireImmune()) {
+		if (!target.level().isClientSide() && !target.fireImmune()) {
 			target.igniteForSeconds(15);
 		} else {
 			for (int var1 = 0; var1 < 20; ++var1) {
@@ -34,12 +34,11 @@ public class FierySwordItem extends SwordItem {
 			}
 		}
 
-		return result;
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		super.appendHoverText(stack, context, tooltip, flag);
-		tooltip.add(Component.translatable(this.getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
+	public void appendHoverText(ItemStack stack, TooltipContext context, java.util.function.Consumer<Component> tooltip, net.minecraft.world.item.component.TooltipDisplay display, TooltipFlag flag) {
+		super.appendHoverText(stack, context, tooltip, display, flag);
+		tooltip.accept(Component.translatable(this.getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
 	}
 }

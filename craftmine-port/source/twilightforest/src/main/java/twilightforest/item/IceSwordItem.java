@@ -2,22 +2,23 @@ package twilightforest.item;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 import net.neoforged.neoforge.network.PacketDistributor;
 import twilightforest.enchantment.ApplyFrostedEffect;
 import twilightforest.init.TFParticleType;
 import twilightforest.network.ParticlePacket;
 
-public class IceSwordItem extends SwordItem {
+public class IceSwordItem extends Item {
 
-	public IceSwordItem(Tier toolMaterial, Properties properties) {
-		super(toolMaterial, properties);
+	public IceSwordItem(ToolMaterial toolMaterial, Properties properties) {
+		super(properties);
 	}
 
 	@Override
-	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-		if (super.hurtEnemy(stack, target, attacker)) {
+	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		super.hurtEnemy(stack, target, attacker);
+		{
 			ApplyFrostedEffect.doChillAuraEffect(target, 200, 2, true);
 
 			ParticlePacket particlePacket = new ParticlePacket();
@@ -30,8 +31,6 @@ public class IceSwordItem extends SwordItem {
 			}
 			PacketDistributor.sendToPlayersTrackingEntity(target, particlePacket);
 
-			return true;
 		}
-		return false;
 	}
 }

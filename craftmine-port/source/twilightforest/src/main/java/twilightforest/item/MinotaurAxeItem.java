@@ -6,20 +6,16 @@ import net.minecraft.world.item.*;
 
 import java.util.List;
 
-public class MinotaurAxeItem extends AxeItem {
+public class MinotaurAxeItem extends Item {
 
-	public MinotaurAxeItem(Tier material, Properties properties) {
-		super(material, properties);
+	public MinotaurAxeItem(ToolMaterial material, Properties properties) {
+		super(properties);
 	}
 
-	@Override
-	public int getEnchantmentValue() {
-		return Tiers.GOLD.getEnchantmentValue();
-	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flags) {
-		super.appendHoverText(stack, context, tooltip, flags);
-		tooltip.add(Component.translatable("item.twilightforest.minotaur_axe.desc").withStyle(ChatFormatting.GRAY));
+	public void appendHoverText(ItemStack stack, TooltipContext context, java.util.function.Consumer<Component> tooltip, net.minecraft.world.item.component.TooltipDisplay display, TooltipFlag flags) {
+		super.appendHoverText(stack, context, tooltip, display, flags);
+		tooltip.accept(Component.translatable("item.twilightforest.minotaur_axe.desc").withStyle(ChatFormatting.GRAY));
 	}
 }

@@ -10,8 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
@@ -72,19 +71,14 @@ public class NeoForgeClientInitializer {
 		}
 	}
 
-	@SubscribeEvent
-	public static void modelRegistry(ModelEvent.RegisterAdditional e) {
-		getBookModels()
-				.stream()
-				
-				.forEach(e::register);
-	}
+	// Legacy RegisterAdditional no longer exists. Custom per-book models require
+	// migration to the new item-model system; the default item definition remains available.
 
 	@SubscribeEvent
-	public static void registerReloadListeners(RegisterClientReloadListenersEvent e) {
-		e.registerReloadListener(BookContentResourceListenerLoader.INSTANCE);
+	public static void registerReloadListeners(AddClientReloadListenersEvent e) {
+		e.addListener(ResourceLocation.fromNamespaceAndPath(PatchouliAPI.MOD_ID, "book_content"), BookContentResourceListenerLoader.INSTANCE);
 
-		e.registerReloadListener((ResourceManagerReloadListener) manager -> {
+		e.addListener(ResourceLocation.fromNamespaceAndPath(PatchouliAPI.MOD_ID, "book_reload"), (ResourceManagerReloadListener) manager -> {
 			if (Minecraft.getInstance().level != null) {
 				PatchouliAPI.LOGGER.info("Reloading resource pack-based books");
 				ClientBookRegistry.INSTANCE.reload();

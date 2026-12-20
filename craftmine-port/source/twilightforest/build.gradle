@@ -329,3 +329,13 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 build.dependsOn shadowJar
+
+// Optional integration APIs are not available for the Craftmine snapshot.
+// Keep these sources for a later compatibility port.
+sourceSets.main.java {
+    exclude '**/compat/jade/**'
+    exclude '**/compat/emi/**'
+    exclude '**/compat/rei/**'
+    exclude '**/compat/jei/**'
+    exclude '**/CosmeticArmorCompat.java'
+}
