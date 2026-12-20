@@ -1,5 +1,6 @@
 package twilightforest.item;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -13,6 +14,8 @@ public class MysticCrownItem extends Item {
 
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
-		return this.swapWithEquipmentSlot(this, level, player, hand);
+		var stack = player.getItemInHand(hand);
+		var equippable = stack.get(DataComponents.EQUIPPABLE);
+		return equippable == null ? InteractionResult.PASS : equippable.swapWithEquipmentSlot(stack, player);
 	}
 }
