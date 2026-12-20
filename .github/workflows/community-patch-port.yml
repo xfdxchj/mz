@@ -24,7 +24,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.2.1"
-      - name: Publish local prerequisites and build modules
+      - name: Build Twilight Forest and Apotheosis
         shell: bash
         run: |
           set -o pipefail
@@ -41,8 +41,6 @@ jobs:
           done
           runmod twilightforest publishToMavenLocal || failed=1
           runmod apotheosis compileJava jar || failed=1
-          runmod craftminecore compileJava jar || failed=1
-          runmod craftminefixes compileJava jar || failed=1
           exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
