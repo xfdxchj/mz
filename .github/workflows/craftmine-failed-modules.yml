@@ -53,9 +53,9 @@ jobs:
               net.minecraft.world.entity.vehicle.Boat \
               net.minecraft.world.item.Item \
               net.minecraft.world.InteractionResult \
-              net.minecraft.world.InteractionResultHolder \
-              net.minecraft.world.item.UseAnim \
-              'net.minecraft.world.level.biome.Biome$BiomeBuilder'; do
+              net.minecraft.world.item.ItemUseAnimation \
+              net.minecraft.world.level.biome.BiomeBuilder \
+              net.minecraft.world.entity.vehicle.AbstractBoat; do
               echo "--- $cls ---"
               javap -classpath "$mapped_jar" "$cls" 2>&1 | head -n 100 || true
             done
