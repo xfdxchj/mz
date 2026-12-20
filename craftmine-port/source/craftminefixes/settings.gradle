@@ -4,6 +4,4 @@ pluginManagement {
     }
 }
 
-plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
-}
+// CI supplies Java 21 via setup-java; no toolchain resolver is required.
