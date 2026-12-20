@@ -98,7 +98,7 @@ public class MoonwormQueenItem extends Item {
 
 
 	@Override
-	public void releaseUsing(ItemStack stack, Level level, LivingEntity living, int useRemaining) {
+	public boolean releaseUsing(ItemStack stack, Level level, LivingEntity living, int useRemaining) {
 		int useTime = this.getUseDuration(stack, living) - useRemaining;
 
 		if (!level.isClientSide() && useTime > FIRING_TIME && (stack.getDamageValue() + 1) < stack.getMaxDamage()) {
@@ -110,6 +110,7 @@ public class MoonwormQueenItem extends Item {
 			}
 		}
 
+		return true;
 	}
 
 	@Nonnull
