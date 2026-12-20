@@ -46,7 +46,7 @@ jobs:
           done
           echo "===== Craftmine mapped API diagnostics ====="
           find "$HOME/.gradle/caches" -type f -name '*25w14craftmine*.jar' -print | head -n 30
-          mapped_jar="$(find "$HOME/.gradle/caches" -type f -name 'minecraft-patched-25w14craftmine-merged.jar' -print -quit)"
+          mapped_jar="$(find "$HOME/.gradle/caches" -type f -name 'minecraft-merged-25w14craftmine-loom*.jar' -print -quit)"
           if [ -n "$mapped_jar" ]; then
             for cls in \
               net.minecraft.world.level.biome.Biome \
@@ -54,7 +54,8 @@ jobs:
               net.minecraft.world.item.Item \
               net.minecraft.world.InteractionResult \
               net.minecraft.world.InteractionResultHolder \
-              net.minecraft.world.item.UseAnim; do
+              net.minecraft.world.item.UseAnim \
+              'net.minecraft.world.level.biome.Biome$BiomeBuilder'; do
               echo "--- $cls ---"
               javap -classpath "$mapped_jar" "$cls" 2>&1 | head -n 100 || true
             done
