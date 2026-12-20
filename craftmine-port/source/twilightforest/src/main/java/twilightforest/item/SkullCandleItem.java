@@ -25,7 +25,7 @@ import java.util.List;
 public class SkullCandleItem extends StandingAndWallBlockItem {
 
 	public SkullCandleItem(AbstractSkullCandleBlock floor, AbstractSkullCandleBlock wall, Properties properties) {
-		super(floor, wall, properties, Direction.DOWN);
+		super(floor, wall, properties.component(DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(EquipmentSlot.HEAD).build()), Direction.DOWN);
 	}
 
 	@Override
@@ -35,11 +35,11 @@ public class SkullCandleItem extends StandingAndWallBlockItem {
 			CompoundTag tag = data.copyTag();
 			if (tag.contains("CandleColor") && tag.contains("CandleAmount")) {
 				tooltip.accept(
-					Component.translatable(tag.getInt("CandleAmount") > 1 ?
+					Component.translatable(tag.getInt("CandleAmount").orElse(0) > 1 ?
 								"item.twilightforest.skull_candle.desc.multiple" :
 								"item.twilightforest.skull_candle.desc",
-							String.valueOf(tag.getInt("CandleAmount")),
-							WordUtils.capitalize(AbstractSkullCandleBlock.CandleColors.colorFromInt(tag.getInt("CandleColor")).getSerializedName()
+							String.valueOf(tag.getInt("CandleAmount").orElse(0)),
+							WordUtils.capitalize(AbstractSkullCandleBlock.CandleColors.colorFromInt(tag.getInt("CandleColor").orElse(0)).getSerializedName()
 								.replace("\"", "").replace("_", " ")))
 						.withStyle(ChatFormatting.GRAY));
 			}
@@ -52,7 +52,9 @@ public class SkullCandleItem extends StandingAndWallBlockItem {
 
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
-		return super.use(level, player, hand);
+		var stack = player.getItemInHand(hand);
+		var equippable = stack.get(DataComponents.EQUIPPABLE);
+		return equippable != null ? equippable.swapWithEquipmentSlot(stack, player) : super.use(level, player, hand);
 	}
 
 	@Override
