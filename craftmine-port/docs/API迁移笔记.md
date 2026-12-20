@@ -85,3 +85,10 @@
 - 语言键：`mine.enter` = `Entering Mine in: %s seconds`、`minecraftlike.pack_name` = `Level %s`、`advancements.adventure.enter_a_mine.description` = `Enter a Mine`。
 - 神化阶段 `dev.shadowsoffire.apotheosis.tiers.WorldTier`：枚举 `HAVEN`、`FRONTIER`、`ASCENT`、`SUMMIT`、`PINNACLE`；`getTier(Player)` 读 `Attachments.WORLD_TIER`；`setTier(Player, WorldTier)` 发 `WorldTierPayload`、应用/移除 `TierAugment`（`Target.PLAYERS`）、`awardStat(WORLD_TIERS_ACTIVATED)`；解锁目前通过成就 `Apoth.Advancements.WORLD_TIER_*`（`isUnlocked`）；`AdventureConfig.enableManualWorldTierChanges=true`；`WorldTierCommand` / `WorldTierSelectScreen` 可手动切换。
 - 暮色森林传送门：`src/main/java/twilightforest/block/TFPortalBlock.java`（`tryToCreatePortal` line 152、`entityInside` line 214、`getPortalDestination` line 283），`src/main/java/twilightforest/events/ProgressionEvents.java:221-271`（`checkForPortalCreation` 在 line 267 调 `tryToCreatePortal`）。
+
+## 物品 API（1.21.5 基线，25w14craftmine 编译日志已确认）
+
+- `SwordItem`、`DiggerItem`、`PickaxeItem` 等旧硬编码工具类已删除；`Tier` 已改为 `ToolMaterial`。不要继续继承旧类，优先让自定义物品继承 `Item`，通过 `Item.Properties#sword` / `pickaxe` / `tool` 等方法写入工具数据组件。
+- 武器/工具行为由 `WEAPON`、`TOOL`、`ATTRIBUTE_MODIFIERS`、`MAX_DAMAGE`、`DAMAGE` 等数据组件承载；自定义物品如需额外行为，保留自定义 `Item` 子类，但不要依赖已删除的 `SwordItem` 静态辅助方法。
+- 1.21.5 交互结果已整合：`InteractionResultHolder<ItemStack>` 不再作为物品 `use` 的返回类型；按目标快照实际 `Item#use` 签名返回 `InteractionResult`，需要替换手持物品时用对应的成功结果携带新 `ItemStack`。`UseAnim` 也应按目标映射检查是否已改名，不能直接沿用 1.21.1 导入。
+- 参考：NeoForge 21.5 Porting Primer 的 “Weapons, Tools, and Armor” 章节。25w14craftmine 在此基础上还有额外 API 变化，最终以本机反编译源码和 CI 为准。
