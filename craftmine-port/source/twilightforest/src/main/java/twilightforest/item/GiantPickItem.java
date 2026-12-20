@@ -8,8 +8,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
+
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
@@ -21,10 +22,10 @@ import twilightforest.init.TFDataAttachments;
 
 import java.util.List;
 
-public class GiantPickItem extends PickaxeItem {
+public class GiantPickItem extends Item {
 
-	public GiantPickItem(Tier material, Properties properties) {
-		super(material, properties);
+	public GiantPickItem(ToolMaterial material, Properties properties) {
+		super(properties);
 	}
 
 	@Override
@@ -33,8 +34,11 @@ public class GiantPickItem extends PickaxeItem {
 		tooltip.accept(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
 	}
 
-	public static ItemAttributeModifiers createGiantAttributes(Tier tier, int damage, float speed) {
-		return PickaxeItem.createAttributes(tier, damage, speed)
+	public static ItemAttributeModifiers createGiantAttributes(ToolMaterial tier, int damage, float speed) {
+		return ItemAttributeModifiers.builder()
+			.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage + tier.attackDamageBonus(), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+			.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, speed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+			.build()
 			.withModifierAdded(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(TwilightForestMod.prefix("reach_modifier"), 2.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HAND)
 			.withModifierAdded(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(TwilightForestMod.prefix("range_modifier"), 2.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HAND);
 	}
