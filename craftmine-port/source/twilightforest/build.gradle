@@ -337,4 +337,5 @@ sourceSets.main.java {
     exclude '**/compat/emi/**'
     exclude '**/compat/rei/**'
     exclude '**/compat/jei/**'
+    exclude '**/CosmeticArmorCompat.java'
 }
