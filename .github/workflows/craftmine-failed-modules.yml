@@ -59,3 +59,5 @@ jobs:
 # Recheck Mojang-mapped biome builder after port correction.
 
 # Recheck Twilight optional compatibility exclusion and all remaining modules.
+
+# Recheck after removing the excluded Cosmetic Armor compatibility reference.
