@@ -617,7 +617,7 @@ public abstract class BiomeHelper {
 		return spawnInfo;
 	}
 
-	public static Biome.BiomeBuilder biomeWithDefaults(BiomeSpecialEffects.Builder biomeAmbience, MobSpawnSettings.Builder mobSpawnInfo, BiomeGenerationSettings.Builder biomeGenerationSettings) {
+	public static Biome.Builder biomeWithDefaults(BiomeSpecialEffects.Builder biomeAmbience, MobSpawnSettings.Builder mobSpawnInfo, BiomeGenerationSettings.Builder biomeGenerationSettings) {
 		return new Biome.Builder()
 			.hasPrecipitation(true)
 			.temperature(0.5F)
