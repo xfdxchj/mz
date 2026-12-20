@@ -1,5 +1,7 @@
 package twilightforest.item;
 
+import net.minecraft.world.InteractionResult;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
