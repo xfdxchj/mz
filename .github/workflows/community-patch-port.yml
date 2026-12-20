@@ -5,14 +5,19 @@ on:
     branches:
       - craftmine-community-patches-port
     paths:
-      - "craftmine-port/source/craftminefixes/**"
+      - "craftmine-port/source/**"
       - ".github/workflows/community-patch-port.yml"
 
 permissions:
   contents: read
 
 jobs:
-  craftminefixes:
+  compile:
+    name: ${{ matrix.module }}
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [placebo, curios, apothic-attributes, apothic-spawners, apothic-enchanting, gateways-to-eternity, craftminecore, craftminefixes, patchouli, twilightforest, apotheosis]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -25,5 +30,5 @@ jobs:
         with:
           gradle-version: "9.2.1"
       - name: Compile NeoForge patch module
-        working-directory: craftmine-port/source/craftminefixes
+        working-directory: craftmine-port/source/${{ matrix.module }}
         run: gradle --no-daemon --stacktrace --console=plain clean compileJava jar
