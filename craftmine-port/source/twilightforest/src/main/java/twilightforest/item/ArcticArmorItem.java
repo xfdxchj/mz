@@ -4,7 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
@@ -43,7 +43,7 @@ public class ArcticArmorItem extends ArmorItem {
 
 		@Override
 		public int getDefaultDyeColor(ItemStack stack) {
-			return FastColor.ARGB32.opaque(DyedItemColor.getOrDefault(stack, DEFAULT_COLOR));
+			return ARGB.opaque(DyedItemColor.getOrDefault(stack, DEFAULT_COLOR));
 		}
 	}
 }
