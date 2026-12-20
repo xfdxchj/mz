@@ -617,14 +617,43 @@ public abstract class BiomeHelper {
 		return spawnInfo;
 	}
 
-	public static Biome.BiomeBuilder biomeWithDefaults(BiomeSpecialEffects.Builder biomeAmbience, MobSpawnSettings.Builder mobSpawnInfo, BiomeGenerationSettings.Builder biomeGenerationSettings) {
-		return new Biome.BiomeBuilder()
-			.hasPrecipitation(true)
-			.temperature(0.5F)
-			.downfall(0.5F)
-			.specialEffects(biomeAmbience.build())
-			.mobSpawnSettings(mobSpawnInfo.build())
-			.generationSettings(biomeGenerationSettings.build())
-			.temperatureAdjustment(Biome.TemperatureModifier.NONE);
+	public static BiomeDefaultsBuilder biomeWithDefaults(BiomeSpecialEffects.Builder biomeAmbience, MobSpawnSettings.Builder mobSpawnInfo, BiomeGenerationSettings.Builder biomeGenerationSettings) {
+		return new BiomeDefaultsBuilder(biomeAmbience, mobSpawnInfo, biomeGenerationSettings);
+	}
+
+	// Compatibility builder for the removed vanilla Biome.BiomeBuilder.
+	public static final class BiomeDefaultsBuilder {
+		private final BiomeSpecialEffects.Builder effects;
+		private final MobSpawnSettings.Builder mobs;
+		private final BiomeGenerationSettings.Builder generation;
+		private boolean precipitation = true;
+		private float temperature = 0.5F;
+		private float downfall = 0.5F;
+
+		private BiomeDefaultsBuilder(BiomeSpecialEffects.Builder effects, MobSpawnSettings.Builder mobs, BiomeGenerationSettings.Builder generation) {
+			this.effects = effects;
+			this.mobs = mobs;
+			this.generation = generation;
+		}
+
+		public BiomeDefaultsBuilder hasPrecipitation(boolean value) {
+			this.precipitation = value;
+			return this;
+		}
+
+		public BiomeDefaultsBuilder temperature(float value) {
+			this.temperature = value;
+			return this;
+		}
+
+		public BiomeDefaultsBuilder downfall(float value) {
+			this.downfall = value;
+			return this;
+		}
+
+		public Biome build() {
+			return new Biome(new Biome.ClimateSettings(precipitation, temperature, Biome.TemperatureModifier.NONE, downfall),
+				effects.build(), generation.build(), mobs.build());
+		}
 	}
 }
