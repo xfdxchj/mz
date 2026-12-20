@@ -57,3 +57,5 @@ jobs:
 # Recheck recipe lookup and optional integration compilation.
 
 # Recheck Mojang-mapped biome builder after port correction.
+
+# Recheck Twilight optional compatibility exclusion and all remaining modules.
