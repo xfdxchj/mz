@@ -329,3 +329,11 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 build.dependsOn shadowJar
+
+// Optional integrations require separate 25w14craftmine-compatible APIs.
+// Keep their sources for later restoration; core gameplay does not require them.
+sourceSets.main.java {
+    exclude 'twilightforest/compat/jade/**'
+    exclude 'twilightforest/compat/emi/**'
+    exclude 'twilightforest/compat/CosmeticArmorCompat.java'
+}
