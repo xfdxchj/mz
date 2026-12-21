@@ -41,13 +41,13 @@ public class TwilightForestRenderInfo extends DimensionSpecialEffects {
 		if (player != null) {
 			Optional<ResourceKey<Biome>> biome = player.level().getBiome(player.blockPosition()).unwrapKey();
 			if (biome.isPresent()) {
-				boolean spooky = biome.get() == TFBiomes.SPOOKY_FOREST;
+				boolean spooky = biome.get().equals(TFBiomes.SPOOKY_FOREST);
 
 				if (player.position().y > 20 && !spooky) {
 					return false; // If player is above the dark forest then no need to make it so spooky. The darkwood leaves cover everything as low as y42.
 				}
 
-				return spooky || biome.get() == TFBiomes.DARK_FOREST || biome.get() == TFBiomes.DARK_FOREST_CENTER;
+				return spooky || biome.get().equals(TFBiomes.DARK_FOREST) || biome.get().equals(TFBiomes.DARK_FOREST_CENTER);
 			}
 		}
 
