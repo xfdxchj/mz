@@ -222,11 +222,14 @@ public class TravellersArmorItem extends ArmorItem implements TravellersModifiab
 		}
 
 		@Override
-		public @NotNull HumanoidModel<?> getHumanoidArmorModel(@NotNull LivingEntity living, @NotNull ItemStack stack, EquipmentSlot slot, @NotNull HumanoidModel<?> model) {
+		public @NotNull Model getHumanoidArmorModel(@NotNull ItemStack stack, @NotNull net.minecraft.client.resources.model.EquipmentClientInfo.LayerType layer, @NotNull Model model) {
+			var equippable = stack.get(DataComponents.EQUIPPABLE);
+			if (equippable == null) return model;
+			EquipmentSlot slot = equippable.slot();
 			ModelPart root = switch (slot) {
 				case HEAD -> this.getModelPart(TFModelLayers.TRAVELLERS_ARMOR_HELMET);
 				case CHEST -> {
-					ModelPart chestLayer = this.getModelPart(this.isModelSlim(living) ? TFModelLayers.TRAVELLERS_ARMOR_CHEST_GLOVES_SLIM : TFModelLayers.TRAVELLERS_ARMOR_CHEST_GLOVES);
+					ModelPart chestLayer = this.getModelPart(TFModelLayers.TRAVELLERS_ARMOR_CHEST_GLOVES);
 					chestLayer.getAllParts().forEach(part -> part.skipDraw = true);
 					boolean hasChestplate = stack.has(TFDataComponents.TRAVELLERS_HAS_CHESTPLATE);
 					boolean hasGloves = stack.has(TFDataComponents.TRAVELLERS_HAS_GLOVES);
@@ -240,7 +243,7 @@ public class TravellersArmorItem extends ArmorItem implements TravellersModifiab
 					ModelPart leggingsLayer = this.getModelPart(TFModelLayers.TRAVELLERS_ARMOR_LEGGINGS);
 					leggingsLayer.getAllParts().forEach(part -> part.skipDraw = true);
 					boolean hasWings = stack.has(TFDataComponents.TRAVELLERS_HAS_WINGS);
-					boolean hasBelt = stack.has(TFDataComponents.TRAVELLERS_HAS_BELT) || TravellersModifiersManager.hasTravellersModifier(living.registryAccess(), stack, TravellersModifiersManager.SWAP_HOTBAR_MODIFIER);
+					boolean hasBelt = stack.has(TFDataComponents.TRAVELLERS_HAS_BELT) || (net.minecraft.client.Minecraft.getInstance().level != null && TravellersModifiersManager.hasTravellersModifier(net.minecraft.client.Minecraft.getInstance().level.registryAccess(), stack, TravellersModifiersManager.SWAP_HOTBAR_MODIFIER));
 
 					TravellersWingsModel.skipBelt(leggingsLayer, !hasBelt);
 					TravellersWingsModel.skipWings(leggingsLayer, !hasWings);
