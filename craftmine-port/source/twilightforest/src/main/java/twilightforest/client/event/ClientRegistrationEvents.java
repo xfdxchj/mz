@@ -93,6 +93,7 @@ public class ClientRegistrationEvents {
 		bus.addListener(RegistrationEvents::cacheJarLids);
 		bus.addListener(RegistrationEvents::clientSetup);
 		bus.addListener(RegistrationEvents::registerAdditionalModels);
+		bus.addListener(RegistrationEvents::registerStandaloneModels);
 		bus.addListener(RegistrationEvents::registerClientReloadListeners);
 		bus.addListener(RegistrationEvents::registerDimEffects);
 		bus.addListener(RegistrationEvents::registerEntityRenderers);
@@ -141,6 +142,10 @@ public class ClientRegistrationEvents {
 
 		BakedModel defaultReactorDebrisModel = models.get(new ModelResourceLocation(ResourceLocation.withDefaultNamespace("netherrack"), ""));
 		models.put(new ModelResourceLocation(TwilightForestMod.prefix("reactor_debris"), ""), new ReactorDebrisModel(defaultReactorDebrisModel));
+	}
+
+	private static void registerStandaloneModels(ModelEvent.RegisterStandalone event) {
+		event.register(ShieldLayer.MODEL, net.neoforged.neoforge.client.model.standalone.StandaloneModelBaker.quadCollection());
 	}
 
 	private static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {

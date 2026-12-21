@@ -11,15 +11,14 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.Direction;
+import net.minecraft.client.resources.model.QuadCollection;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import org.apache.commons.lang3.ArrayUtils;
 import twilightforest.TwilightForestMod;
 import twilightforest.entity.boss.Lich;
 import twilightforest.init.TFDataAttachments;
@@ -27,7 +26,7 @@ import twilightforest.init.TFDataAttachments;
 public class ShieldLayer<S extends LivingEntityRenderState, M extends EntityModel<S>> extends RenderLayer<S, M> {
 
 	public static final ResourceLocation LOC = TwilightForestMod.prefix("item/shield");
-	private static final Direction[] DIRS = ArrayUtils.add(Direction.values(), null);
+	public static final StandaloneModelKey<QuadCollection> MODEL = new StandaloneModelKey<>(LOC);
 
 	public static ContextKey<Integer> SHIELD_COUNT_KEY = new ContextKey<>(TwilightForestMod.prefix("shield_count"));
 
@@ -68,16 +67,11 @@ public class ShieldLayer<S extends LivingEntityRenderState, M extends EntityMode
 			// push the shields outwards from the center of rotation
 			stack.translate(0.0F, 0.0F, -0.7F);
 
-			BakedModel model = Minecraft.getInstance().getModelManager().getStandaloneModel(LOC);
-			for (Direction dir : DIRS) {
-				ItemRenderer.renderQuadList(
-					stack,
-					buffer.getBuffer(Sheets.translucentItemSheet()),
-					model.getQuads(null, dir, Minecraft.getInstance().font.random, ModelData.EMPTY, Sheets.translucentItemSheet()),
-					new int[0],
-					0xF000F0,
-					OverlayTexture.NO_OVERLAY
-				);
+			QuadCollection model = Minecraft.getInstance().getModelManager().getStandaloneModel(MODEL);
+			if (model != null) {
+				ItemRenderer.renderItem(ItemDisplayContext.NONE, stack, buffer, 0xF000F0,
+					OverlayTexture.NO_OVERLAY, new int[0], model.getAll(), Sheets.translucentItemSheet(),
+					ItemStackRenderState.FoilType.NONE);
 			}
 
 			stack.popPose();
