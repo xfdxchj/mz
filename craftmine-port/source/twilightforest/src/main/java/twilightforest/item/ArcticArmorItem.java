@@ -15,7 +15,6 @@ import twilightforest.client.model.armor.TFArmorModel;
 import twilightforest.client.renderer.armor.TFSimpleArmorRenderer;
 import twilightforest.init.TFItems;
 
-import java.util.List;
 
 public class ArcticArmorItem extends ArmorItem {
 	private static final MutableComponent TOOLTIP = Component.translatable("item.twilightforest.arctic_armor.desc").withStyle(ChatFormatting.GRAY);
@@ -26,9 +25,9 @@ public class ArcticArmorItem extends ArmorItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		super.appendHoverText(stack, context, tooltip, flag);
-		tooltip.add(TOOLTIP);
+	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+		super.appendHoverText(stack, context, display, tooltip, flag);
+		tooltip.accept(TOOLTIP);
 	}
 
 	@Override
