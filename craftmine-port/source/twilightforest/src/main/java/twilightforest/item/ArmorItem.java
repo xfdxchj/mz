@@ -23,6 +23,7 @@ public class ArmorItem extends Item {
 		Type(ArmorType armorType) { this.armorType = armorType; }
 		public int getDurability(int multiplier) { return this.armorType.getDurability(multiplier); }
 		public EquipmentSlot getSlot() { return this.armorType.getSlot(); }
+		public ArmorType armorType() { return this.armorType; }
 	}
 
 	public ArmorItem(Holder<ArmorMaterial> material, Type type, Properties properties) {
@@ -31,16 +32,7 @@ public class ArmorItem extends Item {
 	}
 
 	private static Properties applyArmorProperties(ArmorMaterial material, Type type, Properties properties) {
-		return properties
-			.durability(type.getDurability(material.durability()))
-			.attributes(material.createAttributes(type.armorType))
-			.component(DataComponents.EQUIPPABLE, Equippable.builder(type.getSlot())
-				.setEquipSound(material.equipSound())
-				.setAsset(material.assetId())
-				.setDispensable(true)
-				.setSwappable(true)
-				.setDamageOnHurt(true)
-				.build());
+		return properties.humanoidArmor(material, type.armorType);
 	}
 
 	public EquipmentSlot getEquipmentSlot() {
