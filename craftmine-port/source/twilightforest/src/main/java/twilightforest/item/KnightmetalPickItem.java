@@ -3,16 +3,16 @@ package twilightforest.item;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.Tier;
+
+
 import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-public class KnightmetalPickItem extends PickaxeItem {
+public class KnightmetalPickItem extends net.minecraft.world.item.Item {
 
-	public KnightmetalPickItem(Tier material, Properties properties) {
-		super(material, properties);
+	public KnightmetalPickItem(net.minecraft.world.item.ToolMaterial material, Properties properties) {
+		super(properties);
 	}
 
 	@Override

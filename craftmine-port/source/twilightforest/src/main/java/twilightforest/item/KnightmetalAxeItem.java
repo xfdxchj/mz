@@ -2,17 +2,17 @@ package twilightforest.item;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.AxeItem;
+
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+
 import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-public class KnightmetalAxeItem extends AxeItem {
+public class KnightmetalAxeItem extends net.minecraft.world.item.Item {
 
-	public KnightmetalAxeItem(Tier material, Properties properties) {
-		super(material, properties);
+	public KnightmetalAxeItem(net.minecraft.world.item.ToolMaterial material, Properties properties) {
+		super(properties);
 	}
 
 	@Override

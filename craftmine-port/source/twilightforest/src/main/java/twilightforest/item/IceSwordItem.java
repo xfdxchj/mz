@@ -2,17 +2,17 @@ package twilightforest.item;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
+
+
 import net.neoforged.neoforge.network.PacketDistributor;
 import twilightforest.enchantment.ApplyFrostedEffect;
 import twilightforest.init.TFParticleType;
 import twilightforest.network.ParticlePacket;
 
-public class IceSwordItem extends SwordItem {
+public class IceSwordItem extends net.minecraft.world.item.Item {
 
-	public IceSwordItem(Tier toolMaterial, Properties properties) {
-		super(toolMaterial, properties);
+	public IceSwordItem(net.minecraft.world.item.ToolMaterial toolMaterial, Properties properties) {
+		super(properties);
 	}
 
 	@Override

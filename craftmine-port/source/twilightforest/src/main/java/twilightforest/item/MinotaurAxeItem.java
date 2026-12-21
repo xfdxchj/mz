@@ -6,10 +6,10 @@ import net.minecraft.world.item.*;
 
 import java.util.List;
 
-public class MinotaurAxeItem extends AxeItem {
+public class MinotaurAxeItem extends net.minecraft.world.item.Item {
 
-	public MinotaurAxeItem(Tier material, Properties properties) {
-		super(material, properties);
+	public MinotaurAxeItem(net.minecraft.world.item.ToolMaterial material, Properties properties) {
+		super(properties);
 	}
 
 	@Override

@@ -1,16 +1,16 @@
 package twilightforest.item;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.Tier;
+
+
 import net.minecraft.world.level.block.state.BlockState;
 import twilightforest.data.tags.BlockTagGenerator;
 
 import javax.annotation.Nonnull;
 
-public class MazebreakerPickItem extends PickaxeItem {
-	public MazebreakerPickItem(Tier material, Properties properties) {
-		super(material, properties);
+public class MazebreakerPickItem extends net.minecraft.world.item.Item {
+	public MazebreakerPickItem(net.minecraft.world.item.ToolMaterial material, Properties properties) {
+		super(properties);
 	}
 
 	@Override
