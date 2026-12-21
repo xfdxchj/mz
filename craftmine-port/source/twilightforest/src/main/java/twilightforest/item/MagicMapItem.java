@@ -200,19 +200,19 @@ public class MagicMapItem extends MapItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
 		MapId mapId = stack.get(DataComponents.MAP_ID);
 		if (mapId != null) {
 			if (flag.isAdvanced()) {
 				MapItemSavedData mapitemsaveddata = TFMagicMapData.getClientMagicMapData(getMapName(mapId.id()));
 				if (mapitemsaveddata != null) {
-					tooltip.add((Component.translatable("filled_map.id", mapId.id())).withStyle(ChatFormatting.GRAY));
-					tooltip.add((Component.translatable("filled_map.scale", 1 << mapitemsaveddata.scale)).withStyle(ChatFormatting.GRAY));
-					tooltip.add((Component.translatable("filled_map.level", mapitemsaveddata.scale, 4)).withStyle(ChatFormatting.GRAY));
+					tooltip.accept((Component.translatable("filled_map.id", mapId.id())).withStyle(ChatFormatting.GRAY));
+					tooltip.accept((Component.translatable("filled_map.scale", 1 << mapitemsaveddata.scale)).withStyle(ChatFormatting.GRAY));
+					tooltip.accept((Component.translatable("filled_map.level", mapitemsaveddata.scale, 4)).withStyle(ChatFormatting.GRAY));
 				} else {
-					tooltip.add((Component.translatable("filled_map.unknown")).withStyle(ChatFormatting.GRAY));
+					tooltip.accept((Component.translatable("filled_map.unknown")).withStyle(ChatFormatting.GRAY));
 				}
-			} else tooltip.add(MapItem.getTooltipForId(mapId));
+			} else tooltip.accept(MapItem.getTooltipForId(mapId));
 		}
 	}
 }
