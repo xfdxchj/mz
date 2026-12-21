@@ -88,28 +88,28 @@ public class ClientRegistrationEvents {
 	private static boolean optifinePresent = false;
 
 	public static void initModBusEvents(IEventBus bus) {
-		bus.addListener(EntityRenderersEvent.AddLayers.class, RegistrationEvents::attachRenderLayers);
-		bus.addListener(RegistrationEvents::bakeCustomModels);
-		bus.addListener(RegistrationEvents::cacheJarLids);
-		bus.addListener(RegistrationEvents::clientSetup);
-		bus.addListener(RegistrationEvents::registerAdditionalModels);
-		bus.addListener(RegistrationEvents::registerStandaloneModels);
-		bus.addListener(RegistrationEvents::registerClientReloadListeners);
-		bus.addListener(RegistrationEvents::registerDimEffects);
-		bus.addListener(RegistrationEvents::registerEntityRenderers);
-		bus.addListener(RegistrationEvents::registerLayerDefinitions);
-		bus.addListener(RegistrationEvents::registerModelLoaders);
-		bus.addListener(RegistrationEvents::registerScreens);
-		bus.addListener(RegistrationEvents::registerClientExtensions);
-		bus.addListener(RegistrationEvents::registerMapDecorators);
-		bus.addListener(RegistrationEvents::registerParticleFactories);
-		bus.addListener(RegistrationEvents::registerCustomRenderData);
-		bus.addListener(RegistrationEvents::registerSpecialModelTypes);
-		bus.addListener(RegistrationEvents::registerSpecialModels);
+		bus.addListener(EntityRenderersEvent.AddLayers.class, ClientRegistrationEvents::attachRenderLayers);
+		bus.addListener(ClientRegistrationEvents::bakeCustomModels);
+		bus.addListener(ClientRegistrationEvents::cacheJarLids);
+		bus.addListener(ClientRegistrationEvents::clientSetup);
+		bus.addListener(ClientRegistrationEvents::registerAdditionalModels);
+		bus.addListener(ClientRegistrationEvents::registerStandaloneModels);
+		bus.addListener(ClientRegistrationEvents::registerClientReloadListeners);
+		bus.addListener(ClientRegistrationEvents::registerDimEffects);
+		bus.addListener(ClientRegistrationEvents::registerEntityRenderers);
+		bus.addListener(ClientRegistrationEvents::registerLayerDefinitions);
+		bus.addListener(ClientRegistrationEvents::registerModelLoaders);
+		bus.addListener(ClientRegistrationEvents::registerScreens);
+		bus.addListener(ClientRegistrationEvents::registerClientExtensions);
+		bus.addListener(ClientRegistrationEvents::registerMapDecorators);
+		bus.addListener(ClientRegistrationEvents::registerParticleFactories);
+		bus.addListener(ClientRegistrationEvents::registerCustomRenderData);
+		bus.addListener(ClientRegistrationEvents::registerSpecialModelTypes);
+		bus.addListener(ClientRegistrationEvents::registerSpecialModels);
 
-		bus.addListener(RegistrationEvents::registerConditionalProperties);
-		bus.addListener(RegistrationEvents::registerRangeProperties);
-		bus.addListener(RegistrationEvents::registerSelectProperties);
+		bus.addListener(ClientRegistrationEvents::registerConditionalProperties);
+		bus.addListener(ClientRegistrationEvents::registerRangeProperties);
+		bus.addListener(ClientRegistrationEvents::registerSelectProperties);
 
 		bus.addListener(ColorHandler::registerBlockColors);
 		bus.addListener(ColorHandler::registerTintSources);
@@ -149,8 +149,6 @@ public class ClientRegistrationEvents {
 	}
 
 	private static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
-		event.register(ShieldLayer.LOC);
-
 		for (JarRenderer.LidResource lid : JarRenderer.LID_LOCATION_LIST.get()) {
 			ResourceLocation location = lid.resourceLocation();
 			String name = location.getPath();
