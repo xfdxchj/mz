@@ -1,0 +1,41 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "twilightforest:block/cloverpatch",
+    "patch": "twilightforest:block/cloverpatch"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#patch"
+        },
+        "down": {
+          "texture": "#patch"
+        },
+        "north": {
+          "texture": "#patch"
+        },
+        "east": {
+          "texture": "#patch"
+        },
+        "south": {
+          "texture": "#patch"
+        },
+        "west": {
+          "texture": "#patch"
+        }
+      }
+    }
+  ]
+}

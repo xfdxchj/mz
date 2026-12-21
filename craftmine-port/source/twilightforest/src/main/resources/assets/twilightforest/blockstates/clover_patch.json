@@ -1,0 +1,52 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "twilightforest:block/clover_patch_base_0"
+        },
+        {
+          "model": "twilightforest:block/clover_patch_base_1"
+        },
+        {
+          "model": "twilightforest:block/clover_patch_base_2"
+        },
+        {
+          "model": "twilightforest:block/clover_patch_base_3"
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "twilightforest:block/clover_patch_connect_north"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "twilightforest:block/clover_patch_connect_east"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "twilightforest:block/clover_patch_connect_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "twilightforest:block/clover_patch_connect_west"
+      }
+    }
+  ]
+}

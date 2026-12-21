@@ -1,0 +1,41 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "twilightforest:block/mosspatch",
+    "patch": "twilightforest:block/mosspatch"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#patch"
+        },
+        "down": {
+          "texture": "#patch"
+        },
+        "north": {
+          "texture": "#patch"
+        },
+        "east": {
+          "texture": "#patch"
+        },
+        "south": {
+          "texture": "#patch"
+        },
+        "west": {
+          "texture": "#patch"
+        }
+      }
+    }
+  ]
+}

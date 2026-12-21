@@ -1,0 +1,84 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "twilightforest:block/moss_patch_base_0"
+        },
+        {
+          "model": "twilightforest:block/moss_patch_base_1"
+        },
+        {
+          "model": "twilightforest:block/moss_patch_base_2"
+        },
+        {
+          "model": "twilightforest:block/moss_patch_base_3"
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "twilightforest:block/moss_patch_connect_north"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "twilightforest:block/moss_patch_fringe_north"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "twilightforest:block/moss_patch_connect_east"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "twilightforest:block/moss_patch_fringe_east"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "twilightforest:block/moss_patch_connect_south"
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "twilightforest:block/moss_patch_fringe_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "twilightforest:block/moss_patch_connect_west"
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "twilightforest:block/moss_patch_fringe_west"
+      }
+    }
+  ]
+}
