@@ -16,8 +16,9 @@ public class IceSwordItem extends SwordItem {
 	}
 
 	@Override
-	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-		if (super.hurtEnemy(stack, target, attacker)) {
+	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		super.hurtEnemy(stack, target, attacker);
+		{
 			ApplyFrostedEffect.doChillAuraEffect(target, 200, 2, true);
 
 			ParticlePacket particlePacket = new ParticlePacket();
@@ -30,8 +31,6 @@ public class IceSwordItem extends SwordItem {
 			}
 			PacketDistributor.sendToPlayersTrackingEntity(target, particlePacket);
 
-			return true;
 		}
-		return false;
 	}
 }

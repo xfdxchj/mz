@@ -18,10 +18,10 @@ public class FieryPickItem extends PickaxeItem {
 	}
 
 	@Override
-	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-		boolean result = super.hurtEnemy(stack, target, attacker);
+	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		super.hurtEnemy(stack, target, attacker);
 
-		if (result && !target.fireImmune()) {
+		if (!target.fireImmune()) {
 			if (!target.level().isClientSide()) {
 				target.igniteForSeconds(15);
 			} else {
@@ -29,7 +29,6 @@ public class FieryPickItem extends PickaxeItem {
 			}
 		}
 
-		return result;
 	}
 
 	@Override

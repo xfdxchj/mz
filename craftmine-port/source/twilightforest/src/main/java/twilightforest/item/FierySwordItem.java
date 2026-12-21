@@ -20,10 +20,10 @@ public class FierySwordItem extends SwordItem {
 	}
 
 	@Override
-	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-		boolean result = super.hurtEnemy(stack, target, attacker);
+	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		super.hurtEnemy(stack, target, attacker);
 
-		if (result && !target.level().isClientSide() && !target.fireImmune()) {
+		if (!target.level().isClientSide() && !target.fireImmune()) {
 			target.igniteForSeconds(15);
 		} else {
 			for (int var1 = 0; var1 < 20; ++var1) {
@@ -34,7 +34,6 @@ public class FierySwordItem extends SwordItem {
 			}
 		}
 
-		return result;
 	}
 
 	@Override
