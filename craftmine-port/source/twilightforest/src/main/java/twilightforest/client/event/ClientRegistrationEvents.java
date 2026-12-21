@@ -55,7 +55,6 @@ import twilightforest.client.model.block.aurorablock.NoiseVaryingModelLoader;
 import twilightforest.client.model.block.connected.ConnectedTextureModelLoader;
 import twilightforest.client.model.block.forcefield.ForceFieldModelLoader;
 import twilightforest.client.model.block.giantblock.GiantBlockModelLoader;
-import twilightforest.client.model.block.leaves.BakedLeavesModel;
 import twilightforest.client.model.entity.*;
 import twilightforest.client.particle.*;
 import twilightforest.client.properties.*;
@@ -87,7 +86,6 @@ public class ClientRegistrationEvents {
 
 	public static void initModBusEvents(IEventBus bus) {
 		bus.addListener(EntityRenderersEvent.AddLayers.class, ClientRegistrationEvents::attachRenderLayers);
-		bus.addListener(ClientRegistrationEvents::bakeCustomModels);
 		bus.addListener(ClientRegistrationEvents::cacheJarLids);
 		bus.addListener(ClientRegistrationEvents::clientSetup);
 		bus.addListener(ClientRegistrationEvents::registerAdditionalModels);
@@ -124,19 +122,6 @@ public class ClientRegistrationEvents {
 		event.register(TwilightForestMod.prefix("force_field"), ForceFieldModelLoader.INSTANCE);
 		event.register(TwilightForestMod.prefix("connected_texture_block"), ConnectedTextureModelLoader.INSTANCE);
 		event.register(TwilightForestMod.prefix("noise_varying"), NoiseVaryingModelLoader.INSTANCE);
-	}
-
-	private static void bakeCustomModels(ModelEvent.ModifyBakingResult event) {
-//		ItemProperties.register(TFItems.CRUMBLE_HORN.get(), TwilightForestMod.prefix("tooting"), (stack, world, entity, i) ->
-//			entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F
-//		);
-
-		Map<ModelResourceLocation, BakedModel> models = event.getBakingResult().blockStateModels();
-		List<Map.Entry<ModelResourceLocation, BakedModel>> leavesModels = models.entrySet().stream()
-			.filter(entry -> entry.getKey().id().equals(TwilightForestMod.prefix("fallen_leaves"))).toList();
-
-		leavesModels.forEach(entry -> models.put(entry.getKey(), new BakedLeavesModel(entry.getValue())));
-
 	}
 
 	private static void registerStandaloneModels(ModelEvent.RegisterStandalone event) {
