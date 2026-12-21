@@ -12,10 +12,6 @@ public class MinotaurAxeItem extends net.minecraft.world.item.Item {
 		super(properties);
 	}
 
-	@Override
-	public int getEnchantmentValue() {
-		return Tiers.GOLD.getEnchantmentValue();
-	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flags) {
