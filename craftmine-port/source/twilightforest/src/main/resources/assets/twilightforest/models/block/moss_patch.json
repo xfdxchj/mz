@@ -1,5 +1,3 @@
 {
-  "loader": "twilightforest:patch",
-  "texture": "twilightforest:block/mosspatch",
-  "shaggify": true
+  "parent": "twilightforest:block/moss_patch_base_0"
 }

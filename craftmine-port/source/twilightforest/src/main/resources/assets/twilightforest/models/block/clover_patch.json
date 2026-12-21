@@ -1,4 +1,3 @@
 {
-  "loader": "twilightforest:patch",
-  "texture": "twilightforest:block/cloverpatch"
+  "parent": "twilightforest:block/clover_patch_base_0"
 }
